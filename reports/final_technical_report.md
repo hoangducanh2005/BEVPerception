@@ -1,6 +1,7 @@
 # VRU 3D Detection and Tracking with BEVFusion and a UniAD-style TrackFormer — Technical Report (checkpoint 2)
 
-*Repository:* `BEVPerception`. *Date:* 2026-11-17. *Hardware:* RTX 4050 Laptop
+*Repository:* `BEVPerception`. *Date:* 2026-11-17, B-large scale-up added
+2026-11-18. *Hardware:* RTX 4050 Laptop
 (6 GB), 15 GB RAM. *Scope:* 3D detection and multi-object tracking of
 pedestrians, bicycles and motorcycles from 6 cameras + LiDAR on nuScenes.
 Motion prediction, occupancy and planning are out of scope.
@@ -70,6 +71,7 @@ Pedestrian recall within 2 m: 0.97 at 0–40 m (score ≥ 0.1), and 0.90 even at
 | **A** BEVFusion + KF/Hungarian | **0.741** | **0.626** | **26** | **0.856** | **0.475** | **0.697** | **0.676** |
 | **B** BEVFusion + temporal BEV + TrackFormer (trained on mini_train) | 0.530 | 0.987 | 32 | 0.673 | 0.000 | 0.289 | 0.321 |
 | B without temporal BEV | 0.557 | 0.959 | 31 | 0.709 | 0.000 | 0.294 | 0.334 |
+| B-large: same B trained on 69 scenes (§6) | 0.697 | 0.719 | 14 | 0.722 | 0.408 | 0.548 | 0.559 |
 | UniAD-B stage 1, camera-only (external reference, same split/devkit) | 0.486 | 1.088 | 38 | 0.532 | 0.148 | 0.454 | 0.378 |
 
 ### Runtime
@@ -100,7 +102,7 @@ Live end-to-end, RTX 4050, fp32:
   grid, layout, range, positional encoding, reference points, box code and
   temporal memory (table in `reports/phase_04_query_tracking.md` §2).
 * Training was actually executed, with BEVFusion frozen: 12 epochs on
-  mini_train in 32 min. The untrained smoke tests (`tests/test_trackformer.py`)
+  mini_train in 32 min (B), and 4 epochs on 69 scenes in 86 min (B-large). The untrained smoke tests (`tests/test_trackformer.py`)
   are kept separate and are not used as results.
 
 ## 5. Interpretation
@@ -108,12 +110,16 @@ Live end-to-end, RTX 4050, fp32:
 1. **The detector dominates VRU tracking quality.** Fixing the inputs more
    than doubled VRU detection mAP (0.348 → 0.743). A simple, well-configured
    KF tracker then reaches VRU AMOTA 0.676 and pedestrian AMOTA 0.856.
-2. **The learned query tracker learns but overfits at mini scale** (confirmed
-   on the 23-scene val set: VRU AMOTA 0.485 vs 0.626 for A). It reaches
-   AMOTA 0.851 on its 8 training scenes, but only 0.530 on held-out scenes;
-   the KF baseline goes 0.766 → 0.741. Its specific advantages over A, fewer
-   fragmentations (motorcycles 21 → 5) and fewer occlusion misses, are
-   outweighed by worse re-classification and re-scoring of proposals.
+2. **The learned query tracker overfits at mini scale and improves strongly
+   with more data.**
+   * Trained on 8 scenes, it reaches AMOTA 0.851 on its training scenes but
+     only 0.530 on held-out scenes; the KF baseline goes 0.766 → 0.741.
+   * Trained on 69 scenes with nothing else changed (B-large), val-23 VRU
+     AMOTA rises 0.485 → 0.612 (A: 0.626), and mini_val 0.321 → 0.559.
+   * B-large matches or beats A on cars, bicycles and motorcycles. It still
+     loses on pedestrians: false positives and ID switches in dense groups.
+   * Its persistent queries consistently give fewer fragmentations and
+     occlusion misses than A.
 3. **The temporal BEV is correct but not yet useful.** The ego-motion
    alignment is verified (2.9 cm pose chain, static-object feature cosine
    0.41 → 0.87, heatmap overlays). Gating prevents the smearing that naive
@@ -124,21 +130,29 @@ Live end-to-end, RTX 4050, fp32:
 
 BEVFusion was run on all 84 complete trainval scenes on disk (3,337
 keyframes). The 23 val-split scenes form an evaluation set 11× larger than
-mini_val: 5,774 pedestrian, 558 bicycle and 110 motorcycle GT. B was **not**
-retrained on the 61 train-split scenes. That training was prepared
-(`artifacts/checkpoint_2/run_scaleup.sh`) and paused at the user's request,
-so B below is the mini-trained model.
+mini_val: 5,774 pedestrian, 558 bicycle and 110 motorcycle GT. **B-large**
+is B retrained with the identical recipe on the 61 train-split scenes plus
+mini_train: 69 scenes, 2,746 keyframes. It ran 4 epochs, fixed a priori, in
+86 min, and the final checkpoint is used
+(`artifacts/checkpoint_2/run_scaleup.sh`).
 
 | val-23 | AMOTA | IDS | Ped AMOTA | Bicycle AMOTA | Moto AMOTA | **VRU AMOTA** | Detection VRU mAP |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A | 0.589 | 123 | 0.752 | 0.519 | 0.606 | 0.626 | 0.761 (BEVFusion) |
 | A, thresholds tuned on mini_train | **0.619** | 143 | **0.793** | **0.567** | **0.643** | **0.668** | — |
 | B (mini-trained) | 0.536 | 131 | 0.604 | 0.332 | 0.519 | 0.485 | 0.556 (decoder) |
+| B-large (69 scenes) | 0.584 | 146 | 0.670 | 0.548 | 0.618 | 0.612 | 0.722 (decoder) |
 
 BEVFusion on val-23 scores mAP 0.653 / NDS 0.693, consistent with published
-full-val results. The A > B ranking holds, but the gap is far smaller than
-mini_val suggested (0.589 vs 0.536 overall). On cars, B ≈ A (0.775 vs 0.787)
-with fewer car ID switches (39 vs 54).
+full-val results.
+
+* With untuned thresholds for both, B-large and A are about level overall
+  (0.584 vs 0.589).
+* B-large is ahead on bicycle, motorcycle and car: car AMOTA 0.807 vs 0.787,
+  with 24 vs 54 ID switches.
+* It is behind on pedestrians: 0.670 vs 0.752, with 121 vs 67 ID switches.
+* B-large's thresholds have not been tuned on train scenes, whereas the
+  "A tuned" row's have.
 
 Engineering note: the devkit evaluation on full trainval metadata was
 OOM-killed on the 15 GB machine. A verbatim 23-scene metadata subset
@@ -152,10 +166,9 @@ OOM-killed on the 15 GB machine. A verbatim 23-scene metadata subset
 * **Detector checkpoint.** It is a demo conversion with a legacy box
   convention, corrected by a verified output re-parametrisation. No official
   mmdet3d-1.x BEVFusion checkpoint was used.
-* **Training data for B.** B was trained on mini_train only (323 keyframes);
-  UniAD used 700 scenes. Training on the 61 locally available train-split
-  scenes is prepared but was paused at the user's request. No
-  hyper-parameter search was done for B.
+* **Training data for B.** B-large uses 69 scenes (2,746 keyframes); UniAD
+  used 700 scenes. Its training loss was still falling after 4 epochs. No
+  hyper-parameter search was done for B or B-large.
   The QIM survival rule uses a 1 m distance instead of 3D IoU > 0.5
   (deviation).
 * **No appearance re-identification for A.** Long occlusions (> 1.5 s) end

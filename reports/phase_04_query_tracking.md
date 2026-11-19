@@ -194,11 +194,15 @@ Latency (mini_val, RTX 4050): temporal BEV 17 ms + tracker 50 ms per frame
 
 ## 9. Limitations and next steps
 
-1. **Training data scale is the dominant limitation.** On the 23-scene val
-   set the mini-trained B reaches VRU AMOTA 0.485 vs 0.626 for A
-   (Phase 5 §6). Retraining on the 61 locally available train-split scenes
-   with the same recipe is prepared (`artifacts/checkpoint_2/run_scaleup.sh`)
-   but **paused at the user's request**.
+1. **Training data scale was the dominant limitation, and more data helps.**
+   On the 23-scene val set the mini-trained B reaches VRU AMOTA 0.485 vs
+   0.626 for A. Retraining with the same recipe on 69 scenes (61 local
+   train-split + mini_train, 2,746 keyframes, 4 epochs fixed a priori,
+   86 min, `artifacts/checkpoint_2/run_scaleup.sh`) gives **B-large**: VRU
+   AMOTA 0.612 on val-23 and 0.559 on mini_val (Phase 5 §6). Training loss
+   went 4.27 → 3.17 → 2.85 → 2.67 per epoch, still decreasing. The remaining
+   gap to A is almost entirely pedestrians: ID switches and false positives
+   in dense groups.
 2. A score prior from the detector is a principled architectural fix, but it
    was *not* tried, to avoid design iteration on the evaluation split. The
    idea: initialise each detection query's class logit with

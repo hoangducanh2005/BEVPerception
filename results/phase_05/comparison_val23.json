@@ -57,8 +57,8 @@
     },
     "runtime": {
       "frames": 914,
-      "tracker_ms_mean": 1.075443071133214,
-      "tracker_ms_max": 4.389247000290197,
+      "tracker_ms_mean": 1.0620206859753036,
+      "tracker_ms_max": 4.348987000412308,
       "config": {
         "classes": [
           "bicycle",
@@ -224,9 +224,9 @@
     },
     "runtime": {
       "frames": 914,
-      "tracker_ms_mean": 31.511173954980418,
-      "tracker_ms_median": 31.600236001395388,
-      "temporal_bev_ms_mean": 12.584837904499079,
+      "tracker_ms_mean": 29.244222442370507,
+      "tracker_ms_median": 29.248744001961313,
+      "temporal_bev_ms_mean": 11.683859281065322,
       "peak_gpu_allocated_mb": 647.02587890625,
       "score_thresh": 0.4,
       "filter_score_thresh": 0.35
@@ -261,6 +261,104 @@
         "miss_occluded": 30,
         "miss_visible": 4,
         "fp": 51
+      }
+    }
+  },
+  "B-large: same B, trained on 69 scenes (61 trainval-train + mini_train)": {
+    "description": "",
+    "tracking": {
+      "AMOTA": 0.5838987384427318,
+      "AMOTP": 0.867101787218994,
+      "recall": 0.6556881459037296,
+      "MOTA": 0.5407818008484669,
+      "IDS": 146.0,
+      "FRAG": 117.0,
+      "pedestrian": {
+        "amota": 0.6701885324564236,
+        "amotp": 0.782480908895211,
+        "recall": 0.7461032213370281,
+        "ids": 121.0,
+        "frag": 69.0
+      },
+      "bicycle": {
+        "amota": 0.5482132668620366,
+        "amotp": 0.9613763335894034,
+        "recall": 0.5412186379928315,
+        "ids": 0.0,
+        "frag": 2.0
+      },
+      "motorcycle": {
+        "amota": 0.6178838493552788,
+        "amotp": 0.7097751445657199,
+        "recall": 0.7,
+        "ids": 0.0,
+        "frag": 0.0
+      },
+      "VRU_AMOTA": 0.6120952162245797,
+      "VRU_IDS": 121.0,
+      "VRU_FRAG": 71.0
+    },
+    "detection": {
+      "mAP": 0.602468318860004,
+      "NDS": 0.6440336438909735,
+      "mATE": 0.34216438349062794,
+      "mAVE": 0.4513919261381151,
+      "pedestrian": {
+        "AP": 0.8395568783247923,
+        "ATE": 0.198771514246311,
+        "AVE": 0.2312969267838535
+      },
+      "bicycle": {
+        "AP": 0.6460395413782796,
+        "ATE": 0.2015643348661907,
+        "AVE": 0.3006407083262732
+      },
+      "motorcycle": {
+        "AP": 0.6801794490598096,
+        "ATE": 0.18118615458196297,
+        "AVE": 0.6116953982739732
+      },
+      "VRU_mAP": 0.7219252895876273
+    },
+    "runtime": {
+      "frames": 914,
+      "tracker_ms_mean": 29.35899413716488,
+      "tracker_ms_median": 29.258272003062302,
+      "temporal_bev_ms_mean": 11.68306814169448,
+      "peak_gpu_allocated_mb": 646.89697265625,
+      "score_thresh": 0.4,
+      "filter_score_thresh": 0.35
+    },
+    "failures": {
+      "pedestrian": {
+        "gt": 5145,
+        "tp": 4065,
+        "idsw": 221,
+        "reid_fail_after_gap": 153,
+        "frag": 179,
+        "miss_occluded": 793,
+        "miss_visible": 287,
+        "fp": 1408
+      },
+      "bicycle": {
+        "gt": 522,
+        "tp": 321,
+        "idsw": 8,
+        "reid_fail_after_gap": 1,
+        "frag": 10,
+        "miss_occluded": 149,
+        "miss_visible": 52,
+        "fp": 94
+      },
+      "motorcycle": {
+        "gt": 101,
+        "tp": 77,
+        "idsw": 0,
+        "reid_fail_after_gap": 1,
+        "frag": 5,
+        "miss_occluded": 22,
+        "miss_visible": 2,
+        "fp": 46
       }
     }
   }

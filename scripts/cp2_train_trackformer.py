@@ -142,6 +142,7 @@ def main() -> int:
     p.add_argument("--no-temporal", action="store_true")
     p.add_argument("--no-uniad-init", action="store_true")
     p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--log-every", type=int, default=10, help="write a monitoring row every N steps")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="cuda:0")
     args = p.parse_args()
@@ -179,36 +180,92 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "train_config.json").write_text(json.dumps({"args": {k: str(v) for k, v in vars(args).items()}, "model": asdict(cfg), "train_scenes": scenes, "init_loaded": len(init["loaded"]), "init_new": init["not_initialised"]}, indent=2))
     log = (args.output_dir / "train_log.jsonl").open("a")
-    step = 0
+    step_log = (args.output_dir / "train_steps.jsonl").open("a")
+    state = {"step": 0, "epoch": 0, "start": time.time()}
+
+    def write_progress(status: str, **extra) -> None:
+        """Atomically rewrite progress.json (read by scripts/cp2_watch_training.py)."""
+
+        elapsed = time.time() - state["start"]
+        step = state["step"]
+        rate = elapsed / step if step else None
+        progress = {
+            "status": status,
+            "epoch": state["epoch"] + 1,
+            "epochs": args.epochs,
+            "step": step,
+            "total_steps": total_steps,
+            "clips_per_epoch": len(dataset),
+            "train_scenes": len(scenes),
+            "train_frames": len(records),
+            "elapsed_s": elapsed,
+            "sec_per_step": rate,
+            "eta_s": rate * (total_steps - step) if rate else None,
+            "started_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(state["start"])),
+            "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            **extra,
+        }
+        tmp = args.output_dir / "progress.json.tmp"
+        tmp.write_text(json.dumps(progress, indent=2))
+        tmp.replace(args.output_dir / "progress.json")
+
     torch.cuda.reset_peak_memory_stats()
-    for epoch in range(args.epochs):
-        t0, sums, n = time.time(), {}, 0
-        for item in loader:
-            warm = min(1.0, (step + 1) / 200)
-            cos = 0.5 * (1 + math.cos(math.pi * step / max(total_steps, 1)))
-            for g, base in zip(optim.param_groups, base_lrs):
-                g["lr"] = base * warm * max(cos, 0.02)
-            frames = build_frames(item, args.device, cfg.use_temporal_bev, args.history)
-            losses = model.forward_train_clip(frames, criterion)
-            optim.zero_grad(set_to_none=True)
-            losses["loss"].backward()
-            grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 35.0))
-            optim.step()
-            step += 1
-            n += 1
-            for key in ("loss", "cls_d5", "box_d5"):
-                sums[key] = sums.get(key, 0.0) + float(losses[key])
-            for key, value in criterion.stats.items():
-                sums[key] = sums.get(key, 0.0) + value
-            if step % 50 == 0:
-                print(f"ep {epoch} step {step} loss {float(losses['loss']):.3f} cls5 {float(losses['cls_d5']):.3f} box5 {float(losses['box_d5']):.3f} gn {grad_norm:.1f} "
-                      f"match new/track/gt {criterion.stats['matched_new']}/{criterion.stats['matched_track']}/{criterion.stats['gt']} mem {torch.cuda.max_memory_allocated() / 2**20:.0f}MB", flush=True)
-        entry = {"epoch": epoch, "steps": n, "sec": time.time() - t0, **{k: v / max(n, 1) for k, v in sums.items()}, "track_query_match_ratio": sums.get("matched_track", 0) / max(sums.get("gt", 1), 1), "peak_mem_mb": torch.cuda.max_memory_allocated() / 2**20}
-        log.write(json.dumps(entry) + "\n")
-        log.flush()
-        print("[epoch]", json.dumps(entry), flush=True)
-        torch.save({"model": model.state_dict(), "config": asdict(cfg), "epoch": epoch}, args.output_dir / "latest.pth")
-    torch.save({"model": model.state_dict(), "config": asdict(cfg), "epoch": args.epochs - 1, "train_scenes": scenes}, args.output_dir / "final.pth")
+    write_progress("starting")
+    try:
+        for epoch in range(args.epochs):
+            state["epoch"] = epoch
+            t0, sums, n = time.time(), {}, 0
+            window: dict[str, float] = {}
+            for item in loader:
+                step = state["step"]
+                warm = min(1.0, (step + 1) / 200)
+                cos = 0.5 * (1 + math.cos(math.pi * step / max(total_steps, 1)))
+                for g, base in zip(optim.param_groups, base_lrs):
+                    g["lr"] = base * warm * max(cos, 0.02)
+                frames = build_frames(item, args.device, cfg.use_temporal_bev, args.history)
+                losses = model.forward_train_clip(frames, criterion)
+                optim.zero_grad(set_to_none=True)
+                losses["loss"].backward()
+                grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 35.0))
+                optim.step()
+                state["step"] += 1
+                n += 1
+                values = {k: float(losses[k]) for k in ("loss", "cls_d5", "box_d5")}
+                for key, value in list(values.items()) + list(criterion.stats.items()):
+                    sums[key] = sums.get(key, 0.0) + value
+                    window[key] = window.get(key, 0.0) + value
+                window["count"] = window.get("count", 0) + 1
+                if state["step"] % args.log_every == 0:
+                    c = window.pop("count")
+                    row = {
+                        "time": time.time(),
+                        "epoch": epoch + 1,
+                        "step": state["step"],
+                        **{k: window.get(k, 0.0) / c for k in ("loss", "cls_d5", "box_d5")},
+                        "track_kept_ratio": window.get("matched_track", 0.0) / max(window.get("gt", 0.0), 1.0),
+                        "lr_new": optim.param_groups[1]["lr"],
+                        "lr_pretrained": optim.param_groups[0]["lr"],
+                        "grad_norm": grad_norm,
+                        "gpu_mem_mb": torch.cuda.max_memory_allocated() / 2**20,
+                    }
+                    window = {}
+                    step_log.write(json.dumps(row) + "\n")
+                    step_log.flush()
+                    write_progress("training", last=row)
+                if state["step"] % 50 == 0:
+                    print(f"ep {epoch} step {state['step']}/{total_steps} loss {values['loss']:.3f} cls5 {values['cls_d5']:.3f} box5 {values['box_d5']:.3f} gn {grad_norm:.1f} "
+                          f"match new/track/gt {criterion.stats['matched_new']}/{criterion.stats['matched_track']}/{criterion.stats['gt']} mem {torch.cuda.max_memory_allocated() / 2**20:.0f}MB", flush=True)
+            entry = {"epoch": epoch, "steps": n, "sec": time.time() - t0, **{k: v / max(n, 1) for k, v in sums.items()}, "track_query_match_ratio": sums.get("matched_track", 0) / max(sums.get("gt", 1), 1), "peak_mem_mb": torch.cuda.max_memory_allocated() / 2**20}
+            log.write(json.dumps(entry) + "\n")
+            log.flush()
+            print("[epoch]", json.dumps(entry), flush=True)
+            torch.save({"model": model.state_dict(), "config": asdict(cfg), "epoch": epoch}, args.output_dir / "latest.pth")
+            write_progress("training", epoch_done=epoch + 1)
+        torch.save({"model": model.state_dict(), "config": asdict(cfg), "epoch": args.epochs - 1, "train_scenes": scenes}, args.output_dir / "final.pth")
+        write_progress("finished")
+    except BaseException as exc:  # record why training stopped, then re-raise
+        write_progress("stopped" if isinstance(exc, KeyboardInterrupt) else "failed", error=repr(exc))
+        raise
     return 0
 
 

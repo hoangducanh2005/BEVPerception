@@ -29,6 +29,13 @@
     "det_eval": "results/phase_04/notemporal_det",
     "runtime": "artifacts/checkpoint_2/phase_04/infer_ablation_notemporal/runtime.json"
   },
+  "B-large: same B, trained on 69 scenes (61 trainval-train + mini_train)": {
+    "description": "same architecture/hyper-parameters as B, 4 epochs on 2746 keyframes; UniAD thresholds",
+    "track_eval": "results/phase_05/B_large_mini_val_track",
+    "det_eval": "results/phase_05/B_large_mini_val_det",
+    "runtime": "artifacts/checkpoint_2/phase_05/B_large_mini_val/runtime.json",
+    "failures": "results/phase_05/failures_B_large.json"
+  },
   "Reference: UniAD-B stage-1 (camera-only, own detector)": {
     "description": "official UniAD checkpoint, same split and devkit (~/GIT/UniAD/research_outputs)",
     "track_eval": "/home/anhhd/GIT/UniAD/research_outputs/metrics/track_map_mini_val_nusc/track",

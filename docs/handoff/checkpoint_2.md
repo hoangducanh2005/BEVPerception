@@ -67,6 +67,7 @@ Key mini_val numbers:
 * BEVFusion VRU mAP **0.743** (pedestrian AP 0.926).
 * **A**: AMOTA **0.741**, VRU AMOTA 0.676, pedestrian 0.856, IDS 26.
 * **B** (mini-trained): AMOTA 0.530, overfit; 0.851 on its own training scenes.
+* **B-large** (same B, trained on 69 scenes): AMOTA 0.697, VRU 0.559.
 * UniAD camera-only reference: AMOTA 0.486.
 * The port reproduces UniAD (AMOTA 0.488 vs 0.486, 99.4 % same ids).
 
@@ -75,23 +76,37 @@ Key val-23 numbers:
 * BEVFusion mAP 0.653 / NDS 0.693, VRU mAP 0.761.
 * **A**: AMOTA 0.589, VRU 0.626; train-tuned 0.619 / 0.668.
 * **B** (mini-trained): AMOTA 0.536, VRU 0.485.
+* **B-large**: AMOTA 0.584, VRU 0.612. It beats A on bicycle, motorcycle
+  and car, and loses on pedestrians (0.670 vs 0.752, IDS 121 vs 67).
 
 ## 6. Open items / recommended next steps
 
-1. B's generalisation. **The B scale-up training was paused at the user's
-   request (2026-11-17) and has not run.** `artifacts/checkpoint_2/run_scaleup.sh`
-   trains on the 61 local train-split scenes + mini_train (4 epochs, about
-   90 min), then infers and evaluates on mini_val and val-23. Its val-23
-   evaluation lines already use the slim metadata (§5). Beyond that: only 61 of 700 train scenes are on disk, so
-   download more blobs *with approval*. Then validate design
-   changes on a held-out **train** scene (never on val). The most promising
-   change is a detection-score prior: initialise the class logit of each
-   detection query from `logit(BEVFusion score)` and learn a residual.
+1. B's generalisation. The scale-up ran on 2026-11-18:
+   `artifacts/checkpoint_2/run_scaleup.sh`; checkpoint
+   `artifacts/checkpoint_2/phase_04/train_large_temporal/final.pth`; results in
+   `reports/phase_05_evaluation.md` §6. More data closed most of the gap. What
+   remains is pedestrian false positives and ID switches in dense groups.
+   Next, in order of cost:
+   1. Retrain once with about 6 of the 61 train scenes held out. Use those
+      scenes to tune the birth/filter thresholds, the fair counterpart of
+      "A tuned". Tuning on B-large's own training scenes would be biased,
+      because its scores are over-confident on scenes it has seen. In the
+      same run, add a detection-score prior: initialise each detection
+      query's class logit from `logit(BEVFusion score)` and learn a
+      residual. This targets the pedestrian false positives. Never tune on
+      val.
+   2. Train longer, since the loss was still falling at epoch 4.
+   3. Get more scenes (blobs 02+). This needs approval, and the disk is the
+      constraint: the BEV cache costs about 1.3 GB per scene.
+
+   `scripts/cp2_watch_training.py <run_dir> --plot` is a live monitor for
+   any training run.
 2. Baseline A: tune the gates and noise on train scenes. The per-class
    two-pass and coasting choices already help; see the ablations in Phase 3.
 3. The temporal BEV is validated but adds nothing yet. Try flow-guided
    (per-object) warping, or history > 2 with a learned gate.
 4. Evaluation: run the full 150-scene val when the data is available. All
    scripts take `--version v1.0-trainval --data-root ... --scenes val`.
-5. Nothing was committed at the time of writing. `artifacts/` and `outputs/`
-   are git-ignored; `results/` (small JSONs) and `reports/` are tracked.
+5. Checkpoint 2 is committed on branch `checkpoint-2-vru-tracking`; the
+   B-large additions are newer. `artifacts/` and `outputs/` are git-ignored;
+   `results/` (small JSONs) and `reports/` are tracked.

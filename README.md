@@ -23,10 +23,13 @@ motion-gated) → **A** Kalman/Hungarian or **B** UniAD-style TrackFormer (a por
 verified against UniAD, trained on BEVFusion features). Everything is evaluated
 with the official nuScenes devkit.
 
-| Test set | BEVFusion VRU mAP | A: AMOTA / VRU AMOTA | B: AMOTA / VRU AMOTA |
-|---|---:|---:|---:|
-| mini_val (2 scenes, 81 frames) | 0.743 | 0.741 / 0.676 | 0.530 / 0.321 |
-| val-23 (23 trainval val scenes, 914 frames) | 0.761 | 0.589 / 0.626 | 0.536 / 0.485 |
+| Test set | BEVFusion VRU mAP | A: AMOTA / VRU AMOTA | B, trained on mini_train (8 scenes) | B-large, trained on 69 scenes |
+|---|---:|---:|---:|---:|
+| mini_val (2 scenes, 81 frames) | 0.743 | 0.741 / 0.676 | 0.530 / 0.321 | 0.697 / 0.559 |
+| val-23 (23 trainval val scenes, 914 frames) | 0.761 | 0.589 / 0.626 | 0.536 / 0.485 | 0.584 / 0.612 |
+
+On val-23, B-large matches or beats A on cars, bicycles and motorcycles. It
+still trails A on pedestrians (AMOTA 0.670 vs 0.752, 121 vs 67 ID switches).
 
 Checkpoint-1 detection and tracking numbers below are **superseded**. They
 came from inputs without LiDAR sweeps and with stale camera images
