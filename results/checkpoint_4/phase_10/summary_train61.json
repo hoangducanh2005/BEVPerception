@@ -1,0 +1,28 @@
+[
+  {
+    "variant": "E2_classspecific",
+    "args": "--route-json artifacts/checkpoint_4/phase_10/route_E2.json --split-name {split}",
+    "runner": "cp4_track_class_specific.py",
+    "AMOTA": 0.8726027604311838,
+    "VRU_AMOTA": 0.848890765621213,
+    "AMOTP": 0.3792158689438517,
+    "recall": 0.91370369434525,
+    "IDS": 276.0,
+    "FRAG": 233.0,
+    "pedestrian_AMOTA": 0.8696523445638469,
+    "bicycle_AMOTA": 0.7952599720990184,
+    "motorcycle_AMOTA": 0.8817599802007736,
+    "pedestrian_IDS": 86.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 88.0,
+    "VRU_FRAG": 55.0,
+    "tracker_ms_mean": 2.8364886764312978,
+    "stats": {
+      "births": 3047,
+      "reactivations": 792
+    },
+    "classes_evaluated": "all",
+    "eval_dir": "results/checkpoint_4/phase_10/E2_classspecific_train61_track"
+  }
+]

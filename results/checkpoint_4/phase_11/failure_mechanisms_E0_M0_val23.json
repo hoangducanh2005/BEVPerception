@@ -1,0 +1,3997 @@
+{
+ "args": {
+  "records": "artifacts/checkpoint_2/phase_01/trainval_partial/records.pkl",
+  "detections": "artifacts/checkpoint_2/phase_01/trainval_partial/detections.pkl",
+  "tracks": "artifacts/checkpoint_4/phase_11/E0_M0_val23/tracks.pkl",
+  "scenes": "['scene-0003', 'scene-0012', 'scene-0013', 'scene-0014', 'scene-0015', 'scene-0016', 'scene-0017', 'scene-0018', 'scene-0035', 'scene-0036', 'scene-0038', 'scene-0039', 'scene-0092', 'scene-0093', 'scene-0094', 'scene-0095', 'scene-0096', 'scene-0097', 'scene-0098', 'scene-0099', 'scene-0100', 'scene-0101', 'scene-0102']",
+  "score_thr": "0.3",
+  "det_score": "0.1",
+  "match_dist": "2.0",
+  "near": "1.0",
+  "gate": "None",
+  "focus_scenes": "['scene-0016', 'scene-0017', 'scene-0018']",
+  "out_json": "results/checkpoint_4/phase_11/failure_mechanisms_E0_M0_val23.json"
+ },
+ "summary": {
+  "pedestrian": {
+   "events": 277,
+   "matched_observations": 4027,
+   "other": 25,
+   "gap_tracker_loss": 78,
+   "neighbour_swap": 66,
+   "dense_proximity": 83,
+   "outside_gate": 9,
+   "gap_detector_miss": 16
+  },
+  "bicycle": {
+   "events": 1,
+   "matched_observations": 258,
+   "gap_tracker_loss": 1
+  },
+  "motorcycle": {
+   "events": 1,
+   "matched_observations": 62,
+   "gap_detector_miss": 1
+  },
+  "all": {
+   "events": 279,
+   "matched_observations": 4347,
+   "other": 25,
+   "gap_tracker_loss": 79,
+   "neighbour_swap": 66,
+   "dense_proximity": 83,
+   "outside_gate": 9,
+   "gap_detector_miss": 17
+  }
+ },
+ "focus_scenes": {
+  "scene-0016": {
+   "gap_tracker_loss": 10,
+   "dense_proximity": 8,
+   "neighbour_swap": 3,
+   "outside_gate": 2,
+   "gap_detector_miss": 3,
+   "other": 2
+  },
+  "scene-0017": {
+   "outside_gate": 3,
+   "dense_proximity": 15,
+   "gap_tracker_loss": 18,
+   "gap_detector_miss": 6,
+   "other": 6,
+   "neighbour_swap": 34
+  },
+  "scene-0018": {
+   "neighbour_swap": 21,
+   "dense_proximity": 32,
+   "other": 3,
+   "gap_tracker_loss": 26,
+   "gap_detector_miss": 3
+  }
+ },
+ "per_scene_events": {
+  "scene-0003": 5,
+  "scene-0016": 28,
+  "scene-0017": 82,
+  "scene-0018": 85,
+  "scene-0035": 1,
+  "scene-0036": 2,
+  "scene-0038": 4,
+  "scene-0039": 2,
+  "scene-0092": 1,
+  "scene-0094": 1,
+  "scene-0095": 2,
+  "scene-0096": 5,
+  "scene-0097": 7,
+  "scene-0101": 4,
+  "scene-0102": 50
+ },
+ "events": [
+  {
+   "scene": "scene-0003",
+   "instance": "f767b77d7595416dae214ad03385453e",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    1
+   ],
+   "ids": [
+    20,
+    21
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0003",
+   "instance": "7d64812f02a14f1badd236c35d9f6390",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    20
+   ],
+   "ids": [
+    25,
+    42
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0003",
+   "instance": "7d64812f02a14f1badd236c35d9f6390",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    29
+   ],
+   "ids": [
+    42,
+    49
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0003",
+   "instance": "069a7d8902d14560b1890064b43a1a15",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    32,
+    48
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0003",
+   "instance": "ed71fa49b49c47aaa8f1de7880332ac8",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    34,
+    32
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    2
+   ],
+   "ids": [
+    112,
+    130
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    130,
+    112
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    5
+   ],
+   "ids": [
+    112,
+    130
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "d94fce08948f43d98fb75518cc6812bd",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    18
+   ],
+   "ids": [
+    123,
+    153
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "0cc2bfe4b1cf455cbab4373c59fc10aa",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    6
+   ],
+   "ids": [
+    112,
+    130
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "0cc2bfe4b1cf455cbab4373c59fc10aa",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    11
+   ],
+   "ids": [
+    130,
+    112
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "636a5d8f3e55480f9cb4fc902b150820",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    5
+   ],
+   "ids": [
+    122,
+    132
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "636a5d8f3e55480f9cb4fc902b150820",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    132,
+    139
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "636a5d8f3e55480f9cb4fc902b150820",
+   "class": "pedestrian",
+   "frames": [
+    14,
+    15
+   ],
+   "ids": [
+    139,
+    145
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "0927ec1310a145cba73f02e14eb75a02",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    16
+   ],
+   "ids": [
+    125,
+    139
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "0927ec1310a145cba73f02e14eb75a02",
+   "class": "pedestrian",
+   "frames": [
+    21,
+    24
+   ],
+   "ids": [
+    139,
+    122
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "b9a2157dd54e457592b10992a9745ca4",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    14
+   ],
+   "ids": [
+    122,
+    127
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "b9a2157dd54e457592b10992a9745ca4",
+   "class": "pedestrian",
+   "frames": [
+    15,
+    16
+   ],
+   "ids": [
+    127,
+    122
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "b9a2157dd54e457592b10992a9745ca4",
+   "class": "pedestrian",
+   "frames": [
+    22,
+    23
+   ],
+   "ids": [
+    122,
+    126
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "e1a1fbed9a0c4d7bb06223ba683ddf4b",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    132,
+    122
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "e1a1fbed9a0c4d7bb06223ba683ddf4b",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    122,
+    132
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    16
+   ],
+   "ids": [
+    127,
+    148
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "class": "pedestrian",
+   "frames": [
+    22,
+    23
+   ],
+   "ids": [
+    148,
+    122
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "class": "pedestrian",
+   "frames": [
+    23,
+    27
+   ],
+   "ids": [
+    122,
+    148
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "915c644975594923a11ba89f964223b1",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    37
+   ],
+   "ids": [
+    143,
+    135
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "2200f3b241414073988b99c54d02b11a",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    29
+   ],
+   "ids": [
+    157,
+    139
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "457936c9e951463fb40621e1025a78dc",
+   "class": "pedestrian",
+   "frames": [
+    29,
+    30
+   ],
+   "ids": [
+    171,
+    167
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "457936c9e951463fb40621e1025a78dc",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    36
+   ],
+   "ids": [
+    167,
+    180
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "afc11c1845cc4880ab5c4e4f420f9da4",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    37
+   ],
+   "ids": [
+    180,
+    167
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1a1047432e364de1a4e006bce7c83c4f",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    35
+   ],
+   "ids": [
+    186,
+    181
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1a1047432e364de1a4e006bce7c83c4f",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    37
+   ],
+   "ids": [
+    181,
+    186
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1a1047432e364de1a4e006bce7c83c4f",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    186,
+    181
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0016",
+   "instance": "1a1047432e364de1a4e006bce7c83c4f",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    181,
+    186
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "1ea23b4057e24b4f89c1385ad9e8cb74",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    199,
+    226
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "a9d32bf5e1a74238ab3aaf483004037d",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    8
+   ],
+   "ids": [
+    200,
+    242
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "a9d32bf5e1a74238ab3aaf483004037d",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    242,
+    200
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "7624d42d9d4447bb929040335b902eba",
+   "class": "pedestrian",
+   "frames": [
+    6,
+    8
+   ],
+   "ids": [
+    205,
+    241
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "027f086b1fd34e95a2d13a929a13e59b",
+   "class": "pedestrian",
+   "frames": [
+    2,
+    7
+   ],
+   "ids": [
+    215,
+    205
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "f8d4060238b445f3b037028c6f9a4a25",
+   "class": "pedestrian",
+   "frames": [
+    20,
+    22
+   ],
+   "ids": [
+    221,
+    241
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "24395c28c07b4d6d8f2885b143c98bef",
+   "class": "pedestrian",
+   "frames": [
+    16,
+    18
+   ],
+   "ids": [
+    220,
+    201
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4adca0b036a54146a952d8add09127fb",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    225,
+    204
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4adca0b036a54146a952d8add09127fb",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    204,
+    225
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4adca0b036a54146a952d8add09127fb",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    19
+   ],
+   "ids": [
+    225,
+    204
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "f69ca0893887415f9f558dfd07339fc7",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    16
+   ],
+   "ids": [
+    234,
+    254
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79ae589533d9444a878a553b6a1fe191",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    20
+   ],
+   "ids": [
+    238,
+    248
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "7a859e4a00a04ef4949f4ffeb2bb0525",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    11
+   ],
+   "ids": [
+    249,
+    253
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "c00fecb17aae4252a6528324d4a820e7",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    218,
+    260
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "98c6b9ac63944a8684447af7d7fd5358",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    12
+   ],
+   "ids": [
+    252,
+    256
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "7620d2ca607546899c7d131572bdb0bc",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    21
+   ],
+   "ids": [
+    242,
+    292
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    21,
+    22
+   ],
+   "ids": [
+    277,
+    280
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    280,
+    300
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    300,
+    306
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    306,
+    300
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    300,
+    306
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    306,
+    323
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "67ec1ed0f654495686c25215aca607c4",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    323,
+    306
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "06aa6ee6f2e24cbaa72f7b8620e5bfa1",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    275,
+    302
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "06aa6ee6f2e24cbaa72f7b8620e5bfa1",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    302,
+    275
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "06aa6ee6f2e24cbaa72f7b8620e5bfa1",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    275,
+    277
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "06aa6ee6f2e24cbaa72f7b8620e5bfa1",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    277,
+    275
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "class": "pedestrian",
+   "frames": [
+    22,
+    26
+   ],
+   "ids": [
+    273,
+    302
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    302,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    282,
+    314
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "class": "pedestrian",
+   "frames": [
+    29,
+    31
+   ],
+   "ids": [
+    314,
+    302
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    302,
+    273
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    23,
+    24
+   ],
+   "ids": [
+    282,
+    300
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    300,
+    308
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    308,
+    282
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    282,
+    308
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    308,
+    300
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    300,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    33,
+    34
+   ],
+   "ids": [
+    282,
+    300
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    300,
+    308
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    308,
+    300
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4494f07521014bdd8d328966239575d0",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    300,
+    323
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "b4a30d82a94b42a4913b8a7fb23eedbf",
+   "class": "pedestrian",
+   "frames": [
+    23,
+    24
+   ],
+   "ids": [
+    271,
+    302
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "b4a30d82a94b42a4913b8a7fb23eedbf",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    27
+   ],
+   "ids": [
+    302,
+    271
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "b4a30d82a94b42a4913b8a7fb23eedbf",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    36
+   ],
+   "ids": [
+    271,
+    301
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "b4a30d82a94b42a4913b8a7fb23eedbf",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    38
+   ],
+   "ids": [
+    301,
+    275
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "a824a0c00160411f9491a2f204fd1373",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    32
+   ],
+   "ids": [
+    273,
+    314
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "13a1b9f02da946d798aa44ec68bc3ae3",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    277,
+    306
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "13a1b9f02da946d798aa44ec68bc3ae3",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    306,
+    277
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "13a1b9f02da946d798aa44ec68bc3ae3",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    277,
+    306
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "13a1b9f02da946d798aa44ec68bc3ae3",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    306,
+    277
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    25
+   ],
+   "ids": [
+    282,
+    302
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    25,
+    26
+   ],
+   "ids": [
+    302,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    282,
+    300
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    300,
+    302
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    302,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    282,
+    302
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    302,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    282,
+    323
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    323,
+    302
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "4737dda314964f52981ebbbff1c07ba1",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    302,
+    273
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "9e8a924e81aa42d2a8c812c37de1a856",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    301,
+    277
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "9e8a924e81aa42d2a8c812c37de1a856",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    277,
+    301
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "2b2fcefd88e34de190f4c680349e3c5b",
+   "class": "pedestrian",
+   "frames": [
+    25,
+    29
+   ],
+   "ids": [
+    282,
+    300
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "2b2fcefd88e34de190f4c680349e3c5b",
+   "class": "pedestrian",
+   "frames": [
+    33,
+    35
+   ],
+   "ids": [
+    300,
+    323
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "2b2fcefd88e34de190f4c680349e3c5b",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    323,
+    300
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "2b2fcefd88e34de190f4c680349e3c5b",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    300,
+    282
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "24391a05ccfc4192832f765a4c0c1136",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    307,
+    297
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "1665b67f245541d0891a56fba70a43e3",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    34
+   ],
+   "ids": [
+    293,
+    307
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "1665b67f245541d0891a56fba70a43e3",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    39
+   ],
+   "ids": [
+    307,
+    341
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "d8ba12abffcd44c5aac97f4d4ddeca6e",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    327,
+    326
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "d8ba12abffcd44c5aac97f4d4ddeca6e",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    35
+   ],
+   "ids": [
+    326,
+    332
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "d8ba12abffcd44c5aac97f4d4ddeca6e",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    36
+   ],
+   "ids": [
+    332,
+    326
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "8bbf883ad8eb4190b4b32b19aa85b2d7",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    286,
+    307
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "8bbf883ad8eb4190b4b32b19aa85b2d7",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    307,
+    286
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "850683815b1a437286352aae7b14c683",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    326,
+    307
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "850683815b1a437286352aae7b14c683",
+   "class": "pedestrian",
+   "frames": [
+    33,
+    35
+   ],
+   "ids": [
+    307,
+    327
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "87549d26aa8d44749f84d5016d233363",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    38
+   ],
+   "ids": [
+    279,
+    329
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "fce8e873bbfb438b8eac5dacdc85d2ed",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    33
+   ],
+   "ids": [
+    307,
+    293
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "fce8e873bbfb438b8eac5dacdc85d2ed",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    38
+   ],
+   "ids": [
+    293,
+    333
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "ca4044b817484375943a1c5dc151f50f",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    321,
+    332
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0017",
+   "instance": "ca4044b817484375943a1c5dc151f50f",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    332,
+    321
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a29c197085374935b4aa973b133c0a15",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    356,
+    370
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a29c197085374935b4aa973b133c0a15",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    10
+   ],
+   "ids": [
+    370,
+    356
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "35531509baee491788d74a357725fe7e",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    370,
+    359
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "35531509baee491788d74a357725fe7e",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    10
+   ],
+   "ids": [
+    359,
+    370
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "e5b741fae306445080faddaddb409452",
+   "class": "pedestrian",
+   "frames": [
+    6,
+    7
+   ],
+   "ids": [
+    363,
+    355
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "e5b741fae306445080faddaddb409452",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    8
+   ],
+   "ids": [
+    355,
+    363
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    3
+   ],
+   "ids": [
+    361,
+    357
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    9
+   ],
+   "ids": [
+    357,
+    355
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    12
+   ],
+   "ids": [
+    355,
+    373
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    16,
+    17
+   ],
+   "ids": [
+    373,
+    363
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    27
+   ],
+   "ids": [
+    363,
+    357
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f935656398b944e2b8bee59ea4789917",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    357,
+    373
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    355,
+    373
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    5
+   ],
+   "ids": [
+    373,
+    357
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    6
+   ],
+   "ids": [
+    357,
+    373
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    373,
+    378
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    11
+   ],
+   "ids": [
+    378,
+    384
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    384,
+    378
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    378,
+    373
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    15,
+    16
+   ],
+   "ids": [
+    373,
+    376
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    16,
+    17
+   ],
+   "ids": [
+    376,
+    373
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    373,
+    378
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "d0469e49b6d1426e92e1e3555de73096",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    14
+   ],
+   "ids": [
+    371,
+    359
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "3a00128172ea4fcf954e79fda774625c",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    1
+   ],
+   "ids": [
+    366,
+    391
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "3a00128172ea4fcf954e79fda774625c",
+   "class": "pedestrian",
+   "frames": [
+    1,
+    2
+   ],
+   "ids": [
+    391,
+    366
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "3a00128172ea4fcf954e79fda774625c",
+   "class": "pedestrian",
+   "frames": [
+    2,
+    3
+   ],
+   "ids": [
+    366,
+    391
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "3a00128172ea4fcf954e79fda774625c",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    11
+   ],
+   "ids": [
+    391,
+    366
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ae3eb45b367e41e5b9c390ece642128a",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    2
+   ],
+   "ids": [
+    357,
+    374
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ae3eb45b367e41e5b9c390ece642128a",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    374,
+    357
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ae3eb45b367e41e5b9c390ece642128a",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    27
+   ],
+   "ids": [
+    357,
+    377
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ae3eb45b367e41e5b9c390ece642128a",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    377,
+    357
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4608ddd9a27e4f78a7c3644605c230c6",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    1
+   ],
+   "ids": [
+    372,
+    393
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4608ddd9a27e4f78a7c3644605c230c6",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    393,
+    372
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4608ddd9a27e4f78a7c3644605c230c6",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    10
+   ],
+   "ids": [
+    372,
+    393
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4608ddd9a27e4f78a7c3644605c230c6",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    11
+   ],
+   "ids": [
+    393,
+    382
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4608ddd9a27e4f78a7c3644605c230c6",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    382,
+    393
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "class": "pedestrian",
+   "frames": [
+    2,
+    3
+   ],
+   "ids": [
+    373,
+    384
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    384,
+    356
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    13
+   ],
+   "ids": [
+    356,
+    384
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    384,
+    378
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "0c77abba51a04612aec02551820c1b72",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    11
+   ],
+   "ids": [
+    359,
+    360
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "32e6fcb36aa24e738ddbf501611f980c",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    1
+   ],
+   "ids": [
+    362,
+    372
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f475552ae4004731a8a02ed4ffd3b554",
+   "class": "pedestrian",
+   "frames": [
+    2,
+    4
+   ],
+   "ids": [
+    360,
+    359
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f475552ae4004731a8a02ed4ffd3b554",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    6
+   ],
+   "ids": [
+    359,
+    360
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f475552ae4004731a8a02ed4ffd3b554",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    12
+   ],
+   "ids": [
+    360,
+    371
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f475552ae4004731a8a02ed4ffd3b554",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    371,
+    354
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "f475552ae4004731a8a02ed4ffd3b554",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    354,
+    371
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "34af01a77e054402bee8c7e27c8c0e6e",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    3
+   ],
+   "ids": [
+    368,
+    360
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "34af01a77e054402bee8c7e27c8c0e6e",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    5
+   ],
+   "ids": [
+    360,
+    368
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "34af01a77e054402bee8c7e27c8c0e6e",
+   "class": "pedestrian",
+   "frames": [
+    6,
+    11
+   ],
+   "ids": [
+    368,
+    371
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "20bece40ef7641b581dba69be34124f4",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    7
+   ],
+   "ids": [
+    366,
+    391
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "982b4606f9274caa85a0c831baac32c3",
+   "class": "pedestrian",
+   "frames": [
+    6,
+    7
+   ],
+   "ids": [
+    380,
+    361
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "982b4606f9274caa85a0c831baac32c3",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    8
+   ],
+   "ids": [
+    361,
+    380
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "982b4606f9274caa85a0c831baac32c3",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    380,
+    368
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "982b4606f9274caa85a0c831baac32c3",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    368,
+    380
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    1,
+    2
+   ],
+   "ids": [
+    361,
+    378
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    378,
+    355
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    6
+   ],
+   "ids": [
+    355,
+    361
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    6,
+    7
+   ],
+   "ids": [
+    361,
+    380
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    9
+   ],
+   "ids": [
+    380,
+    361
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    10
+   ],
+   "ids": [
+    361,
+    357
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    11
+   ],
+   "ids": [
+    357,
+    361
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    361,
+    380
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    380,
+    361
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    18
+   ],
+   "ids": [
+    361,
+    357
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "ff4f26534e924127b298d7ff39294282",
+   "class": "pedestrian",
+   "frames": [
+    18,
+    27
+   ],
+   "ids": [
+    357,
+    380
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "9203e0d52e0e43569f4f36310c831d57",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    376,
+    384
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "60118740193d4cdf9d99f5eb7a4ae5ad",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    392,
+    386
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "60118740193d4cdf9d99f5eb7a4ae5ad",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    6
+   ],
+   "ids": [
+    386,
+    392
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "1ba427eedc8840418bdb9c1d3a687514",
+   "class": "pedestrian",
+   "frames": [
+    2,
+    3
+   ],
+   "ids": [
+    358,
+    398
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "1ba427eedc8840418bdb9c1d3a687514",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    398,
+    362
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "36c4f10499734e90830ea2596c0f8d0c",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    23
+   ],
+   "ids": [
+    400,
+    424
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "539ecb7c23504eaeb6a2b5d4c1d59948",
+   "class": "pedestrian",
+   "frames": [
+    5,
+    22
+   ],
+   "ids": [
+    401,
+    406
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4f533a1dcdd744549f4fbcc7a68d85d9",
+   "class": "pedestrian",
+   "frames": [
+    18,
+    20
+   ],
+   "ids": [
+    413,
+    416
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "4f533a1dcdd744549f4fbcc7a68d85d9",
+   "class": "pedestrian",
+   "frames": [
+    20,
+    24
+   ],
+   "ids": [
+    416,
+    413
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "bdcd4c7bf4fd40b98adca1a2dfa646a0",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    36
+   ],
+   "ids": [
+    414,
+    415
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "384f9ddbf8a945ab8a0e555d0df6b0d0",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    36
+   ],
+   "ids": [
+    417,
+    413
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "13933b5f38554baf8a56aa2a6a667589",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    37
+   ],
+   "ids": [
+    415,
+    405
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "7c2effd501c543ec9185ad4cb565e6d9",
+   "class": "pedestrian",
+   "frames": [
+    19,
+    20
+   ],
+   "ids": [
+    418,
+    415
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "7c2effd501c543ec9185ad4cb565e6d9",
+   "class": "pedestrian",
+   "frames": [
+    20,
+    36
+   ],
+   "ids": [
+    415,
+    414
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "7c2effd501c543ec9185ad4cb565e6d9",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    414,
+    435
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "7c2effd501c543ec9185ad4cb565e6d9",
+   "class": "pedestrian",
+   "frames": [
+    38,
+    39
+   ],
+   "ids": [
+    435,
+    414
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "89715ea59b824504afe94d611be38d8e",
+   "class": "pedestrian",
+   "frames": [
+    20,
+    36
+   ],
+   "ids": [
+    418,
+    417
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "89715ea59b824504afe94d611be38d8e",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    417,
+    435
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0018",
+   "instance": "89715ea59b824504afe94d611be38d8e",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    435,
+    417
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0035",
+   "instance": "2c2e943106ce4e7daefd6daa2f6f03e8",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    512,
+    527
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0036",
+   "instance": "1efe15906a59441598ef5997719e26a8",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    18
+   ],
+   "ids": [
+    553,
+    552
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0036",
+   "instance": "46bac879068a4a61ad56e7d0f7d14ef7",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    552,
+    556
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0038",
+   "instance": "f0721fce2e40449ebdc3cf3f5fa514b8",
+   "class": "bicycle",
+   "frames": [
+    13,
+    15
+   ],
+   "ids": [
+    610,
+    614
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0038",
+   "instance": "23f7014cf9cf442ca547e1640855f754",
+   "class": "pedestrian",
+   "frames": [
+    14,
+    16
+   ],
+   "ids": [
+    612,
+    608
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0038",
+   "instance": "23f7014cf9cf442ca547e1640855f754",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    19
+   ],
+   "ids": [
+    608,
+    612
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0038",
+   "instance": "3c00996603a8459db743a78ec9a8f881",
+   "class": "pedestrian",
+   "frames": [
+    15,
+    19
+   ],
+   "ids": [
+    608,
+    607
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0039",
+   "instance": "b25538bac84a4131879e596c330eae0c",
+   "class": "motorcycle",
+   "frames": [
+    2,
+    4
+   ],
+   "ids": [
+    643,
+    637
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0039",
+   "instance": "a117388af27142ef8e4eb77cfc5c96d9",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    660,
+    661
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0092",
+   "instance": "7913892739e7485cb92cb7c878c56112",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    724,
+    733
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0094",
+   "instance": "e9233d459fc1415ca301cd6387f2f641",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    35
+   ],
+   "ids": [
+    885,
+    892
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0095",
+   "instance": "d116456ea9c945fd9f2115846b2ba880",
+   "class": "pedestrian",
+   "frames": [
+    25,
+    27
+   ],
+   "ids": [
+    911,
+    935
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0095",
+   "instance": "d116456ea9c945fd9f2115846b2ba880",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    935,
+    911
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0096",
+   "instance": "f02405800d034dfc8d2e8848f221c893",
+   "class": "pedestrian",
+   "frames": [
+    1,
+    2
+   ],
+   "ids": [
+    961,
+    962
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0096",
+   "instance": "f02405800d034dfc8d2e8848f221c893",
+   "class": "pedestrian",
+   "frames": [
+    3,
+    4
+   ],
+   "ids": [
+    962,
+    961
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0096",
+   "instance": "f02405800d034dfc8d2e8848f221c893",
+   "class": "pedestrian",
+   "frames": [
+    4,
+    5
+   ],
+   "ids": [
+    961,
+    968
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0096",
+   "instance": "fad1ded81dde41688e4caad142ba408c",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    11
+   ],
+   "ids": [
+    969,
+    964
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0096",
+   "instance": "fad1ded81dde41688e4caad142ba408c",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    964,
+    969
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    0,
+    2
+   ],
+   "ids": [
+    1026,
+    1025
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    7,
+    8
+   ],
+   "ids": [
+    1025,
+    1026
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    9
+   ],
+   "ids": [
+    1026,
+    1025
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    14
+   ],
+   "ids": [
+    1025,
+    1026
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    19,
+    20
+   ],
+   "ids": [
+    1026,
+    1025
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "class": "pedestrian",
+   "frames": [
+    23,
+    25
+   ],
+   "ids": [
+    1025,
+    1026
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0097",
+   "instance": "be8ac770d8c14d85afcd834f9d012c26",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    1043,
+    1062
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0101",
+   "instance": "4c3ab1bdd1b6425598f27ce311de7f34",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    1237,
+    1275
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0101",
+   "instance": "4c3ab1bdd1b6425598f27ce311de7f34",
+   "class": "pedestrian",
+   "frames": [
+    33,
+    34
+   ],
+   "ids": [
+    1275,
+    1237
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0101",
+   "instance": "4878bef4394f4b73b26219380e27b588",
+   "class": "pedestrian",
+   "frames": [
+    20,
+    21
+   ],
+   "ids": [
+    1254,
+    1270
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0101",
+   "instance": "67721f20d3c14924a797f314c20c821f",
+   "class": "pedestrian",
+   "frames": [
+    34,
+    35
+   ],
+   "ids": [
+    1239,
+    1243
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8cdd074901664165af5e301bd573937e",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    12
+   ],
+   "ids": [
+    1323,
+    1370
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8cdd074901664165af5e301bd573937e",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    1370,
+    1323
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8cdd074901664165af5e301bd573937e",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    1323,
+    1330
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8cdd074901664165af5e301bd573937e",
+   "class": "pedestrian",
+   "frames": [
+    14,
+    15
+   ],
+   "ids": [
+    1330,
+    1323
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8cdd074901664165af5e301bd573937e",
+   "class": "pedestrian",
+   "frames": [
+    15,
+    16
+   ],
+   "ids": [
+    1323,
+    1338
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "b390aea1a0184759bf06e7af48d024be",
+   "class": "pedestrian",
+   "frames": [
+    15,
+    16
+   ],
+   "ids": [
+    1327,
+    1339
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "302cb9507a0a4e10afae6efb9238cc90",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    10
+   ],
+   "ids": [
+    1325,
+    1371
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "302cb9507a0a4e10afae6efb9238cc90",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    13
+   ],
+   "ids": [
+    1371,
+    1325
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "84bd6fe219b74ed9adaa67a0198db2cf",
+   "class": "pedestrian",
+   "frames": [
+    8,
+    10
+   ],
+   "ids": [
+    1338,
+    1329
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "84bd6fe219b74ed9adaa67a0198db2cf",
+   "class": "pedestrian",
+   "frames": [
+    10,
+    12
+   ],
+   "ids": [
+    1329,
+    1338
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "84bd6fe219b74ed9adaa67a0198db2cf",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    15
+   ],
+   "ids": [
+    1338,
+    1330
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "aed72f78570c4b4db1622d5511c1a279",
+   "class": "pedestrian",
+   "frames": [
+    12,
+    13
+   ],
+   "ids": [
+    1346,
+    1345
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "aed72f78570c4b4db1622d5511c1a279",
+   "class": "pedestrian",
+   "frames": [
+    13,
+    14
+   ],
+   "ids": [
+    1345,
+    1346
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "264d3cb23a654c9dbc6dfca38a8854bc",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    11
+   ],
+   "ids": [
+    1365,
+    1373
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "6b549cd4adc04474b441a86e4cd1d1c2",
+   "class": "pedestrian",
+   "frames": [
+    9,
+    11
+   ],
+   "ids": [
+    1366,
+    1365
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "6b549cd4adc04474b441a86e4cd1d1c2",
+   "class": "pedestrian",
+   "frames": [
+    11,
+    12
+   ],
+   "ids": [
+    1365,
+    1366
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fa3d401628dd4f81954dadd9bc044323",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    1368,
+    1409
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fa3d401628dd4f81954dadd9bc044323",
+   "class": "pedestrian",
+   "frames": [
+    28,
+    29
+   ],
+   "ids": [
+    1409,
+    1368
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "367ef02049be49d09e480398cdb5f2d4",
+   "class": "pedestrian",
+   "frames": [
+    17,
+    19
+   ],
+   "ids": [
+    1378,
+    1376
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "abb6ad81f44e4755acebc9cced6f95af",
+   "class": "pedestrian",
+   "frames": [
+    22,
+    23
+   ],
+   "ids": [
+    1375,
+    1396
+   ],
+   "mechanism": "other"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "26cad2ea5d514e90a5a9318c05e34de9",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    25
+   ],
+   "ids": [
+    1386,
+    1403
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "754cd819b864465382af308dc9496a45",
+   "class": "pedestrian",
+   "frames": [
+    21,
+    22
+   ],
+   "ids": [
+    1390,
+    1389
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "754cd819b864465382af308dc9496a45",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    1389,
+    1417
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "74dcbca08ea44fd6b7ba8577919274f1",
+   "class": "pedestrian",
+   "frames": [
+    21,
+    24
+   ],
+   "ids": [
+    1389,
+    1391
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "74dcbca08ea44fd6b7ba8577919274f1",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    1391,
+    1403
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "74dcbca08ea44fd6b7ba8577919274f1",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    1403,
+    1391
+   ],
+   "mechanism": "outside_gate"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "2dd5042206e24e0db4f427223f97cc5f",
+   "class": "pedestrian",
+   "frames": [
+    29,
+    31
+   ],
+   "ids": [
+    1392,
+    1426
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fdd0b49a232047639d0066cbd5e9b42d",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    26
+   ],
+   "ids": [
+    1379,
+    1399
+   ],
+   "mechanism": "gap_detector_miss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fdd0b49a232047639d0066cbd5e9b42d",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    27
+   ],
+   "ids": [
+    1399,
+    1379
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "e9125e6d1f0d4197ac7b9e2f0c32f055",
+   "class": "pedestrian",
+   "frames": [
+    28,
+    31
+   ],
+   "ids": [
+    1397,
+    1407
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "d2f4609fd2f4496792fd40343b19ed6f",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    31
+   ],
+   "ids": [
+    1398,
+    1404
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "9ceb5223a8cc4d72b1ffd58c0c913c70",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    27
+   ],
+   "ids": [
+    1399,
+    1404
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "cf6baf8c104e402ead09dffc5af350cf",
+   "class": "pedestrian",
+   "frames": [
+    24,
+    25
+   ],
+   "ids": [
+    1405,
+    1399
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "cf6baf8c104e402ead09dffc5af350cf",
+   "class": "pedestrian",
+   "frames": [
+    25,
+    27
+   ],
+   "ids": [
+    1399,
+    1410
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "4055a2739a8e4e2a81ad77cb883dceaa",
+   "class": "pedestrian",
+   "frames": [
+    27,
+    28
+   ],
+   "ids": [
+    1407,
+    1399
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "4055a2739a8e4e2a81ad77cb883dceaa",
+   "class": "pedestrian",
+   "frames": [
+    28,
+    29
+   ],
+   "ids": [
+    1399,
+    1407
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "4055a2739a8e4e2a81ad77cb883dceaa",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    1407,
+    1379
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "81b14369aa5b4f8e841f7b8ad2a6b4ea",
+   "class": "pedestrian",
+   "frames": [
+    29,
+    30
+   ],
+   "ids": [
+    1390,
+    1416
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "c7050c05a85f43ef8526be903f30d083",
+   "class": "pedestrian",
+   "frames": [
+    26,
+    32
+   ],
+   "ids": [
+    1408,
+    1426
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "a974ecc521e9430ab70e28e023eac6a3",
+   "class": "pedestrian",
+   "frames": [
+    30,
+    31
+   ],
+   "ids": [
+    1406,
+    1417
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "a974ecc521e9430ab70e28e023eac6a3",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    1417,
+    1406
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "a5b2bc167bf744538b39782ff275d820",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    34
+   ],
+   "ids": [
+    1415,
+    1429
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "ed6e9cd3c4aa462e9cc768c948926ddb",
+   "class": "pedestrian",
+   "frames": [
+    29,
+    31
+   ],
+   "ids": [
+    1422,
+    1415
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "ed6e9cd3c4aa462e9cc768c948926ddb",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    1415,
+    1422
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "ed6e9cd3c4aa462e9cc768c948926ddb",
+   "class": "pedestrian",
+   "frames": [
+    32,
+    33
+   ],
+   "ids": [
+    1422,
+    1415
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8d4ee0f01c384bdf852f3dcda48bb7cf",
+   "class": "pedestrian",
+   "frames": [
+    31,
+    32
+   ],
+   "ids": [
+    1422,
+    1433
+   ],
+   "mechanism": "neighbour_swap"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "8d4ee0f01c384bdf852f3dcda48bb7cf",
+   "class": "pedestrian",
+   "frames": [
+    35,
+    38
+   ],
+   "ids": [
+    1433,
+    1422
+   ],
+   "mechanism": "gap_tracker_loss"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fcfcb35a79ba4365915ed97afdaa6e90",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    1431,
+    1441
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "fcfcb35a79ba4365915ed97afdaa6e90",
+   "class": "pedestrian",
+   "frames": [
+    37,
+    38
+   ],
+   "ids": [
+    1441,
+    1431
+   ],
+   "mechanism": "dense_proximity"
+  },
+  {
+   "scene": "scene-0102",
+   "instance": "cea86fa542bc48b5a7436b101d5a5db6",
+   "class": "pedestrian",
+   "frames": [
+    36,
+    37
+   ],
+   "ids": [
+    1435,
+    1438
+   ],
+   "mechanism": "dense_proximity"
+  }
+ ]
+}

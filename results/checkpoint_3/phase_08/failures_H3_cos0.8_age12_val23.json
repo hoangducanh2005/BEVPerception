@@ -1,0 +1,4709 @@
+{
+  "score_thr": 0.3,
+  "counts": {
+    "pedestrian": {
+      "gt": 5145,
+      "tp": 4026,
+      "idsw": 182,
+      "reid_fail_after_gap": 132,
+      "frag": 263,
+      "miss_occluded": 949,
+      "miss_visible": 170,
+      "fp": 682
+    },
+    "bicycle": {
+      "gt": 522,
+      "tp": 258,
+      "idsw": 3,
+      "reid_fail_after_gap": 4,
+      "frag": 27,
+      "miss_occluded": 172,
+      "miss_visible": 92,
+      "fp": 39
+    },
+    "motorcycle": {
+      "gt": 101,
+      "tp": 62,
+      "idsw": 2,
+      "reid_fail_after_gap": 2,
+      "frag": 6,
+      "miss_occluded": 34,
+      "miss_visible": 5,
+      "fp": 13
+    }
+  },
+  "events": [
+    {
+      "type": "idsw",
+      "scene": "scene-0003",
+      "frame": 1,
+      "class": "pedestrian",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 25
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 26
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 13
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 36
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 20,
+      "class": "pedestrian",
+      "id": 25
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0003",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 31,
+      "to": 33
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 33
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0003",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 33,
+      "to": 31
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 31
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 25,
+      "class": "pedestrian",
+      "id": 36
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 26
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0003",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 33,
+      "to": 45
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0003",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 31,
+      "to": 33
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0003",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 25,
+      "to": 46
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 46
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 46
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 33,
+      "class": "pedestrian",
+      "id": 33
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 26
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 46
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 19
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 36,
+      "class": "bicycle",
+      "id": 50
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 38,
+      "class": "bicycle",
+      "id": 50
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0003",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 19
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0003",
+      "frame": 39,
+      "class": "bicycle",
+      "from": 48,
+      "to": 52
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 93,
+      "to": 110
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 2,
+      "class": "pedestrian",
+      "id": 93
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 110,
+      "to": 93
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 93,
+      "to": 110
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 4,
+      "class": "pedestrian",
+      "id": 110
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 4,
+      "class": "pedestrian",
+      "id": 111
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 103,
+      "to": 115
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 115
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 93,
+      "to": 110
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 110
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 110,
+      "to": 93
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 110,
+      "to": 93
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 6,
+      "class": "pedestrian",
+      "id": 105
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 7,
+      "class": "pedestrian",
+      "id": 93
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 93
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 105
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 115,
+      "to": 124
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 95,
+      "to": 126
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 93
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 109
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 96
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 93,
+      "to": 123
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 123
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 109
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 128
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 93,
+      "to": 132
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 132
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 109,
+      "to": 129
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 129
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 15,
+      "class": "pedestrian",
+      "from": 124,
+      "to": 119
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 15,
+      "class": "pedestrian",
+      "id": 118
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 15,
+      "class": "pedestrian",
+      "id": 121
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 107,
+      "to": 124
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 124
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 129,
+      "to": 138
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 138
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 131
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 96
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 18,
+      "class": "pedestrian",
+      "from": 104,
+      "to": 143
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 124
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 138,
+      "to": 129
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 129,
+      "to": 114
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 124,
+      "to": 129
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 129
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 25,
+      "class": "pedestrian",
+      "from": 148,
+      "to": 163
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 25,
+      "class": "pedestrian",
+      "id": 122
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 25,
+      "class": "pedestrian",
+      "id": 147
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 129
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 153,
+      "to": 176
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 28,
+      "class": "pedestrian",
+      "id": 176
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 118,
+      "to": 107
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 28,
+      "class": "pedestrian",
+      "id": 107
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 128
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 163,
+      "to": 148
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 148
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 30,
+      "class": "pedestrian",
+      "from": 165,
+      "to": 177
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 128,
+      "to": 114
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 114,
+      "to": 128
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 170
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 183
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 154
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 183,
+      "to": 175
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 177,
+      "to": 178
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 171
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 131
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 175,
+      "to": 197
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 197
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0016",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 178,
+      "to": 196
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0016",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 196
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 197,
+      "to": 175
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0016",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 175,
+      "to": 197
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 218,
+      "to": 219
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 207
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 202,
+      "to": 228
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 219,
+      "to": 239
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 7,
+      "class": "pedestrian",
+      "from": 219,
+      "to": 239
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 7,
+      "class": "pedestrian",
+      "id": 239
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 8,
+      "class": "pedestrian",
+      "from": 203,
+      "to": 247
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 8,
+      "class": "pedestrian",
+      "from": 239,
+      "to": 246
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 246
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 207
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 9,
+      "class": "pedestrian",
+      "id": 227
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 226,
+      "to": 257
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 225,
+      "to": 261
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 261
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 254,
+      "to": 259
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 259
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 253
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 251
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 258
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 227,
+      "to": 207
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 236,
+      "to": 268
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 207,
+      "to": 227
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 222,
+      "to": 266
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 268,
+      "to": 276
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 246
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 244,
+      "to": 231
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 231
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 203
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 17,
+      "class": "pedestrian",
+      "from": 227,
+      "to": 278
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 240,
+      "to": 241
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 241
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 238,
+      "to": 287
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 245
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 278,
+      "to": 207
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 246,
+      "to": 294
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 241,
+      "to": 298
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 20,
+      "class": "pedestrian",
+      "id": 298
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 20,
+      "class": "pedestrian",
+      "id": 255
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 21,
+      "class": "pedestrian",
+      "from": 203,
+      "to": 304
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 304
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 22,
+      "class": "pedestrian",
+      "from": 306,
+      "to": 305
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 22,
+      "class": "pedestrian",
+      "from": 218,
+      "to": 294
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 22,
+      "class": "pedestrian",
+      "id": 294
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 316
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 280,
+      "to": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 25,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 319
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 26,
+      "class": "pedestrian",
+      "from": 308,
+      "to": 319
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 26,
+      "class": "pedestrian",
+      "id": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 26,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 315
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 325
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 315
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 316
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 280
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 295,
+      "to": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 325,
+      "to": 315
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 331
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 295
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 316
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 316
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 30,
+      "class": "pedestrian",
+      "id": 328
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 30,
+      "class": "pedestrian",
+      "from": 292,
+      "to": 312
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 305,
+      "to": 316
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 325
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 331,
+      "to": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 307
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 315
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 261
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 305
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 325,
+      "to": 316
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 308,
+      "to": 331
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 331
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 280
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 292,
+      "to": 340
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 315
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 345,
+      "to": 344
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 292
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 344,
+      "to": 340
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 296
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 261
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "from": 315,
+      "to": 316
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "from": 296,
+      "to": 340
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 340
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 355
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 34,
+      "class": "pedestrian",
+      "from": 280,
+      "to": 362
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 344,
+      "to": 352
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 341
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 341
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 363
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 363
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 305,
+      "to": 316
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 369
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 306,
+      "to": 305
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 319
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 352,
+      "to": 344
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 368
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 362,
+      "to": 317
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 317
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 317,
+      "to": 306
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 305
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 305,
+      "to": 306
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 368,
+      "to": 341
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 292
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 341,
+      "to": 316
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 306,
+      "to": 317
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 354
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 305,
+      "to": 374
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 369,
+      "to": 316
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 290,
+      "to": 370
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 370
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 306,
+      "to": 305
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 372
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 307
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 366
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 339,
+      "to": 375
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 341,
+      "to": 319
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 317,
+      "to": 295
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 295
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 368
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 295,
+      "to": 306
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 296,
+      "to": 365
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 365
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 343,
+      "to": 339
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 374,
+      "to": 305
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 316,
+      "to": 374
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 305,
+      "to": 306
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 340,
+      "to": 377
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "id": 377
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 312,
+      "to": 290
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 319,
+      "to": 372
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0017",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 306,
+      "to": 295
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 1,
+      "class": "pedestrian",
+      "from": 401,
+      "to": 425
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 1,
+      "class": "pedestrian",
+      "from": 388,
+      "to": 401
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 1,
+      "class": "pedestrian",
+      "from": 390,
+      "to": 420
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 394,
+      "to": 424
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 2,
+      "class": "pedestrian",
+      "id": 383
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 410
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 424
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 403
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 403
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 381,
+      "to": 387
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 424,
+      "to": 394
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 397,
+      "to": 386
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 386
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 384,
+      "to": 433
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 381
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 410,
+      "to": 435
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "id": 401
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 386,
+      "to": 385
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "id": 385
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 433,
+      "to": 441
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 381,
+      "to": 387
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 414
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 425
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 437
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 438
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 386,
+      "to": 443
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 403,
+      "to": 387
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "id": 387
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 381
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "id": 402
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 435,
+      "to": 403
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "id": 403
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 385,
+      "to": 386
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 6,
+      "class": "pedestrian",
+      "id": 386
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "from": 424,
+      "to": 394
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "id": 394
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "from": 389,
+      "to": 435
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "from": 414,
+      "to": 403
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "from": 403,
+      "to": 414
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 7,
+      "class": "pedestrian",
+      "id": 401
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 8,
+      "class": "pedestrian",
+      "from": 435,
+      "to": 389
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 8,
+      "class": "pedestrian",
+      "from": 403,
+      "to": 414
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 382,
+      "to": 399
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 399,
+      "to": 385
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 435
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "id": 435
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 381,
+      "to": 450
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 425,
+      "to": 401
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 402,
+      "to": 382
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 414,
+      "to": 403
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 9,
+      "class": "pedestrian",
+      "id": 403
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 399,
+      "to": 382
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 385,
+      "to": 399
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 440
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 383
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 401,
+      "to": 425
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 403,
+      "to": 387
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 401
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 441
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 394,
+      "to": 452
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 452
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 425,
+      "to": 451
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 403
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 385,
+      "to": 386
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 386
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 443,
+      "to": 400
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 400
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 435,
+      "to": 381
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 381
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 414,
+      "to": 455
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 403,
+      "to": 414
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 386,
+      "to": 400
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 400
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 389
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 450,
+      "to": 387
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 382,
+      "to": 402
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 402
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 414,
+      "to": 381
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 400,
+      "to": 380
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 400,
+      "to": 443
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 443
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 402,
+      "to": 450
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 408,
+      "to": 402
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 401,
+      "to": 425
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 380,
+      "to": 400
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 379
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 381,
+      "to": 387
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 387
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 408
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 383
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 16,
+      "class": "bicycle",
+      "id": 454
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 17,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 389
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 17,
+      "class": "pedestrian",
+      "from": 408,
+      "to": 387
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 455
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 18,
+      "class": "pedestrian",
+      "id": 457
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 18,
+      "class": "pedestrian",
+      "from": 381,
+      "to": 383
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 18,
+      "class": "pedestrian",
+      "id": 444
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 18,
+      "class": "pedestrian",
+      "id": 460
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 460,
+      "to": 463
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 20,
+      "class": "pedestrian",
+      "id": 463
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 465,
+      "to": 462
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 22,
+      "class": "pedestrian",
+      "from": 438,
+      "to": 468
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 22,
+      "class": "pedestrian",
+      "id": 468
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 22,
+      "class": "bicycle",
+      "id": 454
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 22,
+      "class": "pedestrian",
+      "id": 444
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 437,
+      "to": 470
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 470
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 387,
+      "to": 472
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 472
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 450,
+      "to": 471
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 471
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 464
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 463
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 402,
+      "to": 403
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 403
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 25,
+      "class": "pedestrian",
+      "id": 457
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 389,
+      "to": 472
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 472
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 472,
+      "to": 471
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 471
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 383,
+      "to": 477
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 477
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 471,
+      "to": 475
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 475
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 383,
+      "to": 476
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 476
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 438,
+      "to": 479
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 379,
+      "to": 474
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 474
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 472,
+      "to": 471
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 471,
+      "to": 475
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 477,
+      "to": 472
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 462,
+      "to": 482
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 482
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 463
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 30,
+      "class": "pedestrian",
+      "from": 457,
+      "to": 484
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 30,
+      "class": "pedestrian",
+      "id": 484
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 30,
+      "class": "pedestrian",
+      "id": 479
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 464,
+      "to": 490
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 490
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 479,
+      "to": 492
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 465,
+      "to": 494
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 494
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 462,
+      "to": 489
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 482,
+      "to": 464
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 464
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 494,
+      "to": 482
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 482,
+      "to": 494
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0018",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 493
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 489,
+      "to": 482
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0018",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 495,
+      "to": 504
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0018",
+      "frame": 39,
+      "class": "pedestrian",
+      "from": 482,
+      "to": 489
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0035",
+      "frame": 33,
+      "class": "pedestrian",
+      "id": 567
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0035",
+      "frame": 35,
+      "class": "motorcycle",
+      "id": 562
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0035",
+      "frame": 36,
+      "class": "pedestrian",
+      "from": 563,
+      "to": 576
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0035",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 576
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 9,
+      "class": "pedestrian",
+      "id": 600
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0036",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 603,
+      "to": 607
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 607
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0036",
+      "frame": 18,
+      "class": "pedestrian",
+      "from": 604,
+      "to": 615
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 611
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 612
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 28,
+      "class": "pedestrian",
+      "id": 618
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0036",
+      "frame": 37,
+      "class": "bicycle",
+      "id": 627
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 11,
+      "class": "motorcycle",
+      "id": 655
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 12,
+      "class": "motorcycle",
+      "id": 656
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 661
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0038",
+      "frame": 15,
+      "class": "bicycle",
+      "from": 665,
+      "to": 668
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 15,
+      "class": "bicycle",
+      "id": 668
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 15,
+      "class": "motorcycle",
+      "id": 655
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 15,
+      "class": "pedestrian",
+      "id": 662
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0038",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 664,
+      "to": 662
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 662
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 662
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0038",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 662,
+      "to": 661
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 661
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0038",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 667,
+      "to": 674
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 662
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0038",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 659,
+      "to": 676
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0038",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 676
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0039",
+      "frame": 4,
+      "class": "motorcycle",
+      "from": 701,
+      "to": 695
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0039",
+      "frame": 11,
+      "class": "bicycle",
+      "id": 707
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0039",
+      "frame": 18,
+      "class": "pedestrian",
+      "id": 718
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0039",
+      "frame": 27,
+      "class": "motorcycle",
+      "from": 730,
+      "to": 733
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0039",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 717,
+      "to": 718
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0039",
+      "frame": 29,
+      "class": "motorcycle",
+      "from": 733,
+      "to": 730
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0039",
+      "frame": 35,
+      "class": "bicycle",
+      "id": 734
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0039",
+      "frame": 39,
+      "class": "bicycle",
+      "id": 734
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0092",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 765
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0092",
+      "frame": 36,
+      "class": "pedestrian",
+      "id": 782
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0092",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 778,
+      "to": 785
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0093",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 820,
+      "to": 829
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0093",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 829
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0093",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 824,
+      "to": 830
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0093",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 830
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0094",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 893
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0094",
+      "frame": 27,
+      "class": "bicycle",
+      "id": 902
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0094",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 913
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0094",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 914,
+      "to": 920
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0095",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 925,
+      "to": 952
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0095",
+      "frame": 5,
+      "class": "pedestrian",
+      "from": 927,
+      "to": 951
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0095",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 947,
+      "to": 956
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 955
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 956
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0095",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 952,
+      "to": 961
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 961
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 955
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 924
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0095",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 961
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0096",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 981,
+      "to": 982
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0096",
+      "frame": 4,
+      "class": "pedestrian",
+      "from": 982,
+      "to": 990
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 984
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0096",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 984,
+      "to": 999
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0096",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 989,
+      "to": 999
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0096",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 999,
+      "to": 989
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 993
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 993
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 24,
+      "class": "bicycle",
+      "id": 998
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0096",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 992,
+      "to": 1014
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1014
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0096",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 1021
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0097",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 1035,
+      "to": 1034
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 2,
+      "class": "pedestrian",
+      "id": 1034
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 3,
+      "class": "pedestrian",
+      "from": 1034,
+      "to": 1035
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 8,
+      "class": "pedestrian",
+      "from": 1035,
+      "to": 1042
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 1042,
+      "to": 1035
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 1041
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 1035,
+      "to": 1042
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0097",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 1042,
+      "to": 1035
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 1035
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 1035
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 20,
+      "class": "pedestrian",
+      "from": 1035,
+      "to": 1046
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 1046
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0097",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 1038,
+      "to": 1052
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1028
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 1057
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0097",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 1064
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0097",
+      "frame": 38,
+      "class": "pedestrian",
+      "from": 1070,
+      "to": 1076
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0098",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 1099
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0098",
+      "frame": 23,
+      "class": "bicycle",
+      "id": 1122
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0098",
+      "frame": 26,
+      "class": "bicycle",
+      "from": 1122,
+      "to": 1124
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0098",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1119
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 16,
+      "class": "pedestrian",
+      "id": 1130
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 18,
+      "class": "pedestrian",
+      "id": 1155
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 1158
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 28,
+      "class": "pedestrian",
+      "id": 1158
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 1174
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 1178
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0099",
+      "frame": 35,
+      "class": "motorcycle",
+      "from": 1177,
+      "to": 1194
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 35,
+      "class": "motorcycle",
+      "id": 1194
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 35,
+      "class": "pedestrian",
+      "id": 1158
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0099",
+      "frame": 35,
+      "class": "bicycle",
+      "from": 1160,
+      "to": 1189
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0099",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 1169,
+      "to": 1197
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 37,
+      "class": "pedestrian",
+      "id": 1197
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 37,
+      "class": "motorcycle",
+      "id": 1194
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0099",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 1168
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 6,
+      "class": "bicycle",
+      "id": 1212
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 9,
+      "class": "bicycle",
+      "id": 1223
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 9,
+      "class": "bicycle",
+      "id": 1212
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 15,
+      "class": "bicycle",
+      "id": 1212
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 22,
+      "class": "bicycle",
+      "id": 1223
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0100",
+      "frame": 22,
+      "class": "bicycle",
+      "from": 1212,
+      "to": 1226
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 22,
+      "class": "bicycle",
+      "id": 1226
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 24,
+      "class": "bicycle",
+      "id": 1226
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0100",
+      "frame": 26,
+      "class": "bicycle",
+      "from": 1227,
+      "to": 1230
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 26,
+      "class": "bicycle",
+      "id": 1230
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 27,
+      "class": "bicycle",
+      "id": 1226
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 33,
+      "class": "bicycle",
+      "id": 1226
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0100",
+      "frame": 38,
+      "class": "bicycle",
+      "id": 1226
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 3,
+      "class": "bicycle",
+      "id": 1239
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 5,
+      "class": "bicycle",
+      "id": 1239
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 7,
+      "class": "bicycle",
+      "id": 1239
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 14,
+      "class": "bicycle",
+      "id": 1239
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 1245
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 1245
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 20,
+      "class": "pedestrian",
+      "id": 1261
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0101",
+      "frame": 21,
+      "class": "pedestrian",
+      "from": 1264,
+      "to": 1280
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 21,
+      "class": "pedestrian",
+      "id": 1245
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 22,
+      "class": "pedestrian",
+      "id": 1263
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 23,
+      "class": "pedestrian",
+      "id": 1252
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 1278
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0101",
+      "frame": 26,
+      "class": "pedestrian",
+      "from": 1288,
+      "to": 1295
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 26,
+      "class": "pedestrian",
+      "id": 1252
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1274
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 28,
+      "class": "pedestrian",
+      "id": 1286
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 30,
+      "class": "pedestrian",
+      "id": 1261
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1286
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1259
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0101",
+      "frame": 32,
+      "class": "bicycle",
+      "from": 1299,
+      "to": 1308
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1295
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0101",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 1245,
+      "to": 1295
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 1273
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0101",
+      "frame": 34,
+      "class": "pedestrian",
+      "from": 1295,
+      "to": 1245
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0101",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 1259,
+      "to": 1253
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0101",
+      "frame": 35,
+      "class": "pedestrian",
+      "from": 1295,
+      "to": 1311
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0101",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 1286
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 2,
+      "class": "pedestrian",
+      "from": 1354,
+      "to": 1353
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 3,
+      "class": "pedestrian",
+      "id": 1352
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 5,
+      "class": "pedestrian",
+      "id": 1352
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 6,
+      "class": "pedestrian",
+      "from": 1331,
+      "to": 1372
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 8,
+      "class": "pedestrian",
+      "id": 1352
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 9,
+      "class": "pedestrian",
+      "from": 1325,
+      "to": 1381
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 9,
+      "class": "pedestrian",
+      "id": 1381
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 1375,
+      "to": 1384
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 1384
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 1381,
+      "to": 1385
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 1371
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "from": 1344,
+      "to": 1380
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 10,
+      "class": "pedestrian",
+      "id": 1380
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 1377,
+      "to": 1389
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 1389
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 1328
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 1326
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 1347
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "from": 1378,
+      "to": 1377
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 11,
+      "class": "pedestrian",
+      "id": 1377
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 1323,
+      "to": 1383
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 1340,
+      "to": 1386
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 1386
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 12,
+      "class": "pedestrian",
+      "id": 1380
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 12,
+      "class": "pedestrian",
+      "from": 1377,
+      "to": 1378
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 1383,
+      "to": 1395
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 1384
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 1385,
+      "to": 1381
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 13,
+      "class": "pedestrian",
+      "id": 1347
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 13,
+      "class": "pedestrian",
+      "from": 1356,
+      "to": 1353
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 1395,
+      "to": 1372
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 1378
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 14,
+      "class": "pedestrian",
+      "id": 1360
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 14,
+      "class": "pedestrian",
+      "from": 1353,
+      "to": 1356
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 15,
+      "class": "pedestrian",
+      "from": 1372,
+      "to": 1395
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 15,
+      "class": "pedestrian",
+      "from": 1380,
+      "to": 1372
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 15,
+      "class": "pedestrian",
+      "id": 1372
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 1395,
+      "to": 1380
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 16,
+      "class": "pedestrian",
+      "from": 1328,
+      "to": 1347
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 17,
+      "class": "pedestrian",
+      "id": 1389
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 19,
+      "class": "pedestrian",
+      "from": 1396,
+      "to": 1392
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 19,
+      "class": "pedestrian",
+      "id": 1392
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 22,
+      "class": "pedestrian",
+      "from": 1414,
+      "to": 1412
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 23,
+      "class": "pedestrian",
+      "from": 1391,
+      "to": 1419
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 1371
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 24,
+      "class": "pedestrian",
+      "from": 1412,
+      "to": 1415
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 24,
+      "class": "pedestrian",
+      "id": 1415
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 25,
+      "class": "pedestrian",
+      "from": 1408,
+      "to": 1428
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 25,
+      "class": "pedestrian",
+      "from": 1430,
+      "to": 1424
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 26,
+      "class": "pedestrian",
+      "from": 1411,
+      "to": 1424
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 1424,
+      "to": 1411
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 1424,
+      "to": 1429
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1429
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "from": 1424,
+      "to": 1435
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1435
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1415
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 27,
+      "class": "pedestrian",
+      "id": 1414
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 1432,
+      "to": 1450
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 1396,
+      "to": 1449
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 1390,
+      "to": 1447
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 28,
+      "class": "pedestrian",
+      "from": 1382,
+      "to": 1434
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 1379
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 1450,
+      "to": 1432
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 29,
+      "class": "pedestrian",
+      "from": 1434,
+      "to": 1382
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 29,
+      "class": "pedestrian",
+      "id": 1414
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 30,
+      "class": "pedestrian",
+      "from": 1414,
+      "to": 1445
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1452,
+      "to": 1442
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1442
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1416,
+      "to": 1457
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1457
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1432,
+      "to": 1411
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1431,
+      "to": 1444
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1443,
+      "to": 1445
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1445
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1423,
+      "to": 1462
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1462
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1437
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1412
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1415,
+      "to": 1428
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "from": 1420,
+      "to": 1432
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 31,
+      "class": "pedestrian",
+      "id": 1432
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1442,
+      "to": 1452
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1433,
+      "to": 1457
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1457
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1444,
+      "to": 1431
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1445,
+      "to": 1443
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "id": 1442
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1412,
+      "to": 1444
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1452,
+      "to": 1467
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 32,
+      "class": "pedestrian",
+      "from": 1428,
+      "to": 1415
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 33,
+      "class": "pedestrian",
+      "from": 1452,
+      "to": 1442
+    },
+    {
+      "type": "reid_fail",
+      "scene": "scene-0102",
+      "frame": 34,
+      "class": "pedestrian",
+      "from": 1442,
+      "to": 1452
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 34,
+      "class": "pedestrian",
+      "id": 1452
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 1463,
+      "to": 1476
+    },
+    {
+      "type": "idsw",
+      "scene": "scene-0102",
+      "frame": 37,
+      "class": "pedestrian",
+      "from": 1469,
+      "to": 1473
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 38,
+      "class": "pedestrian",
+      "id": 1467
+    },
+    {
+      "type": "frag",
+      "scene": "scene-0102",
+      "frame": 39,
+      "class": "pedestrian",
+      "id": 1473
+    }
+  ]
+}

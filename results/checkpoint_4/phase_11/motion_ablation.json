@@ -1,0 +1,178 @@
+{
+ "split": "train61 (development; pedestrian devkit)",
+ "variants": {
+  "M0_E2": {
+   "pedestrian_AMOTA": 0.8696523445638469,
+   "pedestrian_IDS": 86.0,
+   "VRU_FRAG": 53.0,
+   "recall": 0.9192033923973951,
+   "AMOTP": 0.32016510440251267,
+   "FP": 1899.0,
+   "tracker_ms_mean": 2.6732932575277046,
+   "stats": {
+    "births": 3047,
+    "reactivations": 792
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M0_E2.json --split-name {split}"
+  },
+  "M1_dir0.1": {
+   "pedestrian_AMOTA": 0.8695390787825217,
+   "pedestrian_IDS": 88.0,
+   "VRU_FRAG": 53.0,
+   "recall": 0.919127669241254,
+   "AMOTP": 0.31978886405576584,
+   "FP": 1904.0,
+   "tracker_ms_mean": 3.371657444492473,
+   "stats": {
+    "births": 3047,
+    "reactivations": 792,
+    "rows_with_motion_terms": 13883,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M1_dir0.1.json --split-name {split}"
+  },
+  "M2_traj0.1": {
+   "pedestrian_AMOTA": 0.8697321844461611,
+   "pedestrian_IDS": 89.0,
+   "VRU_FRAG": 52.0,
+   "recall": 0.919657731334242,
+   "AMOTP": 0.3167978831775665,
+   "FP": 1918.0,
+   "tracker_ms_mean": 3.777690568304861,
+   "stats": {
+    "births": 3044,
+    "reactivations": 795,
+    "rows_with_motion_terms": 13875,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M2_traj0.1.json --split-name {split}"
+  },
+  "M1_dir0.3": {
+   "pedestrian_AMOTA": 0.8694835104469927,
+   "pedestrian_IDS": 88.0,
+   "VRU_FRAG": 53.0,
+   "recall": 0.9192033923973951,
+   "AMOTP": 0.3196196637973784,
+   "FP": 1904.0,
+   "tracker_ms_mean": 2.805662605881777,
+   "stats": {
+    "births": 3047,
+    "reactivations": 792,
+    "rows_with_motion_terms": 13883,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M1_dir0.3.json --split-name {split}"
+  },
+  "M2_traj0.3": {
+   "pedestrian_AMOTA": 0.8685473855487593,
+   "pedestrian_IDS": 94.0,
+   "VRU_FRAG": 48.0,
+   "recall": 0.8998182644252612,
+   "AMOTP": 0.31699996191291396,
+   "FP": 1699.0,
+   "tracker_ms_mean": 3.2986235929928425,
+   "stats": {
+    "births": 3045,
+    "reactivations": 793,
+    "rows_with_motion_terms": 13872,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M2_traj0.3.json --split-name {split}"
+  },
+  "M1_dir1.0": {
+   "pedestrian_AMOTA": 0.8691696275850213,
+   "pedestrian_IDS": 87.0,
+   "VRU_FRAG": 53.0,
+   "recall": 0.9187490534605482,
+   "AMOTP": 0.31905258993745694,
+   "FP": 1898.0,
+   "tracker_ms_mean": 3.0316647127328666,
+   "stats": {
+    "births": 3046,
+    "reactivations": 793,
+    "rows_with_motion_terms": 13883,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M1_dir1.0.json --split-name {split}"
+  },
+  "M2_traj1.0": {
+   "pedestrian_AMOTA": 0.8680491595500813,
+   "pedestrian_IDS": 100.0,
+   "VRU_FRAG": 52.0,
+   "recall": 0.8998182644252612,
+   "AMOTP": 0.31295553010252686,
+   "FP": 1713.0,
+   "tracker_ms_mean": 3.021954561357185,
+   "stats": {
+    "births": 3046,
+    "reactivations": 793,
+    "rows_with_motion_terms": 13876,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M2_traj1.0.json --split-name {split}"
+  },
+  "D_defer0.05": {
+   "pedestrian_AMOTA": 0.8298945895684507,
+   "pedestrian_IDS": 83.0,
+   "VRU_FRAG": 68.0,
+   "recall": 0.8742995608056944,
+   "AMOTP": 0.4024206868020143,
+   "FP": 1431.0,
+   "tracker_ms_mean": 2.392700836928039,
+   "stats": {
+    "births": 3082,
+    "reactivations": 732,
+    "rows_with_motion_terms": 0,
+    "ambiguous_rows": 0,
+    "deferred": 726
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/D_defer0.05.json --split-name {split}"
+  },
+  "D_defer0.1": {
+   "pedestrian_AMOTA": 0.8316674666091192,
+   "pedestrian_IDS": 90.0,
+   "VRU_FRAG": 84.0,
+   "recall": 0.8728608208390126,
+   "AMOTP": 0.40013331382153583,
+   "FP": 1482.0,
+   "tracker_ms_mean": 2.2189696268472563,
+   "stats": {
+    "births": 3107,
+    "reactivations": 677,
+    "rows_with_motion_terms": 0,
+    "ambiguous_rows": 0,
+    "deferred": 1063
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/D_defer0.1.json --split-name {split}"
+  },
+  "M3_combined": {
+   "pedestrian_AMOTA": 0.869588362780207,
+   "pedestrian_IDS": 90.0,
+   "VRU_FRAG": 52.0,
+   "recall": 0.919657731334242,
+   "AMOTP": 0.31685686083952036,
+   "FP": 1919.0,
+   "tracker_ms_mean": 3.984972874932177,
+   "stats": {
+    "births": 3044,
+    "reactivations": 795,
+    "rows_with_motion_terms": 13875,
+    "ambiguous_rows": 0,
+    "deferred": 0
+   },
+   "args": "--route-json artifacts/checkpoint_4/phase_11/routes/M3_combined.json --split-name {split}"
+  }
+ },
+ "selection": {
+  "best_dir": "M1_dir0.1",
+  "best_traj": "M2_traj0.1",
+  "best_defer": "D_defer0.1",
+  "terms": "--dir-weight 0.1 --traj-weight 0.1"
+ }
+}

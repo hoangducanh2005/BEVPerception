@@ -30,6 +30,7 @@ def parse_args():
     p.add_argument("--eval-set", default="mini_val")
     p.add_argument("--scenes", nargs="*", default=None, help="restrict eval_set to these scene names")
     p.add_argument("--render-curves", action="store_true")
+    p.add_argument("--classes", nargs="*", default=None, help="tracking only: evaluate just these classes (default: all 7)")
     return p.parse_args()
 
 
@@ -62,6 +63,8 @@ def restrict_to_eval_set(nusc, args):
     tokens = {s["token"] for s in nusc.sample if nusc.get("scene", s["scene_token"])["name"] in scene_names}
     data = json.loads(Path(args.result_json).read_text())
     kept = {k: v for k, v in data["results"].items() if k in tokens}
+    if getattr(args, "classes", None):  # the devkit rejects boxes of classes outside a restricted config
+        kept = {k: [b for b in v if b.get("tracking_name", b.get("detection_name")) in args.classes] for k, v in kept.items()}
     missing = tokens - set(kept)
     if missing:
         raise SystemExit("%d evaluated samples have no prediction entry" % len(missing))
@@ -115,16 +118,42 @@ def main():
         from nuscenes.eval.tracking.evaluate import TrackingEval
 
         cfg = config_factory("tracking_nips_2019")
+        if args.classes:  # restrict the evaluated classes (dev-set grids only); the summary "amota" is then their mean
+            from nuscenes.eval.tracking.data_classes import TrackingConfig
+
+            content = cfg.serialize()
+            content["tracking_names"] = [c for c in content["tracking_names"] if c in args.classes]
+            content["pretty_tracking_names"] = {k: v for k, v in content["pretty_tracking_names"].items() if k in args.classes}
+            content["class_range"] = {k: v for k, v in content["class_range"].items() if k in args.classes}
+            all_names = list(cfg.tracking_names)
+            cfg = TrackingConfig.deserialize(content)
+            # TrackingConfig overwrites the module-global TRACKING_NAMES used to validate every GT / predicted box:
+            # restore it, and drop GT boxes of the excluded classes right after loading instead.
+            import nuscenes.eval.tracking.data_classes as tdc
+            import nuscenes.eval.tracking.evaluate as tev
+
+            tdc.TRACKING_NAMES = all_names
+            original_load_gt = tev.load_gt
+
+            def load_gt_restricted(*a, **k):
+                boxes = original_load_gt(*a, **k)
+                for token in boxes.sample_tokens:
+                    boxes.boxes[token] = [b for b in boxes.boxes[token] if b.tracking_name in args.classes]
+                return boxes
+
+            tev.load_gt = load_gt_restricted
         evaluator = TrackingEval(cfg, str(args.result_json), args.eval_set, str(args.output_dir), args.version, args.data_root, verbose=False, render_classes=None)
         summary = evaluator.main(render_curves=args.render_curves)
         keys = ("amota", "amotp", "recall", "motar", "mota", "motp", "ids", "frag", "tp", "fp", "fn", "gt", "tid", "lgd", "faf")
-        rows = {name: {k: summary["label_metrics"][k][name] for k in keys if k in summary["label_metrics"]} for name in VRU}
+        evaluated = [n for n in VRU if n in summary["label_metrics"]["amota"]]  # all three unless --classes restricts
+        rows = {name: {k: summary["label_metrics"][k][name] for k in keys if k in summary["label_metrics"]} for name in evaluated}
         compact = {k: summary.get(k) for k in keys}
         compact["per_class_vru"] = rows
-        vru_amota = [rows[n]["amota"] for n in VRU if rows[n]["amota"] == rows[n]["amota"]]
+        vru_amota = [rows[n]["amota"] for n in rows if rows[n]["amota"] == rows[n]["amota"]]
         compact["VRU_mean_amota"] = sum(vru_amota) / len(vru_amota) if vru_amota else None
     compact["eval_set"] = args.eval_set
     compact["scenes"] = args.scenes
+    compact["classes"] = args.classes or "all"
     compact["result_json"] = str(args.result_json)
     (args.output_dir / "compact_metrics.json").write_text(json.dumps(compact, indent=2))
     print(json.dumps({k: v for k, v in compact.items() if k not in ("per_class_ap_all",)}, indent=2))

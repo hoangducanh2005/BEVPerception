@@ -96,3 +96,21 @@ def test_uniad_weights_load_into_compatible_modules():
     assert any(k.startswith("decoder.layers.5.attentions.1") for k in report["loaded"])
     assert "query_embedding.weight" in report["loaded"]
     assert all(k.startswith(("bev_adapter.proj", "proposal_")) for k in report["not_initialised"])
+
+
+def test_proposal_index_maps_detection_queries_to_source_proposals():
+    """Checkpoint-3 H2: each detection-query embedding must map back to its BEVFusion proposal row."""
+
+    torch.manual_seed(0)
+    model = BEVFusionTrackFormer(TrackFormerConfig(query_mode="proposal", use_temporal_bev=False, score_thresh=0.0, filter_score_thresh=0.0)).eval()
+    props = _proposals(6)
+    props["scores"] = np.array([0.3, 0.9, 0.01, 0.6, 0.8, 0.5])  # row 2 is below proposal_min_score
+    props["boxes"][5, 0] = 60.0  # row 5 is outside the 51.2 m query range
+    bev = torch.randn(1, 512, 180, 180)
+    out = model.forward_inference(bev, None, props, _pose(), 0.0, "s")
+    np.testing.assert_array_equal(out["proposal_index"], [1, 4, 3, 0])  # kept rows, by descending score
+    assert out["proposal_embeddings"].shape == (4, model.cfg.embed_dims)
+    # the second frame also carries track queries; only this frame's detection queries are reported
+    out2 = model.forward_inference(bev, None, props, _pose(), 0.5, "s")
+    np.testing.assert_array_equal(out2["proposal_index"], [1, 4, 3, 0])
+    assert out2["proposal_embeddings"].shape[0] == 4

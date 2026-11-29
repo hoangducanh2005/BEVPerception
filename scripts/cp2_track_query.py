@@ -40,6 +40,9 @@ def main() -> int:
     p.add_argument("--score-thresh", type=float, default=None, help="override birth threshold")
     p.add_argument("--filter-score-thresh", type=float, default=None, help="override output/sleep threshold")
     p.add_argument("--device", default="cuda:0")
+    p.add_argument("--detection-only", action="store_true",
+                   help="reset the query state every frame: per-proposal embeddings depend only on the current BEV + proposals "
+                        "(checkpoint-3 H2 feature extraction; the tracking outputs of this mode are not a tracker)")
     args = p.parse_args()
     ckpt = torch.load(str(args.checkpoint), map_location="cpu")
     cfg = TrackFormerConfig(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in ckpt["config"].items()})
@@ -54,6 +57,7 @@ def main() -> int:
     detections = pickle.load(args.detections.open("rb"))
     buffer = TemporalBEVBuffer(history=args.history)
     tracks, sub_track, sub_det, latency, temporal_ms, embeddings = {}, {}, {}, [], [], {}
+    proposal_emb: dict[str, dict] = {}
     history_by_id: dict[tuple[str, int], list] = {}
     torch.cuda.reset_peak_memory_stats()
     for record in records:
@@ -70,6 +74,8 @@ def main() -> int:
         torch.cuda.synchronize()
         t1 = time.perf_counter()
         det = detections[record["token"]]
+        if args.detection_only:
+            model.reset()
         out = model.forward_inference(bev, hist_ctx, {"boxes": det["boxes"], "scores": det["scores"], "labels": det["labels"]}, record["lidar2global"], record["timestamp"], record["scene_name"])
         torch.cuda.synchronize()
         t2 = time.perf_counter()
@@ -91,6 +97,11 @@ def main() -> int:
             "history_global": hists,
         }
         embeddings[record["token"]] = out["embeddings"].astype(np.float16)
+        proposal_emb[record["token"]] = {
+            "det_index": out["proposal_index"].astype(np.int32),
+            "emb": out["proposal_embeddings"].astype(np.float16),
+            "decoded_boxes": out["proposal_decoded_boxes"].astype(np.float32),
+        }
         sub_track[record["token"]] = tracking_entries(record["token"], out["boxes"], out["scores"], names, out["ids"], record["lidar2global"], keep_classes=TRACKING_CLASSES)
         det_names = [DETECTION_CLASSES[int(label)] for label in out["det_labels"]]
         sub_det[record["token"]] = detection_entries(record["token"], out["det_boxes"], out["det_scores"], det_names, record["lidar2global"])
@@ -99,6 +110,8 @@ def main() -> int:
         pickle.dump({"method": "B: BEVFusion + temporal BEV + query tracking", "checkpoint": str(args.checkpoint), "config": ckpt["config"], "tracks": tracks}, handle)
     with (args.output_dir / "track_embeddings.pkl").open("wb") as handle:
         pickle.dump(embeddings, handle)
+    with (args.output_dir / "proposal_embeddings.pkl").open("wb") as handle:
+        pickle.dump(proposal_emb, handle)
     write_submission(args.output_dir / "submission_track.json", sub_track)
     write_submission(args.output_dir / "submission_det.json", sub_det)
     lat = np.asarray(latency[3:] or latency)

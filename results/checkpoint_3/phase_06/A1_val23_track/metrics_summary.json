@@ -1,0 +1,244 @@
+{
+  "label_metrics": {
+    "amota": {
+      "bicycle": 0.567075122243861,
+      "bus": 0.8488952830794936,
+      "car": 0.8158900566858218,
+      "motorcycle": 0.6637009752066708,
+      "pedestrian": 0.7905718570332445,
+      "trailer": 0.0,
+      "truck": 0.6652226848717968
+    },
+    "amotp": {
+      "bicycle": 0.9150967013460889,
+      "bus": 0.6282544593923085,
+      "car": 0.44560255479901434,
+      "motorcycle": 0.6304982071011478,
+      "pedestrian": 0.4808645331532303,
+      "trailer": 0.3181777411348309,
+      "truck": 0.618767984557612
+    },
+    "recall": {
+      "bicycle": 0.6182795698924731,
+      "bus": 0.8754863813229572,
+      "car": 0.8488059912392256,
+      "motorcycle": 0.7636363636363637,
+      "pedestrian": 0.8578108763422237,
+      "trailer": 1.0,
+      "truck": 0.7751586582048957
+    },
+    "motar": {
+      "bicycle": 0.8956521739130435,
+      "bus": 0.9955555555555555,
+      "car": 0.8932885906040268,
+      "motorcycle": 0.7619047619047619,
+      "pedestrian": 0.8169934640522876,
+      "trailer": 0.0,
+      "truck": 0.7798594847775175
+    },
+    "gt": {
+      "bicycle": 558.0,
+      "bus": 257.0,
+      "car": 7077.0,
+      "motorcycle": 110.0,
+      "pedestrian": 5774.0,
+      "trailer": 26.0,
+      "truck": 1103.0
+    },
+    "mota": {
+      "bicycle": 0.553763440860215,
+      "bus": 0.8715953307392996,
+      "car": 0.7522961706937968,
+      "motorcycle": 0.5818181818181818,
+      "pedestrian": 0.6927606511950122,
+      "trailer": 0.0,
+      "truck": 0.6038077969174978
+    },
+    "motp": {
+      "bicycle": 0.21052253600498896,
+      "bus": 0.37327020946398093,
+      "car": 0.21606837903345535,
+      "motorcycle": 0.23826201969234626,
+      "pedestrian": 0.27205852546495535,
+      "trailer": 0.2764633307448293,
+      "truck": 0.32174116561607785
+    },
+    "mt": {
+      "bicycle": 17.0,
+      "bus": 11.0,
+      "car": 375.0,
+      "motorcycle": 9.0,
+      "pedestrian": 316.0,
+      "trailer": 2.0,
+      "truck": 40.0
+    },
+    "ml": {
+      "bicycle": 10.0,
+      "bus": 2.0,
+      "car": 80.0,
+      "motorcycle": 2.0,
+      "pedestrian": 49.0,
+      "trailer": 0.0,
+      "truck": 20.0
+    },
+    "faf": {
+      "bicycle": 10.027855153203342,
+      "bus": 0.4629629629629629,
+      "car": 77.5609756097561,
+      "motorcycle": 27.397260273972602,
+      "pedestrian": 131.76470588235293,
+      "trailer": 64.58333333333334,
+      "truck": 34.94423791821561
+    },
+    "tp": {
+      "bicycle": 345.0,
+      "bus": 225.0,
+      "car": 5960.0,
+      "motorcycle": 84.0,
+      "pedestrian": 4896.0,
+      "trailer": 26.0,
+      "truck": 854.0
+    },
+    "fp": {
+      "bicycle": 36.0,
+      "bus": 1.0,
+      "car": 636.0,
+      "motorcycle": 20.0,
+      "pedestrian": 896.0,
+      "trailer": 31.0,
+      "truck": 188.0
+    },
+    "fn": {
+      "bicycle": 213.0,
+      "bus": 32.0,
+      "car": 1070.0,
+      "motorcycle": 26.0,
+      "pedestrian": 821.0,
+      "trailer": 0.0,
+      "truck": 248.0
+    },
+    "ids": {
+      "bicycle": 0.0,
+      "bus": 0.0,
+      "car": 47.0,
+      "motorcycle": 0.0,
+      "pedestrian": 57.0,
+      "trailer": 0.0,
+      "truck": 1.0
+    },
+    "frag": {
+      "bicycle": 0.0,
+      "bus": 0.0,
+      "car": 32.0,
+      "motorcycle": 0.0,
+      "pedestrian": 37.0,
+      "trailer": 0.0,
+      "truck": 1.0
+    },
+    "tid": {
+      "bicycle": 1.5357142857142858,
+      "bus": 0.19230769230769232,
+      "car": 0.3189252336448598,
+      "motorcycle": 0.7333333333333333,
+      "pedestrian": 0.35444743935309975,
+      "trailer": 0.0,
+      "truck": 0.6111111111111112
+    },
+    "lgd": {
+      "bicycle": 1.5357142857142858,
+      "bus": 0.2692307692307692,
+      "car": 0.4649532710280374,
+      "motorcycle": 0.7666666666666667,
+      "pedestrian": 0.6495956873315364,
+      "trailer": 0.0,
+      "truck": 0.6944444444444444
+    }
+  },
+  "eval_time": 137.8839077949524,
+  "cfg": {
+    "tracking_names": [
+      "bicycle",
+      "bus",
+      "car",
+      "motorcycle",
+      "pedestrian",
+      "trailer",
+      "truck"
+    ],
+    "pretty_tracking_names": {
+      "bicycle": "Bicycle",
+      "bus": "Bus",
+      "car": "Car",
+      "motorcycle": "Motorcycle",
+      "pedestrian": "Pedestrian",
+      "trailer": "Trailer",
+      "truck": "Truck"
+    },
+    "tracking_colors": {
+      "bicycle": "C9",
+      "bus": "C2",
+      "car": "C0",
+      "motorcycle": "C6",
+      "pedestrian": "C5",
+      "trailer": "C3",
+      "truck": "C1"
+    },
+    "class_range": {
+      "car": 50,
+      "truck": 50,
+      "bus": 50,
+      "trailer": 50,
+      "pedestrian": 40,
+      "motorcycle": 40,
+      "bicycle": 40
+    },
+    "dist_fcn": "center_distance",
+    "dist_th_tp": 2.0,
+    "min_recall": 0.1,
+    "max_boxes_per_sample": 500,
+    "metric_worst": {
+      "amota": 0.0,
+      "amotp": 2.0,
+      "recall": 0.0,
+      "motar": 0.0,
+      "mota": 0.0,
+      "motp": 2.0,
+      "mt": 0.0,
+      "ml": -1.0,
+      "faf": 500,
+      "gt": -1,
+      "tp": 0.0,
+      "fp": -1.0,
+      "fn": -1.0,
+      "ids": -1.0,
+      "frag": -1.0,
+      "tid": 20,
+      "lgd": 20
+    },
+    "num_thresholds": 40
+  },
+  "amota": 0.6216222827315555,
+  "amotp": 0.5767517402120331,
+  "recall": 0.8198825486625915,
+  "motar": 0.734750575829599,
+  "gt": 2129.285714285714,
+  "mota": 0.5794345103177149,
+  "motp": 0.27262659514580484,
+  "mt": 770.0,
+  "ml": 163.0,
+  "faf": 49.5344758762567,
+  "tp": 12390.0,
+  "fp": 1808.0,
+  "fn": 2410.0,
+  "ids": 105.0,
+  "frag": 70.0,
+  "tid": 0.5351198707806261,
+  "lgd": 0.6258007320593915,
+  "meta": {
+    "use_camera": true,
+    "use_lidar": true,
+    "use_radar": false,
+    "use_map": false,
+    "use_external": false
+  }
+}

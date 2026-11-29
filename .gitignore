@@ -42,3 +42,4 @@ results/**/filtered_*.json
 results/**/submission_*.json
 results/**/plots/
 *.pkl
+results/**/*_prelim.json

@@ -135,6 +135,8 @@ class BEVFusionTrackFormer(nn.Module):
             mem_padding_mask=torch.ones(n, self.memory_bank.max_his_length, dtype=torch.bool, device=dev),
             save_period=torch.zeros(n, device=dev),
             is_det_query=torch.ones(n, dtype=torch.bool, device=dev),  # True only in the frame the query is created
+            # index into the frame's BEVFusion proposal arrays (-1 = learned query); bookkeeping only, never computed on
+            proposal_index=torch.full((n,), -1, dtype=torch.long, device=dev),
         )
 
     def detection_queries(self, bev_map: torch.Tensor, proposals: dict | None) -> Instances:
@@ -150,6 +152,7 @@ class BEVFusionTrackFormer(nn.Module):
             pc = self.pc.to(dev)
             keep = (scores >= self.cfg.proposal_min_score) & (boxes[:, 0].abs() < pc[3]) & (boxes[:, 1].abs() < pc[4])
             order = torch.argsort(scores[keep], descending=True)[: self.cfg.max_proposals]
+            source_index = torch.nonzero(keep).flatten()[order]
             boxes, scores, labels = boxes[keep][order], scores[keep][order], labels[keep][order]
             if len(boxes):
                 norm = self._norm_xyz(boxes[:, :3]).clamp(0.0, 1.0)
@@ -159,7 +162,9 @@ class BEVFusionTrackFormer(nn.Module):
                 extra = torch.cat([code[:, 2:4], code[:, 5:10]], dim=1)  # log l, log w, log h, sin, cos, vx, vy
                 onehot = torch.nn.functional.one_hot(labels, self.cfg.num_classes).float()
                 feat = self.proposal_feat(torch.cat([sampled, onehot, scores[:, None], extra], dim=1))
-                parts.append(self._blank(torch.cat([pos, feat], dim=1), inverse_sigmoid(norm)))
+                part = self._blank(torch.cat([pos, feat], dim=1), inverse_sigmoid(norm))
+                part.proposal_index = source_index
+                parts.append(part)
         if not parts:
             return self._blank(torch.zeros(0, 2 * self.cfg.embed_dims, device=dev), torch.zeros(0, 3, device=dev))
         return Instances.cat(parts)
@@ -253,6 +258,13 @@ class BEVFusionTrackFormer(nn.Module):
         out = self.decode(inst, value)
         self._apply_outputs(inst, out)
         self._mark_sdc(inst)
+        # per-proposal decoder embeddings (detection queries of this frame), before lifecycle / QIM touch them
+        det_rows = inst.is_det_query & (inst.proposal_index >= 0)
+        proposal_out = {
+            "proposal_index": inst.proposal_index[det_rows].cpu().numpy(),
+            "proposal_embeddings": inst.output_embedding[det_rows].cpu().numpy().astype(np.float32),
+            "proposal_decoded_boxes": code_to_boxes(inst.pred_boxes[det_rows]).cpu().numpy().astype(np.float64),
+        }
         self.track_base.update(inst)
         active = (inst.obj_idxes >= 0) & (inst.scores >= self.cfg.filter_score_thresh)
         result = {
@@ -268,6 +280,7 @@ class BEVFusionTrackFormer(nn.Module):
         result["det_boxes"] = code_to_boxes(inst.pred_boxes[top]).cpu().numpy().astype(np.float64)
         result["det_scores"] = det_scores[top].cpu().numpy().astype(np.float64)
         result["det_labels"] = inst.pred_logits[top].argmax(-1).cpu().numpy()
+        result.update(proposal_out)
         inst = self.memory_bank(inst)
         tracks = self.query_interact(inst)
         self._state = {"tracks": tracks, "timestamp": timestamp, "l2g": np.asarray(lidar2global), "scene": scene}
