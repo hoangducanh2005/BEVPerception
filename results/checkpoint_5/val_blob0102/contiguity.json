@@ -1,0 +1,55 @@
+{
+ "meta": "/media/anhhd/New Volume/nuscenes/v1.0-trainval",
+ "cross_scene_prev_pointers": 0,
+ "blobs": {
+  "01": {
+   "root": "/media/anhhd/New Volume/nuscenes",
+   "files": 258107,
+   "unknown_files": 0,
+   "scene_index_range": [
+    0,
+    84
+   ],
+   "n_scenes_with_files": 85,
+   "all_sensor_files_expected": 258107,
+   "all_sensor_files_missing": 0
+  },
+  "02": {
+   "root": "/home/anhhd/dataset/nuscenes_2",
+   "files": 259566,
+   "unknown_files": 0,
+   "scene_index_range": [
+    85,
+    169
+   ],
+   "n_scenes_with_files": 85,
+   "all_sensor_files_expected": 259566,
+   "all_sensor_files_missing": 0
+  }
+ },
+ "overlap_files": {
+  "01&02": 0
+ },
+ "boundaries": [
+  {
+   "contiguous_indices": true,
+   "last_of_first": {
+    "index": 84,
+    "name": "scene-0102",
+    "log": "n008-2018-08-01-15-16-36-0400",
+    "location": "boston-seaport",
+    "t_first_us": 1533151580547760,
+    "t_last_us": 1533151599897593
+   },
+   "first_of_next": {
+    "index": 85,
+    "name": "scene-0103",
+    "log": "n008-2018-08-01-15-16-36-0400",
+    "location": "boston-seaport",
+    "t_first_us": 1533151603547590,
+    "t_last_us": 1533151622948227
+   },
+   "time_gap_s": 3.649997
+  }
+ ]
+}

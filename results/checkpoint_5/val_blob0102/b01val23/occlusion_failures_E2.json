@@ -1,0 +1,7066 @@
+{
+ "protocol": "Checkpoint-5 Phase 13: why do same-camera occlusion events lack a track at an end?\n\nInput: the Checkpoint-4 event benchmark (cp3_handoff_benchmark.py output) and, for the same method,\nits tracks.pkl, plus the raw BEVFusion detections (detections.pkl) and GT (records.pkl).\nFor every occlusion event whose outcome is no_track_before / no_track_after / no_track_both,\neach missing END (the visible keyframe where no tracker output of score >= 0.3 was matched to the\nGT within 2 m) is classified from the DETECTOR first, then the tracker:\n\n  detector level (decided from detections.pkl only, never from tracker output)\n    D1 no_detection          no BEVFusion box of any class within 2 m (any score)\n    D1b wrong_class          boxes within 2 m exist, but none of the GT class\n    D2a filtered_low_score   best same-class box within 2 m has score < det_score_min (0.1): never enters the tracker\n  tracker level (a same-class detection with score >= 0.1 exists within 2 m)\n    T2b low_score_output     a tracker output of the class is within 2 m but its score < 0.3: the track\n                             was updated by a 0.1-0.3 detection or is coasting with a decayed score\n    T2c below_birth          detection in [0.1, high_score) with no track output nearby: too weak to\n                             start a track, and no existing track took it\n    T3 taken_by_neighbour    an output of score >= 0.3 is within 2 m, but the benchmark matched it to\n                             another GT (two people, one confident box) -> crowd / association\n    T4 lifecycle             a detection >= high_score exists but no output nearby (should not happen\n                             for E2 except through deferral / reporting rules) -> inspect\n    T5 unexplained           anything else\n\nThe benchmark's own matching is recomputed (same class, 2 m, score >= 0.3, one-to-one Hungarian) so\n\"taken by neighbour\" is exact. GT is used for labelling only.\n",
+ "summary": {
+  "method": "E2_classspecific",
+  "events": 145,
+  "outcomes": {
+   "no_track_both": 69,
+   "no_track_before": 43,
+   "no_track_after": 33
+  },
+  "missing_ends": 214,
+  "categories": {
+   "D1_no_detection": {
+    "n": 6,
+    "share": 0.028037383177570093
+   },
+   "D1b_wrong_class": {
+    "n": 2,
+    "share": 0.009345794392523364
+   },
+   "D2a_filtered_low_score": {
+    "n": 54,
+    "share": 0.2523364485981308
+   },
+   "T2b_low_score_output": {
+    "n": 96,
+    "share": 0.4485981308411215
+   },
+   "T2c_below_birth": {
+    "n": 16,
+    "share": 0.07476635514018691
+   },
+   "T3_taken_by_neighbour": {
+    "n": 40,
+    "share": 0.18691588785046728
+   }
+  },
+  "detector_level": {
+   "n": 62,
+   "share": 0.2897196261682243
+  },
+  "tracker_level": {
+   "n": 152,
+   "share": 0.7102803738317758
+  },
+  "by_class": {
+   "pedestrian": {
+    "T2c_below_birth": 9,
+    "T2b_low_score_output": 84,
+    "D2a_filtered_low_score": 29,
+    "T3_taken_by_neighbour": 40,
+    "D1_no_detection": 4,
+    "D1b_wrong_class": 1
+   },
+   "bicycle": {
+    "T2c_below_birth": 7,
+    "D2a_filtered_low_score": 21,
+    "T2b_low_score_output": 9,
+    "D1_no_detection": 1,
+    "D1b_wrong_class": 1
+   },
+   "motorcycle": {
+    "D2a_filtered_low_score": 4,
+    "T2b_low_score_output": 3,
+    "D1_no_detection": 1
+   }
+  },
+  "low_score_output_status": {
+   "matched": 73,
+   "new": 21,
+   "coasted": 34,
+   "reactivated": 19
+  },
+  "gt_context_by_category": {
+   "T2c_below_birth": {
+    "median_num_pts": 1.0,
+    "median_range_m": 34.465612820324324,
+    "visibility_levels": {
+     "2": 7,
+     "4": 6,
+     "3": 3
+    }
+   },
+   "T2b_low_score_output": {
+    "median_num_pts": 2.0,
+    "median_range_m": 36.59717232291209,
+    "visibility_levels": {
+     "2": 35,
+     "4": 50,
+     "3": 11
+    }
+   },
+   "D2a_filtered_low_score": {
+    "median_num_pts": 1.0,
+    "median_range_m": 33.76688691780984,
+    "visibility_levels": {
+     "2": 22,
+     "4": 28,
+     "3": 4
+    }
+   },
+   "T3_taken_by_neighbour": {
+    "median_num_pts": 3.0,
+    "median_range_m": 29.032478068216065,
+    "visibility_levels": {
+     "3": 6,
+     "4": 19,
+     "2": 15
+    }
+   },
+   "D1_no_detection": {
+    "median_num_pts": 3.5,
+    "median_range_m": 31.816133648702085,
+    "visibility_levels": {
+     "4": 2,
+     "2": 3,
+     "3": 1
+    }
+   },
+   "D1b_wrong_class": {
+    "median_num_pts": 3.0,
+    "median_range_m": 36.16804003910067,
+    "visibility_levels": {
+     "4": 2
+    }
+   }
+  },
+  "det_score_histogram_tracker_level": {
+   "0.1": 42,
+   "0.2": 70,
+   "0.4": 8,
+   "0.7": 8,
+   "0.8": 4,
+   "0.6": 3,
+   "0.5": 8,
+   "0.3": 9
+  }
+ },
+ "examples": {
+  "T2c_below_birth": [
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 2,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "a721d524937f4a228fa6aac3296fb3bc",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.1930570751428604,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 22,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "ed71fa49b49c47aaa8f1de7880332ac8",
+    "gt_num_pts": 3,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.14889734983444214,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 19,
+    "end": "before",
+    "class": "bicycle",
+    "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+    "gt_num_pts": 1,
+    "gt_visibility": 4,
+    "best_same_class_det_score": 0.10777490586042404,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 29,
+    "end": "after",
+    "class": "bicycle",
+    "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+    "gt_num_pts": 1,
+    "gt_visibility": 4,
+    "best_same_class_det_score": 0.1213691458106041,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   }
+  ],
+  "T2b_low_score_output": [
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 6,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "a721d524937f4a228fa6aac3296fb3bc",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.27491074800491333,
+    "near_output_ids": [
+     32,
+     34
+    ],
+    "near_output_scores": [
+     0.275,
+     0.213
+    ],
+    "near_output_status": [
+     "matched",
+     "matched"
+    ]
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 3,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.21250435709953308,
+    "near_output_ids": [
+     32
+    ],
+    "near_output_scores": [
+     0.213
+    ],
+    "near_output_status": [
+     "new"
+    ]
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 4,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+    "gt_num_pts": 2,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.2039978802204132,
+    "near_output_ids": [
+     32,
+     34
+    ],
+    "near_output_scores": [
+     0.204,
+     0.201
+    ],
+    "near_output_status": [
+     "matched",
+     "new"
+    ]
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 6,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+    "gt_num_pts": 2,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.27491074800491333,
+    "near_output_ids": [
+     32,
+     34
+    ],
+    "near_output_scores": [
+     0.275,
+     0.213
+    ],
+    "near_output_status": [
+     "matched",
+     "matched"
+    ]
+   }
+  ],
+  "D2a_filtered_low_score": [
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 0,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.03735872358083725,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 19,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "c4655acf4f2b4dab817413eb13a9e22c",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.033927854150533676,
+    "near_output_ids": [
+     41
+    ],
+    "near_output_scores": [
+     0.054
+    ],
+    "near_output_status": [
+     "coasted"
+    ]
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 11,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "608723982c4f45e199437866a0d39316",
+    "gt_num_pts": 3,
+    "gt_visibility": 2,
+    "best_same_class_det_score": 0.09506548196077347,
+    "near_output_ids": [
+     24
+    ],
+    "near_output_scores": [
+     0.059
+    ],
+    "near_output_status": [
+     "coasted"
+    ]
+   },
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 22,
+    "end": "after",
+    "class": "bicycle",
+    "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+    "gt_num_pts": 1,
+    "gt_visibility": 4,
+    "best_same_class_det_score": 0.01771460846066475,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   }
+  ],
+  "T3_taken_by_neighbour": [
+   {
+    "scene": "scene-0003",
+    "frame_in_scene": 7,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "ed71fa49b49c47aaa8f1de7880332ac8",
+    "gt_num_pts": 1,
+    "gt_visibility": 3,
+    "best_same_class_det_score": 0.4399886727333069,
+    "near_output_ids": [
+     32,
+     34,
+     37
+    ],
+    "near_output_scores": [
+     0.44,
+     0.119,
+     0.241
+    ],
+    "near_output_status": [
+     "matched",
+     "matched",
+     "new"
+    ]
+   },
+   {
+    "scene": "scene-0016",
+    "frame_in_scene": 10,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "bb5df40edc7a4eefadeef01135536eb8",
+    "gt_num_pts": 23,
+    "gt_visibility": 4,
+    "best_same_class_det_score": 0.7115885615348816,
+    "near_output_ids": [
+     115,
+     117
+    ],
+    "near_output_scores": [
+     0.233,
+     0.712
+    ],
+    "near_output_status": [
+     "matched",
+     "matched"
+    ]
+   },
+   {
+    "scene": "scene-0016",
+    "frame_in_scene": 7,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "0cc2bfe4b1cf455cbab4373c59fc10aa",
+    "gt_num_pts": 29,
+    "gt_visibility": 3,
+    "best_same_class_det_score": 0.8627747893333435,
+    "near_output_ids": [
+     116,
+     130,
+     112,
+     134
+    ],
+    "near_output_scores": [
+     0.863,
+     0.597,
+     0.117,
+     0.159
+    ],
+    "near_output_status": [
+     "matched",
+     "matched",
+     "matched",
+     "matched"
+    ]
+   },
+   {
+    "scene": "scene-0016",
+    "frame_in_scene": 12,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+    "gt_num_pts": 7,
+    "gt_visibility": 4,
+    "best_same_class_det_score": 0.6540650725364685,
+    "near_output_ids": [
+     112,
+     116,
+     130
+    ],
+    "near_output_scores": [
+     0.382,
+     0.654,
+     0.278
+    ],
+    "near_output_status": [
+     "matched",
+     "matched",
+     "reactivated"
+    ]
+   }
+  ],
+  "D1_no_detection": [
+   {
+    "scene": "scene-0014",
+    "frame_in_scene": 38,
+    "end": "after",
+    "class": "bicycle",
+    "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+    "gt_num_pts": 1,
+    "gt_visibility": 4,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0016",
+    "frame_in_scene": 32,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "71bac8cb83ff493a81abeeb4d3abe9d8",
+    "gt_num_pts": 1,
+    "gt_visibility": 2,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0018",
+    "frame_in_scene": 6,
+    "end": "after",
+    "class": "pedestrian",
+    "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+    "gt_num_pts": 6,
+    "gt_visibility": 2,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0018",
+    "frame_in_scene": 6,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+    "gt_num_pts": 6,
+    "gt_visibility": 2,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   }
+  ],
+  "D1b_wrong_class": [
+   {
+    "scene": "scene-0093",
+    "frame_in_scene": 8,
+    "end": "before",
+    "class": "pedestrian",
+    "gt_instance": "dd369aa5b11444948fb209b36e51b221",
+    "gt_num_pts": 4,
+    "gt_visibility": 4,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   },
+   {
+    "scene": "scene-0098",
+    "frame_in_scene": 14,
+    "end": "before",
+    "class": "bicycle",
+    "gt_instance": "fb1021bfe74449c18639fe92ca4240d6",
+    "gt_num_pts": 2,
+    "gt_visibility": 4,
+    "best_same_class_det_score": null,
+    "near_output_ids": [],
+    "near_output_scores": [],
+    "near_output_status": []
+   }
+  ]
+ },
+ "ends": [
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 2,
+   "event_frames": [
+    2,
+    6
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "a721d524937f4a228fa6aac3296fb3bc",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 44.51563799747029,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.1930570751428604,
+   "n_dets_within_2m_any_class": 14,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 6,
+   "event_frames": [
+    2,
+    6
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "a721d524937f4a228fa6aac3296fb3bc",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 41.74887790782519,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.27491074800491333,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    32,
+    34
+   ],
+   "near_output_scores": [
+    0.275,
+    0.213
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 0,
+   "event_frames": [
+    0,
+    3
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 45.092502709427514,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.03735872358083725,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 3,
+   "event_frames": [
+    0,
+    3
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 42.894467935625194,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.21250435709953308,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    32
+   ],
+   "near_output_scores": [
+    0.213
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 4,
+   "event_frames": [
+    4,
+    6
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 42.169298763620674,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2039978802204132,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    32,
+    34
+   ],
+   "near_output_scores": [
+    0.204,
+    0.201
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 6,
+   "event_frames": [
+    4,
+    6
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "069a7d8902d14560b1890064b43a1a15",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 40.72101015038067,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.27491074800491333,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    32,
+    34
+   ],
+   "near_output_scores": [
+    0.275,
+    0.213
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 17,
+   "event_frames": [
+    17,
+    19
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c4655acf4f2b4dab817413eb13a9e22c",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 47.03907281662022,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.11791656166315079,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    41
+   ],
+   "near_output_scores": [
+    0.118
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 19,
+   "event_frames": [
+    17,
+    19
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c4655acf4f2b4dab817413eb13a9e22c",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 47.63947085312499,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.033927854150533676,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    41
+   ],
+   "near_output_scores": [
+    0.054
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 21,
+   "event_frames": [
+    21,
+    24
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "c4655acf4f2b4dab817413eb13a9e22c",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 47.796948397398154,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.19793221354484558,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    41
+   ],
+   "near_output_scores": [
+    0.198
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 26,
+   "event_frames": [
+    24,
+    26
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "c4655acf4f2b4dab817413eb13a9e22c",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 49.096417391185234,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.15489573776721954,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    41
+   ],
+   "near_output_scores": [
+    0.155
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 9,
+   "event_frames": [
+    9,
+    11
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "608723982c4f45e199437866a0d39316",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 28.714247870010084,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2376808226108551,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    24
+   ],
+   "near_output_scores": [
+    0.238
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 11,
+   "event_frames": [
+    9,
+    11
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "608723982c4f45e199437866a0d39316",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 29.473099573408664,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09506548196077347,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    24
+   ],
+   "near_output_scores": [
+    0.059
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 37,
+   "event_frames": [
+    35,
+    37
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "f767b77d7595416dae214ad03385453e",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 32.79090298321177,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.18127603828907013,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    21
+   ],
+   "near_output_scores": [
+    0.181
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 23,
+   "event_frames": [
+    23,
+    25
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "4c41ca5fe6bf4e2b9f8c2225403ec3f5",
+   "gt_num_pts": 7,
+   "gt_visibility": 4,
+   "gt_range_m": 18.93564419135225,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.28119683265686035,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    26
+   ],
+   "near_output_scores": [
+    0.281
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 25,
+   "event_frames": [
+    23,
+    25
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "4c41ca5fe6bf4e2b9f8c2225403ec3f5",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 19.453472482053968,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2749963700771332,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    26
+   ],
+   "near_output_scores": [
+    0.275
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 39,
+   "event_frames": [
+    37,
+    39
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "4c41ca5fe6bf4e2b9f8c2225403ec3f5",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 33.901714326621125,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2590703070163727,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    26
+   ],
+   "near_output_scores": [
+    0.259
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 7,
+   "event_frames": [
+    7,
+    9
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "ed71fa49b49c47aaa8f1de7880332ac8",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 40.54573990746458,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.4399886727333069,
+   "n_dets_within_2m_any_class": 12,
+   "near_output_ids": [
+    32,
+    34,
+    37
+   ],
+   "near_output_scores": [
+    0.44,
+    0.119,
+    0.241
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 22,
+   "event_frames": [
+    22,
+    26
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "ed71fa49b49c47aaa8f1de7880332ac8",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 23.789754088611424,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.14889734983444214,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 19,
+   "event_frames": [
+    19,
+    22
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 30.48847709878406,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.10777490586042404,
+   "n_dets_within_2m_any_class": 12,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 22,
+   "event_frames": [
+    19,
+    22
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 30.61836183679778,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.01771460846066475,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 22,
+   "event_frames": [
+    22,
+    24
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 30.61836183679778,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.01771460846066475,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 24,
+   "event_frames": [
+    22,
+    24
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 30.77807079845917,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.00888102501630783,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 25,
+   "event_frames": [
+    25,
+    29
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 30.845886933190066,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07534672319889069,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 29,
+   "event_frames": [
+    25,
+    29
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 31.259893518404535,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.1213691458106041,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 29,
+   "event_frames": [
+    29,
+    33
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 31.259893518404535,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.1213691458106041,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 33,
+   "event_frames": [
+    29,
+    33
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 32.97117196886428,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.25776347517967224,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    53
+   ],
+   "near_output_scores": [
+    0.258
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 34,
+   "event_frames": [
+    34,
+    36
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 33.656913866608896,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2285451889038086,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    53
+   ],
+   "near_output_scores": [
+    0.229
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 36,
+   "event_frames": [
+    34,
+    36
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 35.09255811714309,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.18967677652835846,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    53
+   ],
+   "near_output_scores": [
+    0.19
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 36,
+   "event_frames": [
+    36,
+    38
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 35.09255811714309,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.18967677652835846,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    53
+   ],
+   "near_output_scores": [
+    0.19
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 38,
+   "event_frames": [
+    36,
+    38
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "5ffdb2e62c7349cfb82411110500f2c8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 36.64411338904837,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.13584937155246735,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    53
+   ],
+   "near_output_scores": [
+    0.136
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 21,
+   "event_frames": [
+    21,
+    24
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "50887bfc0c6e4caaa7665b53dfc214b2",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 34.31501613969338,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.023398708552122116,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0003",
+   "frame_in_scene": 24,
+   "event_frames": [
+    21,
+    24
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "50887bfc0c6e4caaa7665b53dfc214b2",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 34.433469799533206,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.11567378044128418,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0013",
+   "frame_in_scene": 21,
+   "event_frames": [
+    101,
+    103
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "0a69bddbc27e453e819f642a42d805ef",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 32.19053146178023,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0006647692644037306,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0013",
+   "frame_in_scene": 23,
+   "event_frames": [
+    101,
+    103
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "0a69bddbc27e453e819f642a42d805ef",
+   "gt_num_pts": 5,
+   "gt_visibility": 3,
+   "gt_range_m": 25.031917073246596,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.1050209105014801,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0013",
+   "frame_in_scene": 32,
+   "event_frames": [
+    112,
+    114
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "bicycle",
+   "gt_instance": "6546aef4eac04761afef483915d99c10",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 35.153971426282276,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.15130428969860077,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 21,
+   "event_frames": [
+    141,
+    143
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 41.34090730243088,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.012273872271180153,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 23,
+   "event_frames": [
+    141,
+    143
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 38.007216495814,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0011223189067095518,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 27,
+   "event_frames": [
+    147,
+    150
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 31.283994317486734,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.009411830455064774,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 30,
+   "event_frames": [
+    147,
+    150
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 28.13146134751095,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0009420392452739179,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 35,
+   "event_frames": [
+    155,
+    157
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 30.435243430572267,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.021065842360258102,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 37,
+   "event_frames": [
+    155,
+    157
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "8e70d2cb07b149c38bf2c06014f9e9c4",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 34.10286979950349,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.017510896548628807,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 26,
+   "event_frames": [
+    146,
+    149
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 32.85472965020801,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.021129436790943146,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 29,
+   "event_frames": [
+    146,
+    149
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 28.53391306040991,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0017424774123355746,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 33,
+   "event_frames": [
+    153,
+    155
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 27.450571607667268,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.014619910158216953,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 35,
+   "event_frames": [
+    153,
+    155
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 29.40336884449017,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.021065842360258102,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 35,
+   "event_frames": [
+    155,
+    158
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 29.40336884449017,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.021065842360258102,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0014",
+   "frame_in_scene": 38,
+   "event_frames": [
+    155,
+    158
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "ce6d7d00940f49c1a4429dfb8c22dec1",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 34.72765469741614,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 10,
+   "event_frames": [
+    208,
+    210
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "bb5df40edc7a4eefadeef01135536eb8",
+   "gt_num_pts": 23,
+   "gt_visibility": 4,
+   "gt_range_m": 8.35819452386482,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7115885615348816,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    115,
+    117
+   ],
+   "near_output_scores": [
+    0.233,
+    0.712
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 7,
+   "event_frames": [
+    205,
+    207
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "0cc2bfe4b1cf455cbab4373c59fc10aa",
+   "gt_num_pts": 29,
+   "gt_visibility": 3,
+   "gt_range_m": 9.290552386967695,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.8627747893333435,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    116,
+    130,
+    112,
+    134
+   ],
+   "near_output_scores": [
+    0.863,
+    0.597,
+    0.117,
+    0.159
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 12,
+   "event_frames": [
+    212,
+    215
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+   "gt_num_pts": 7,
+   "gt_visibility": 4,
+   "gt_range_m": 22.96772189483729,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.6540650725364685,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    112,
+    116,
+    130
+   ],
+   "near_output_scores": [
+    0.382,
+    0.654,
+    0.278
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 18,
+   "event_frames": [
+    215,
+    218
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "24bf214b3e0a49909bf2066a0bb5ab6f",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 46.89936525303079,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.44293412566185,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    116,
+    112,
+    130
+   ],
+   "near_output_scores": [
+    0.443,
+    0.199,
+    0.036
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 20,
+   "event_frames": [
+    220,
+    222
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "0927ec1310a145cba73f02e14eb75a02",
+   "gt_num_pts": 12,
+   "gt_visibility": 2,
+   "gt_range_m": 9.3225717796627,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.8793684840202332,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [
+    124,
+    132,
+    139,
+    145
+   ],
+   "near_output_scores": [
+    0.635,
+    0.879,
+    0.267,
+    0.778
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 22,
+   "event_frames": [
+    220,
+    222
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "0927ec1310a145cba73f02e14eb75a02",
+   "gt_num_pts": 15,
+   "gt_visibility": 3,
+   "gt_range_m": 12.494763254075654,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7938395142555237,
+   "n_dets_within_2m_any_class": 20,
+   "near_output_ids": [
+    122,
+    124,
+    132,
+    145,
+    139
+   ],
+   "near_output_scores": [
+    0.649,
+    0.423,
+    0.794,
+    0.555,
+    0.218
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 10,
+   "event_frames": [
+    210,
+    212
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 30.904336787709823,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5431817770004272,
+   "n_dets_within_2m_any_class": 14,
+   "near_output_ids": [
+    122,
+    127,
+    132
+   ],
+   "near_output_scores": [
+    0.543,
+    0.02,
+    0.144
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 15,
+   "event_frames": [
+    213,
+    215
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "gt_num_pts": 5,
+   "gt_visibility": 2,
+   "gt_range_m": 19.19455659167513,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5908755660057068,
+   "n_dets_within_2m_any_class": 19,
+   "near_output_ids": [
+    126,
+    127,
+    132,
+    122,
+    148
+   ],
+   "near_output_scores": [
+    0.244,
+    0.332,
+    0.591,
+    0.225,
+    0.207
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 15,
+   "event_frames": [
+    215,
+    217
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "1f4a1fc213ce4872814adc02f8c85349",
+   "gt_num_pts": 5,
+   "gt_visibility": 2,
+   "gt_range_m": 19.19455659167513,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5908755660057068,
+   "n_dets_within_2m_any_class": 19,
+   "near_output_ids": [
+    126,
+    127,
+    132,
+    122,
+    148
+   ],
+   "near_output_scores": [
+    0.244,
+    0.332,
+    0.591,
+    0.225,
+    0.207
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 13,
+   "event_frames": [
+    213,
+    216
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "e689089d91ab4683981fe3df2709b794",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 31.243203815892418,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.26931655406951904,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    135,
+    143
+   ],
+   "near_output_scores": [
+    0.269,
+    0.197
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 27,
+   "event_frames": [
+    223,
+    227
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "e689089d91ab4683981fe3df2709b794",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 19.482992591948044,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09658210724592209,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    135,
+    143
+   ],
+   "near_output_scores": [
+    0.041,
+    0.089
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 35,
+   "event_frames": [
+    230,
+    235
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "b00ac3e610554731ad1679b979324664",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 22.36929220189153,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10874015837907791,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    156
+   ],
+   "near_output_scores": [
+    0.016
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 34,
+   "event_frames": [
+    234,
+    237
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "585438ca59734be0a4e1efcd30be4699",
+   "gt_num_pts": 5,
+   "gt_visibility": 3,
+   "gt_range_m": 31.075640337063756,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.20545318722724915,
+   "n_dets_within_2m_any_class": 14,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.131,
+    0.205
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 37,
+   "event_frames": [
+    234,
+    237
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "585438ca59734be0a4e1efcd30be4699",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 33.70152272805452,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09996633231639862,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.071,
+    0.026
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 37,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "585438ca59734be0a4e1efcd30be4699",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 33.70152272805452,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09996633231639862,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.071,
+    0.026
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 39,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "585438ca59734be0a4e1efcd30be4699",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 35.96989509001378,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29263660311698914,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    161,
+    172,
+    165
+   ],
+   "near_output_scores": [
+    0.293,
+    0.242,
+    0.018
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 34,
+   "event_frames": [
+    234,
+    236
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c8621186d28e43bc94a490fe882ac59d",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 31.77893875916778,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.20545318722724915,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.131,
+    0.205
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 36,
+   "event_frames": [
+    234,
+    236
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c8621186d28e43bc94a490fe882ac59d",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 33.08679578401515,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.1414272040128708,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.141,
+    0.051
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 37,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c8621186d28e43bc94a490fe882ac59d",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 33.83225110756517,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09996633231639862,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    165,
+    172
+   ],
+   "near_output_scores": [
+    0.071,
+    0.026
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 39,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "c8621186d28e43bc94a490fe882ac59d",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 35.84935608358399,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29263660311698914,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    161,
+    172,
+    165
+   ],
+   "near_output_scores": [
+    0.293,
+    0.242,
+    0.018
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "reactivated": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 26,
+   "event_frames": [
+    226,
+    230
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "807447fcbe814d1aa21600c10c381d91",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 47.54523950702136,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.22668349742889404,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    176
+   ],
+   "near_output_scores": [
+    0.227
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 30,
+   "event_frames": [
+    226,
+    230
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "807447fcbe814d1aa21600c10c381d91",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 36.80746790159218,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.3053637742996216,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    176
+   ],
+   "near_output_scores": [
+    0.305
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 29,
+   "event_frames": [
+    229,
+    233
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "5ee313c28dfe44e7b55fbfe192cb4b7f",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 38.5280123362545,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23829162120819092,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    176
+   ],
+   "near_output_scores": [
+    0.238
+   ],
+   "near_output_status": [
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 31,
+   "event_frames": [
+    231,
+    233
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "1aa53a20682d4835b52a88903bd5210a",
+   "gt_num_pts": 4,
+   "gt_visibility": 2,
+   "gt_range_m": 33.72495711334508,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29820749163627625,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    176
+   ],
+   "near_output_scores": [
+    0.298
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 32,
+   "event_frames": [
+    232,
+    234
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71bac8cb83ff493a81abeeb4d3abe9d8",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 45.934026944318205,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 34,
+   "event_frames": [
+    232,
+    234
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71bac8cb83ff493a81abeeb4d3abe9d8",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 40.90579360812637,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0840645432472229,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 35,
+   "event_frames": [
+    235,
+    237
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71bac8cb83ff493a81abeeb4d3abe9d8",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 38.55389545223968,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.08829568326473236,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 37,
+   "event_frames": [
+    235,
+    237
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71bac8cb83ff493a81abeeb4d3abe9d8",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 33.610061527580804,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07002489268779755,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 37,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cd669ce9693a4baa9b3285bc3be35b2d",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 32.471085533504194,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07002489268779755,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0016",
+   "frame_in_scene": 39,
+   "event_frames": [
+    237,
+    239
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cd669ce9693a4baa9b3285bc3be35b2d",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 27.990277849618096,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2846439778804779,
+   "n_dets_within_2m_any_class": 19,
+   "near_output_ids": [
+    196
+   ],
+   "near_output_scores": [
+    0.285
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 4,
+   "event_frames": [
+    244,
+    246
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ab3f1b0d57574b328e33ad5491673c4c",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 37.01554159766067,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.25221163034439087,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    222
+   ],
+   "near_output_scores": [
+    0.252
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 6,
+   "event_frames": [
+    244,
+    246
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ab3f1b0d57574b328e33ad5491673c4c",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 31.08249691993228,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2819816470146179,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    222
+   ],
+   "near_output_scores": [
+    0.282
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 5,
+   "event_frames": [
+    245,
+    247
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b652790cde974e83b62850e02c9756b9",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 42.6233724863604,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.26610976457595825,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    233
+   ],
+   "near_output_scores": [
+    0.266
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 7,
+   "event_frames": [
+    245,
+    247
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b652790cde974e83b62850e02c9756b9",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 38.756967072945216,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.17804425954818726,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    233
+   ],
+   "near_output_scores": [
+    0.178
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 20,
+   "event_frames": [
+    260,
+    262
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b652790cde974e83b62850e02c9756b9",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 45.25371630221989,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.1307099163532257,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    233,
+    246
+   ],
+   "near_output_scores": [
+    0.13,
+    0.131
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 22,
+   "event_frames": [
+    260,
+    262
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b652790cde974e83b62850e02c9756b9",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 49.312990919440416,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09664306789636612,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    233,
+    246
+   ],
+   "near_output_scores": [
+    0.051,
+    0.076
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 7,
+   "event_frames": [
+    247,
+    250
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "f6fefc282a2f48fea81f0685b0c09b7c",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 38.804901344427215,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23478901386260986,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    223
+   ],
+   "near_output_scores": [
+    0.235
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 23,
+   "event_frames": [
+    260,
+    263
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "79ae589533d9444a878a553b6a1fe191",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 47.24747006452642,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.18584711849689484,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    236,
+    238,
+    240,
+    248
+   ],
+   "near_output_scores": [
+    0.186,
+    0.028,
+    0.071,
+    0.038
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 3
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 19,
+   "event_frames": [
+    259,
+    261
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "60effa6462fd4229876c6b0f9b9c2a18",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 33.42608937679311,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2969660758972168,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    250
+   ],
+   "near_output_scores": [
+    0.297
+   ],
+   "near_output_status": [
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 22,
+   "event_frames": [
+    260,
+    262
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "c00fecb17aae4252a6528324d4a820e7",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 46.13503840390454,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29129770398139954,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    260,
+    217
+   ],
+   "near_output_scores": [
+    0.291,
+    0.062
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 17,
+   "event_frames": [
+    253,
+    257
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "18013a9fb2634b87b17996f74d1a9bfd",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 49.09707483878983,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23494020104408264,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    230,
+    245
+   ],
+   "near_output_scores": [
+    0.235,
+    0.074
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 20,
+   "event_frames": [
+    260,
+    262
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ef89bf3157134e78a39332844dffced3",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 39.49281648830744,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.32683855295181274,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    217,
+    260
+   ],
+   "near_output_scores": [
+    0.249,
+    0.327
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 22,
+   "event_frames": [
+    260,
+    262
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ef89bf3157134e78a39332844dffced3",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 45.831425937444976,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29129770398139954,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    260,
+    217
+   ],
+   "near_output_scores": [
+    0.291,
+    0.062
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 17,
+   "event_frames": [
+    257,
+    259
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "93ea8442be9b4e0d82d924f9c88f23c0",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 49.41371936936834,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.21483860909938812,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    275
+   ],
+   "near_output_scores": [
+    0.215
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 19,
+   "event_frames": [
+    257,
+    259
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "93ea8442be9b4e0d82d924f9c88f23c0",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 42.66618306659032,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29423534870147705,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    275,
+    285
+   ],
+   "near_output_scores": [
+    0.294,
+    0.225
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 21,
+   "event_frames": [
+    261,
+    265
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "a824a0c00160411f9491a2f204fd1373",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 38.271774322431185,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2862946689128876,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    271,
+    280,
+    273
+   ],
+   "near_output_scores": [
+    0.258,
+    0.286,
+    0.106
+   ],
+   "near_output_status": [
+    "reactivated",
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 2,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 22,
+   "event_frames": [
+    262,
+    265
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 35.01489790267915,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5012344717979431,
+   "n_dets_within_2m_any_class": 18,
+   "near_output_ids": [
+    270,
+    271,
+    280,
+    273
+   ],
+   "near_output_scores": [
+    0.501,
+    0.201,
+    0.402,
+    0.343
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 25,
+   "event_frames": [
+    262,
+    265
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 25.555616037047194,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7464139461517334,
+   "n_dets_within_2m_any_class": 20,
+   "near_output_ids": [
+    270,
+    273,
+    280,
+    282,
+    301,
+    302,
+    306,
+    271
+   ],
+   "near_output_scores": [
+    0.746,
+    0.622,
+    0.585,
+    0.449,
+    0.538,
+    0.553,
+    0.299,
+    0.06
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "new",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "new": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 31,
+   "event_frames": [
+    269,
+    271
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "79a83abfd05f45298647e4cf8e3e7fa8",
+   "gt_num_pts": 7,
+   "gt_visibility": 4,
+   "gt_range_m": 13.636503870647923,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.8345642685890198,
+   "n_dets_within_2m_any_class": 21,
+   "near_output_ids": [
+    275,
+    280,
+    282,
+    285,
+    301,
+    302,
+    306,
+    273,
+    314
+   ],
+   "near_output_scores": [
+    0.835,
+    0.216,
+    0.636,
+    0.73,
+    0.656,
+    0.708,
+    0.24,
+    0.103,
+    0.179
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 4
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 19,
+   "event_frames": [
+    259,
+    261
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "06aa6ee6f2e24cbaa72f7b8620e5bfa1",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 43.353163848234644,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29423534870147705,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    275,
+    285
+   ],
+   "near_output_scores": [
+    0.294,
+    0.225
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 21,
+   "event_frames": [
+    261,
+    263
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "4494f07521014bdd8d328966239575d0",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 40.31384432924127,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2862946689128876,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    280
+   ],
+   "near_output_scores": [
+    0.286
+   ],
+   "near_output_status": [
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 19,
+   "event_frames": [
+    259,
+    261
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "4737dda314964f52981ebbbff1c07ba1",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 46.3736829838531,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.13103744387626648,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    273,
+    271,
+    277,
+    280
+   ],
+   "near_output_scores": [
+    0.131,
+    0.13,
+    0.171,
+    0.134
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 3
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 21,
+   "event_frames": [
+    259,
+    261
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "4737dda314964f52981ebbbff1c07ba1",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 39.09771663678925,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2862946689128876,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    271,
+    280,
+    273
+   ],
+   "near_output_scores": [
+    0.258,
+    0.286,
+    0.106
+   ],
+   "near_output_status": [
+    "reactivated",
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 2,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 22,
+   "event_frames": [
+    262,
+    264
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "4737dda314964f52981ebbbff1c07ba1",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 35.56574688697293,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.40160465240478516,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    271,
+    280,
+    273
+   ],
+   "near_output_scores": [
+    0.201,
+    0.402,
+    0.343
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 25,
+   "event_frames": [
+    261,
+    265
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "87549d26aa8d44749f84d5016d233363",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 40.77632152544855,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.4497026801109314,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    279,
+    281,
+    286
+   ],
+   "near_output_scores": [
+    0.232,
+    0.45,
+    0.435
+   ],
+   "near_output_status": [
+    "reactivated",
+    "reactivated",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 36,
+   "event_frames": [
+    274,
+    276
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "8bbf883ad8eb4190b4b32b19aa85b2d7",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 35.543856987775136,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7532998919487,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    279,
+    281,
+    286,
+    297,
+    307,
+    321,
+    329
+   ],
+   "near_output_scores": [
+    0.287,
+    0.515,
+    0.218,
+    0.235,
+    0.376,
+    0.753,
+    0.231
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 3,
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 36,
+   "event_frames": [
+    276,
+    278
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "8bbf883ad8eb4190b4b32b19aa85b2d7",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 35.543856987775136,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7532998919487,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    279,
+    281,
+    286,
+    297,
+    307,
+    321,
+    329
+   ],
+   "near_output_scores": [
+    0.287,
+    0.515,
+    0.218,
+    0.235,
+    0.376,
+    0.753,
+    0.231
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "matched": 3,
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 36,
+   "event_frames": [
+    276,
+    278
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1665b67f245541d0891a56fba70a43e3",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 38.407437809290315,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.3763495683670044,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    293,
+    297,
+    307,
+    333
+   ],
+   "near_output_scores": [
+    0.364,
+    0.235,
+    0.376,
+    0.234
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 38,
+   "event_frames": [
+    276,
+    278
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1665b67f245541d0891a56fba70a43e3",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 39.339641904592945,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.4879973828792572,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    293,
+    297,
+    307,
+    333
+   ],
+   "near_output_scores": [
+    0.488,
+    0.396,
+    0.333,
+    0.339
+   ],
+   "near_output_status": [
+    "reactivated",
+    "reactivated",
+    "reactivated",
+    "reactivated"
+   ],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 31,
+   "event_frames": [
+    271,
+    273
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "fce8e873bbfb438b8eac5dacdc85d2ed",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 37.46956491941826,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.6044758558273315,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    293,
+    297,
+    307,
+    326,
+    327,
+    329,
+    332,
+    333
+   ],
+   "near_output_scores": [
+    0.323,
+    0.359,
+    0.503,
+    0.604,
+    0.579,
+    0.244,
+    0.203,
+    0.252
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "new",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 2
+   }
+  },
+  {
+   "scene": "scene-0017",
+   "frame_in_scene": 36,
+   "event_frames": [
+    276,
+    278
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "fce8e873bbfb438b8eac5dacdc85d2ed",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 37.854562364108524,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.3763495683670044,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    293,
+    297,
+    307,
+    333
+   ],
+   "near_output_scores": [
+    0.364,
+    0.235,
+    0.376,
+    0.234
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 33,
+   "event_frames": [
+    308,
+    313
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "a59fe0e4adb340a4aaad48170e327b34",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 38.501892918843986,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.14932970702648163,
+   "n_dets_within_2m_any_class": 18,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 32,
+   "event_frames": [
+    308,
+    312
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "ae3eb45b367e41e5b9c390ece642128a",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 37.92793035986665,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.03571339696645737,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [
+    377
+   ],
+   "near_output_scores": [
+    0.026
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 31,
+   "event_frames": [
+    311,
+    313
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 38.30865225491965,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.01030444260686636,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    357,
+    361,
+    373,
+    378,
+    380
+   ],
+   "near_output_scores": [
+    0.059,
+    0.013,
+    0.04,
+    0.038,
+    0.033
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 5
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 33,
+   "event_frames": [
+    311,
+    313
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "aed473121c084c7fbe3e4d7cd7d09565",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 38.6615230793173,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.14932970702648163,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 4,
+   "event_frames": [
+    284,
+    286
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 30.580321772627165,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07423850893974304,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 6,
+   "event_frames": [
+    284,
+    286
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+   "gt_num_pts": 6,
+   "gt_visibility": 2,
+   "gt_range_m": 28.904612599988024,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 6,
+   "event_frames": [
+    286,
+    291
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+   "gt_num_pts": 6,
+   "gt_visibility": 2,
+   "gt_range_m": 28.904612599988024,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 11,
+   "event_frames": [
+    286,
+    291
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1018fc68237c436bb6aaefcd8e2f6173",
+   "gt_num_pts": 5,
+   "gt_visibility": 2,
+   "gt_range_m": 27.005537167294086,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.09268541634082794,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 18,
+   "event_frames": [
+    293,
+    298
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "75d99b85028a42c8a387ddf1de7af424",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 22.376507975802514,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07121846824884415,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    363,
+    364,
+    370
+   ],
+   "near_output_scores": [
+    0.192,
+    0.099,
+    0.121
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 3
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 2,
+   "event_frames": [
+    282,
+    284
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "34af01a77e054402bee8c7e27c8c0e6e",
+   "gt_num_pts": 5,
+   "gt_visibility": 2,
+   "gt_range_m": 7.858881256369036,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.8148924112319946,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    354,
+    359,
+    360,
+    371,
+    368
+   ],
+   "near_output_scores": [
+    0.506,
+    0.629,
+    0.719,
+    0.815,
+    0.083
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 28,
+   "event_frames": [
+    308,
+    312
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "276b93f32c614dbd824156dfb52d8beb",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 39.856656948121284,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2565822899341583,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    353
+   ],
+   "near_output_scores": [
+    0.257
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 32,
+   "event_frames": [
+    308,
+    312
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "276b93f32c614dbd824156dfb52d8beb",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 41.27092849849693,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07583701610565186,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 8,
+   "event_frames": [
+    288,
+    291
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ae1b3bfd333e4a5b9f1be192572664b3",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 25.078596561174074,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.18701952695846558,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    406,
+    401
+   ],
+   "near_output_scores": [
+    0.187,
+    0.04
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 11,
+   "event_frames": [
+    288,
+    291
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ae1b3bfd333e4a5b9f1be192572664b3",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 21.963221588487585,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.053538668900728226,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    406
+   ],
+   "near_output_scores": [
+    0.041
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 18,
+   "event_frames": [
+    298,
+    302
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ae1b3bfd333e4a5b9f1be192572664b3",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 14.844752787964392,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.03342503309249878,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    406
+   ],
+   "near_output_scores": [
+    0.054
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 22,
+   "event_frames": [
+    298,
+    302
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "ae1b3bfd333e4a5b9f1be192572664b3",
+   "gt_num_pts": 5,
+   "gt_visibility": 3,
+   "gt_range_m": 17.81289917267798,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.32804179191589355,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    406,
+    424
+   ],
+   "near_output_scores": [
+    0.328,
+    0.247
+   ],
+   "near_output_status": [
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 16,
+   "event_frames": [
+    296,
+    298
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "13933b5f38554baf8a56aa2a6a667589",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 27.197848570269528,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.22342203557491302,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    416
+   ],
+   "near_output_scores": [
+    0.223
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 18,
+   "event_frames": [
+    296,
+    298
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "13933b5f38554baf8a56aa2a6a667589",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 23.238652974020212,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.29106494784355164,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    416,
+    419
+   ],
+   "near_output_scores": [
+    0.146,
+    0.291
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 27,
+   "event_frames": [
+    307,
+    312
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "f9cbeac9f4464ad3a770d544bca535a8",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 22.766139304022133,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10432452708482742,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [
+    422
+   ],
+   "near_output_scores": [
+    0.015
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 19,
+   "event_frames": [
+    299,
+    302
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "384f9ddbf8a945ab8a0e555d0df6b0d0",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 20.011233933457085,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5260903239250183,
+   "n_dets_within_2m_any_class": 18,
+   "near_output_ids": [
+    405,
+    415,
+    419,
+    417,
+    418,
+    414
+   ],
+   "near_output_scores": [
+    0.362,
+    0.526,
+    0.493,
+    0.181,
+    0.154,
+    0.184
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 2,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 22,
+   "event_frames": [
+    299,
+    302
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "384f9ddbf8a945ab8a0e555d0df6b0d0",
+   "gt_num_pts": 7,
+   "gt_visibility": 4,
+   "gt_range_m": 16.144397775718534,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.43104812502861023,
+   "n_dets_within_2m_any_class": 17,
+   "near_output_ids": [
+    405,
+    414,
+    418,
+    415,
+    416,
+    417,
+    419
+   ],
+   "near_output_scores": [
+    0.431,
+    0.248,
+    0.274,
+    0.15,
+    0.131,
+    0.098,
+    0.077
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated",
+    "reactivated",
+    "coasted",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 2,
+    "coasted": 4
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 22,
+   "event_frames": [
+    302,
+    304
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "384f9ddbf8a945ab8a0e555d0df6b0d0",
+   "gt_num_pts": 7,
+   "gt_visibility": 4,
+   "gt_range_m": 16.144397775718534,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.43104812502861023,
+   "n_dets_within_2m_any_class": 17,
+   "near_output_ids": [
+    405,
+    414,
+    418,
+    415,
+    416,
+    417,
+    419
+   ],
+   "near_output_scores": [
+    0.431,
+    0.248,
+    0.274,
+    0.15,
+    0.131,
+    0.098,
+    0.077
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated",
+    "reactivated",
+    "coasted",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 2,
+    "coasted": 4
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 17,
+   "event_frames": [
+    297,
+    300
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "89715ea59b824504afe94d611be38d8e",
+   "gt_num_pts": 3,
+   "gt_visibility": 3,
+   "gt_range_m": 24.12766712501904,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.1963888555765152,
+   "n_dets_within_2m_any_class": 14,
+   "near_output_ids": [
+    416
+   ],
+   "near_output_scores": [
+    0.196
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 22,
+   "event_frames": [
+    300,
+    302
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "89715ea59b824504afe94d611be38d8e",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 17.01022324406806,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2738795578479767,
+   "n_dets_within_2m_any_class": 14,
+   "near_output_ids": [
+    418,
+    415,
+    416,
+    419
+   ],
+   "near_output_scores": [
+    0.274,
+    0.15,
+    0.131,
+    0.077
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "coasted": 3
+   }
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 30,
+   "event_frames": [
+    310,
+    315
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "bb6aed373e7f4ff5ba4f3a80f8dbc6f4",
+   "gt_num_pts": 7,
+   "gt_visibility": 3,
+   "gt_range_m": 20.34604648179037,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.1663893312215805,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0018",
+   "frame_in_scene": 35,
+   "event_frames": [
+    310,
+    315
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "bb6aed373e7f4ff5ba4f3a80f8dbc6f4",
+   "gt_num_pts": 11,
+   "gt_visibility": 3,
+   "gt_range_m": 12.972034214116354,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [
+    422
+   ],
+   "near_output_scores": [
+    0.127
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0035",
+   "frame_in_scene": 30,
+   "event_frames": [
+    348,
+    350
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "bicycle",
+   "gt_instance": "01149f569e3146b79f4f66965232f376",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 34.38016946171072,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23885948956012726,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    499
+   ],
+   "near_output_scores": [
+    0.239
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0035",
+   "frame_in_scene": 22,
+   "event_frames": [
+    342,
+    345
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "motorcycle",
+   "gt_instance": "7a0486e3a4404c9baec7919ba08efd7e",
+   "gt_num_pts": 6,
+   "gt_visibility": 4,
+   "gt_range_m": 48.89041798698621,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.07409359514713287,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 6,
+   "event_frames": [
+    366,
+    368
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "6b0699ab70c048dbb5ccd9637459426c",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 36.80860126422287,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.32389578223228455,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    550,
+    551
+   ],
+   "near_output_scores": [
+    0.281,
+    0.324
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 8,
+   "event_frames": [
+    366,
+    368
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "6b0699ab70c048dbb5ccd9637459426c",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 27.160619348722303,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5314355492591858,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    550,
+    551
+   ],
+   "near_output_scores": [
+    0.294,
+    0.531
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 4,
+   "event_frames": [
+    364,
+    367
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "8ab357ddc39549469f8a8fa84e9badeb",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 47.07744312104338,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.15434540808200836,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 25,
+   "event_frames": [
+    385,
+    387
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "2712f563b6944be7897d24ea0208bac1",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 36.906255593777054,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10387826710939407,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    562
+   ],
+   "near_output_scores": [
+    0.08
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 29,
+   "event_frames": [
+    389,
+    391
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "2e20530efc894001af1885b37e8b213c",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 43.54465970697494,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.02043743245303631,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 31,
+   "event_frames": [
+    389,
+    391
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "2e20530efc894001af1885b37e8b213c",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 34.497755841115435,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.16119912266731262,
+   "n_dets_within_2m_any_class": 21,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0036",
+   "frame_in_scene": 36,
+   "event_frames": [
+    396,
+    398
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "bicycle",
+   "gt_instance": "71b537e3148f439bb39a6767add4a885",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 29.016241365903827,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2446078360080719,
+   "n_dets_within_2m_any_class": 17,
+   "near_output_ids": [
+    582
+   ],
+   "near_output_scores": [
+    0.245
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 2,
+   "event_frames": [
+    402,
+    404
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "motorcycle",
+   "gt_instance": "49e6ee80f46c4d7184a9dcec6316ff11",
+   "gt_num_pts": 11,
+   "gt_visibility": 3,
+   "gt_range_m": 14.745258886213774,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2485945075750351,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [
+    603
+   ],
+   "near_output_scores": [
+    0.249
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 14,
+   "event_frames": [
+    411,
+    414
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "motorcycle",
+   "gt_instance": "379af3c8d3e54c08bb326f7bec22da40",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 26.93894619728964,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.27774930000305176,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    602
+   ],
+   "near_output_scores": [
+    0.278
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 17,
+   "event_frames": [
+    417,
+    419
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "motorcycle",
+   "gt_instance": "379af3c8d3e54c08bb326f7bec22da40",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 39.995785534903426,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.012883549556136131,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    602
+   ],
+   "near_output_scores": [
+    0.114
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 19,
+   "event_frames": [
+    417,
+    419
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "motorcycle",
+   "gt_instance": "379af3c8d3e54c08bb326f7bec22da40",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 49.103637173235185,
+   "category": "D1_no_detection",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 0,
+   "near_output_ids": [
+    602
+   ],
+   "near_output_scores": [
+    0.028
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 5,
+   "event_frames": [
+    405,
+    407
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "5fdb1734d0084a7ba3fffeb73fd568a3",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 49.61115710203236,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.009575778618454933,
+   "n_dets_within_2m_any_class": 21,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0038",
+   "frame_in_scene": 7,
+   "event_frames": [
+    405,
+    407
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "5fdb1734d0084a7ba3fffeb73fd568a3",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 43.191635148562156,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.018951768055558205,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0039",
+   "frame_in_scene": 0,
+   "event_frames": [
+    440,
+    442
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "motorcycle",
+   "gt_instance": "f1874137fb924c049434c5b38dfe7f20",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 22.650953774210834,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0047348919324576855,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0039",
+   "frame_in_scene": 0,
+   "event_frames": [
+    440,
+    442
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "motorcycle",
+   "gt_instance": "6b1c5574b5db48fcbda96b423caf200d",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 26.09897848327506,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.013318649493157864,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0039",
+   "frame_in_scene": 5,
+   "event_frames": [
+    445,
+    447
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "37cfa1c554be4df2b67d7395e5afea3b",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 44.39335298077358,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.06169186159968376,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0039",
+   "frame_in_scene": 7,
+   "event_frames": [
+    445,
+    447
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "37cfa1c554be4df2b67d7395e5afea3b",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 34.27730609092829,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.006092763971537352,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0039",
+   "frame_in_scene": 37,
+   "event_frames": [
+    477,
+    479
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "bicycle",
+   "gt_instance": "d246d1ee7b5a40c68d244a40df896c81",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 32.49798204100454,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2687359154224396,
+   "n_dets_within_2m_any_class": 4,
+   "near_output_ids": [
+    677
+   ],
+   "near_output_scores": [
+    0.269
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0092",
+   "frame_in_scene": 37,
+   "event_frames": [
+    517,
+    519
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "da55a797f990417bac31dace4a5b912b",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 48.630056017168386,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.22362767159938812,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    732
+   ],
+   "near_output_scores": [
+    0.224
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 8,
+   "event_frames": [
+    528,
+    530
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "dd369aa5b11444948fb209b36e51b221",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 23.586071665572003,
+   "category": "D1b_wrong_class",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 10,
+   "event_frames": [
+    528,
+    530
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "dd369aa5b11444948fb209b36e51b221",
+   "gt_num_pts": 17,
+   "gt_visibility": 4,
+   "gt_range_m": 21.562619989241153,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.22652192413806915,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    778
+   ],
+   "near_output_scores": [
+    0.227
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 18,
+   "event_frames": [
+    538,
+    540
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "dd369aa5b11444948fb209b36e51b221",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 38.64436856758326,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.02888971008360386,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 20,
+   "event_frames": [
+    538,
+    540
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "dd369aa5b11444948fb209b36e51b221",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 47.70985406867753,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.012835378758609295,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 1,
+   "event_frames": [
+    521,
+    525
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cfb2f59a2a0b4749a33c174631d74905",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 38.71450879721496,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0037384594324976206,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 5,
+   "event_frames": [
+    521,
+    525
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cfb2f59a2a0b4749a33c174631d74905",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 33.98315275633548,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.03964190557599068,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 5,
+   "event_frames": [
+    525,
+    527
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cfb2f59a2a0b4749a33c174631d74905",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 33.98315275633548,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.03964190557599068,
+   "n_dets_within_2m_any_class": 15,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0093",
+   "frame_in_scene": 7,
+   "event_frames": [
+    525,
+    527
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "cfb2f59a2a0b4749a33c174631d74905",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 30.307647063260735,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.08557909727096558,
+   "n_dets_within_2m_any_class": 19,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0094",
+   "frame_in_scene": 34,
+   "event_frames": [
+    589,
+    593
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "86206e9164a9480a92b6c0851195abf4",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 32.759842460370734,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.4167460501194,
+   "n_dets_within_2m_any_class": 17,
+   "near_output_ids": [
+    885,
+    886,
+    888,
+    893
+   ],
+   "near_output_scores": [
+    0.252,
+    0.369,
+    0.417,
+    0.223
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 25,
+   "event_frames": [
+    659,
+    663
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "fad5d41dac5b40a0be556458dad57863",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 26.111847091907354,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.35951268672943115,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    976,
+    975
+   ],
+   "near_output_scores": [
+    0.36,
+    0.08
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 16,
+   "event_frames": [
+    654,
+    656
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "5403fa77ea0e4fba86c583711bbefded",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 32.92763662067024,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.39571261405944824,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    975,
+    976
+   ],
+   "near_output_scores": [
+    0.396,
+    0.238
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 29,
+   "event_frames": [
+    667,
+    669
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "a2d3171f7923462881315cdda007d1d2",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 38.08061988660765,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.27758926153182983,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    1008,
+    1009
+   ],
+   "near_output_scores": [
+    0.278,
+    0.219
+   ],
+   "near_output_status": [
+    "new",
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 2
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 31,
+   "event_frames": [
+    667,
+    669
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "a2d3171f7923462881315cdda007d1d2",
+   "gt_num_pts": 6,
+   "gt_visibility": 4,
+   "gt_range_m": 34.012816552769074,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2438601851463318,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1008,
+    1009
+   ],
+   "near_output_scores": [
+    0.244,
+    0.055
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 29,
+   "event_frames": [
+    667,
+    669
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "740947ad7cf3413f8d0ac4fd911609d2",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 38.357493206522236,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.27758926153182983,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    1008,
+    1009
+   ],
+   "near_output_scores": [
+    0.278,
+    0.219
+   ],
+   "near_output_status": [
+    "new",
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 2
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 31,
+   "event_frames": [
+    667,
+    669
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "740947ad7cf3413f8d0ac4fd911609d2",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 34.10244443124781,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2438601851463318,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1008,
+    1009
+   ],
+   "near_output_scores": [
+    0.244,
+    0.055
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 34,
+   "event_frames": [
+    669,
+    672
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "80a286e4a3ef426398f99f822f0dc1c9",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 36.550231256775795,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10770103335380554,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    1012
+   ],
+   "near_output_scores": [
+    0.043
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0096",
+   "frame_in_scene": 34,
+   "event_frames": [
+    672,
+    674
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "80a286e4a3ef426398f99f822f0dc1c9",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 36.550231256775795,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10770103335380554,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    1012
+   ],
+   "near_output_scores": [
+    0.043
+   ],
+   "near_output_status": [
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0097",
+   "frame_in_scene": 22,
+   "event_frames": [
+    699,
+    702
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "89bf1edfc4714ed795cd651a75fba3f5",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 27.17838494866954,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2632141709327698,
+   "n_dets_within_2m_any_class": 8,
+   "near_output_ids": [
+    1026,
+    1027,
+    1035
+   ],
+   "near_output_scores": [
+    0.263,
+    0.044,
+    0.019
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0097",
+   "frame_in_scene": 28,
+   "event_frames": [
+    705,
+    707
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "4a9c09dd775c425da5bbb0495a4f3565",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 47.23056404574951,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2540867328643799,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    1041,
+    1044
+   ],
+   "near_output_scores": [
+    0.242,
+    0.254
+   ],
+   "near_output_status": [
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0097",
+   "frame_in_scene": 34,
+   "event_frames": [
+    708,
+    711
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "4a9c09dd775c425da5bbb0495a4f3565",
+   "gt_num_pts": 8,
+   "gt_visibility": 4,
+   "gt_range_m": 35.992563109315526,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.147718146443367,
+   "n_dets_within_2m_any_class": 18,
+   "near_output_ids": [
+    1041,
+    1044
+   ],
+   "near_output_scores": [
+    0.148,
+    0.047
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 3,
+   "event_frames": [
+    717,
+    719
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "55b0ac7e2a11483d88fc486f1e9932ff",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 35.02972802113757,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23973305523395538,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    1078
+   ],
+   "near_output_scores": [
+    0.24
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 3,
+   "event_frames": [
+    719,
+    721
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "55b0ac7e2a11483d88fc486f1e9932ff",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 35.02972802113757,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23973305523395538,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    1078
+   ],
+   "near_output_scores": [
+    0.24
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 5,
+   "event_frames": [
+    719,
+    721
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "55b0ac7e2a11483d88fc486f1e9932ff",
+   "gt_num_pts": 2,
+   "gt_visibility": 3,
+   "gt_range_m": 44.25838992661415,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.17227640748023987,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    1078
+   ],
+   "near_output_scores": [
+    0.172
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 4,
+   "event_frames": [
+    720,
+    722
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b51af1f9019f45b98749bc3683d6adbc",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 39.42935267718669,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.12887516617774963,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    1091,
+    1092
+   ],
+   "near_output_scores": [
+    0.116,
+    0.129
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 6,
+   "event_frames": [
+    720,
+    722
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "b51af1f9019f45b98749bc3683d6adbc",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 35.633371120624226,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.01857205480337143,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    1091,
+    1092
+   ],
+   "near_output_scores": [
+    0.029,
+    0.032
+   ],
+   "near_output_status": [
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 13,
+   "event_frames": [
+    727,
+    729
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "b51af1f9019f45b98749bc3683d6adbc",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 46.41072800397999,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.3760707676410675,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    1092,
+    1091
+   ],
+   "near_output_scores": [
+    0.376,
+    0.224
+   ],
+   "near_output_status": [
+    "matched",
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 14,
+   "event_frames": [
+    730,
+    732
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "fb1021bfe74449c18639fe92ca4240d6",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 48.750008412629334,
+   "category": "D1b_wrong_class",
+   "best_same_class_det_score": null,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 16,
+   "event_frames": [
+    730,
+    732
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "bicycle",
+   "gt_instance": "fb1021bfe74449c18639fe92ca4240d6",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 40.07201168320865,
+   "category": "D2a_filtered_low_score",
+   "best_same_class_det_score": 0.0027609362732619047,
+   "n_dets_within_2m_any_class": 21,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0098",
+   "frame_in_scene": 36,
+   "event_frames": [
+    750,
+    752
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "f0acfc65d4f1406eb8cbdbfae4b4e88a",
+   "gt_num_pts": 2,
+   "gt_visibility": 4,
+   "gt_range_m": 48.426453324492996,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.19365699589252472,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    1105
+   ],
+   "near_output_scores": [
+    0.194
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 16,
+   "event_frames": [
+    771,
+    773
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "73943efe8db846489aae24b38e213934",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 46.52430141280757,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2957775592803955,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1146
+   ],
+   "near_output_scores": [
+    0.296
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 18,
+   "event_frames": [
+    771,
+    773
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "73943efe8db846489aae24b38e213934",
+   "gt_num_pts": 5,
+   "gt_visibility": 3,
+   "gt_range_m": 42.818110820331334,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2998921871185303,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    1146
+   ],
+   "near_output_scores": [
+    0.3
+   ],
+   "near_output_status": [
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 23,
+   "event_frames": [
+    778,
+    780
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "42362b52b7d54c92aee83fcb3fdb84e7",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 48.44168823229484,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.20738790929317474,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    1161,
+    1159
+   ],
+   "near_output_scores": [
+    0.207,
+    0.195
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 27,
+   "event_frames": [
+    782,
+    784
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "d4b4bdcfa0974e25bbefcc5c715efcfd",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 45.23101776909334,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.21149149537086487,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    1172
+   ],
+   "near_output_scores": [
+    0.211
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 29,
+   "event_frames": [
+    782,
+    784
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "d4b4bdcfa0974e25bbefcc5c715efcfd",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 38.19392598873966,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.24147602915763855,
+   "n_dets_within_2m_any_class": 9,
+   "near_output_ids": [
+    1172
+   ],
+   "near_output_scores": [
+    0.241
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 30,
+   "event_frames": [
+    785,
+    787
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "motorcycle",
+   "gt_instance": "61782b789d7f4cdfab329ca62ea5c528",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 36.852331959936464,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2522124946117401,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    1171
+   ],
+   "near_output_scores": [
+    0.252
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 31,
+   "event_frames": [
+    786,
+    791
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "67c3126685f44f07a9c52db41d93876a",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 49.85199398198828,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.14468272030353546,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    1174
+   ],
+   "near_output_scores": [
+    0.145
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0099",
+   "frame_in_scene": 36,
+   "event_frames": [
+    786,
+    791
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "67c3126685f44f07a9c52db41d93876a",
+   "gt_num_pts": 4,
+   "gt_visibility": 2,
+   "gt_range_m": 34.06429242776553,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2852309048175812,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    1174
+   ],
+   "near_output_scores": [
+    0.285
+   ],
+   "near_output_status": [
+    "reactivated"
+   ],
+   "weak_output_status": {
+    "reactivated": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 21,
+   "event_frames": [
+    853,
+    855
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "bicycle",
+   "gt_instance": "ea2623ac68634e27b9b8baf73d2904e4",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 28.854958813465785,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.10727422684431076,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    1229
+   ],
+   "near_output_scores": [
+    0.107
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 21,
+   "event_frames": [
+    850,
+    855
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "fd73812a743c42329d605fdc6f282213",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 36.30893388327415,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.24989990890026093,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1239,
+    1265
+   ],
+   "near_output_scores": [
+    0.25,
+    0.243
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 21,
+   "event_frames": [
+    855,
+    857
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "fd73812a743c42329d605fdc6f282213",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 36.30893388327415,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.24989990890026093,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1239,
+    1265
+   ],
+   "near_output_scores": [
+    0.25,
+    0.243
+   ],
+   "near_output_status": [
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 23,
+   "event_frames": [
+    857,
+    860
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "688681d31045467c9ea6205706b66adf",
+   "gt_num_pts": 4,
+   "gt_visibility": 2,
+   "gt_range_m": 30.303625860835353,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2763786017894745,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    1268
+   ],
+   "near_output_scores": [
+    0.276
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 16,
+   "event_frames": [
+    850,
+    853
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1f60761c1fef4dceb275e15ed492ac9d",
+   "gt_num_pts": 1,
+   "gt_visibility": 2,
+   "gt_range_m": 47.855651887691565,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.16336844861507416,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 19,
+   "event_frames": [
+    850,
+    853
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "1f60761c1fef4dceb275e15ed492ac9d",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 39.075819432317275,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2571028172969818,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    1247,
+    1239
+   ],
+   "near_output_scores": [
+    0.257,
+    0.046
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 19,
+   "event_frames": [
+    853,
+    855
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "1f60761c1fef4dceb275e15ed492ac9d",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 39.075819432317275,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2571028172969818,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [
+    1247,
+    1239
+   ],
+   "near_output_scores": [
+    0.257,
+    0.046
+   ],
+   "near_output_status": [
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 21,
+   "event_frames": [
+    855,
+    857
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71e1858ead7447199587298193c94536",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 39.07054481163745,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2777472138404846,
+   "n_dets_within_2m_any_class": 7,
+   "near_output_ids": [
+    1245,
+    1273
+   ],
+   "near_output_scores": [
+    0.232,
+    0.278
+   ],
+   "near_output_status": [
+    "matched",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 23,
+   "event_frames": [
+    855,
+    857
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "71e1858ead7447199587298193c94536",
+   "gt_num_pts": 5,
+   "gt_visibility": 4,
+   "gt_range_m": 32.81692099410354,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5256655216217041,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    1239,
+    1245
+   ],
+   "near_output_scores": [
+    0.526,
+    0.058
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 20,
+   "event_frames": [
+    854,
+    857
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "2a822daca98d47f980bbb9e95435f1f6",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 44.960539422334506,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.12316329032182693,
+   "n_dets_within_2m_any_class": 1,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 30,
+   "event_frames": [
+    860,
+    864
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "33011db5cd4d40c2be52d0134de53e29",
+   "gt_num_pts": 1,
+   "gt_visibility": 3,
+   "gt_range_m": 23.180294854545956,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23361736536026,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    1259
+   ],
+   "near_output_scores": [
+    0.234
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 32,
+   "event_frames": [
+    864,
+    866
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "0abfe5101d7446a290884a10a6356ac1",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 21.80362331025411,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7731153964996338,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    1265,
+    1273,
+    1276,
+    1238,
+    1296
+   ],
+   "near_output_scores": [
+    0.773,
+    0.279,
+    0.686,
+    0.601,
+    0.209
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0101",
+   "frame_in_scene": 32,
+   "event_frames": [
+    866,
+    868
+   ],
+   "end": "before",
+   "outcome": "no_track_before",
+   "class": "pedestrian",
+   "gt_instance": "0abfe5101d7446a290884a10a6356ac1",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 21.80362331025411,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7731153964996338,
+   "n_dets_within_2m_any_class": 13,
+   "near_output_ids": [
+    1265,
+    1273,
+    1276,
+    1238,
+    1296
+   ],
+   "near_output_scores": [
+    0.773,
+    0.279,
+    0.686,
+    0.601,
+    0.209
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "reactivated",
+    "new"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "new": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 13,
+   "event_frames": [
+    887,
+    889
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "34fa6c0a10584d5284c2fe6fde785cbd",
+   "gt_num_pts": 3,
+   "gt_visibility": 4,
+   "gt_range_m": 39.03883165275031,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2747175693511963,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1336,
+    1379,
+    1344
+   ],
+   "near_output_scores": [
+    0.275,
+    0.249,
+    0.05
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 2,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 15,
+   "event_frames": [
+    887,
+    889
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "34fa6c0a10584d5284c2fe6fde785cbd",
+   "gt_num_pts": 1,
+   "gt_visibility": 4,
+   "gt_range_m": 44.44524059347509,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2264280617237091,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1344,
+    1336,
+    1379
+   ],
+   "near_output_scores": [
+    0.226,
+    0.069,
+    0.062
+   ],
+   "near_output_status": [
+    "reactivated",
+    "coasted",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "reactivated": 1,
+    "coasted": 2
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 9,
+   "event_frames": [
+    883,
+    886
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "0b23eeca397544a2af07bcf85533547e",
+   "gt_num_pts": 6,
+   "gt_visibility": 2,
+   "gt_range_m": 17.58728054149828,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.6841564774513245,
+   "n_dets_within_2m_any_class": 11,
+   "near_output_ids": [
+    1328,
+    1340,
+    1353,
+    1327
+   ],
+   "near_output_scores": [
+    0.684,
+    0.235,
+    0.683,
+    0.171
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 2
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 12,
+   "event_frames": [
+    883,
+    886
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "0b23eeca397544a2af07bcf85533547e",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 23.59257654328069,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.7092912793159485,
+   "n_dets_within_2m_any_class": 10,
+   "near_output_ids": [
+    1327,
+    1328,
+    1340,
+    1353
+   ],
+   "near_output_scores": [
+    0.672,
+    0.643,
+    0.255,
+    0.709
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 16,
+   "event_frames": [
+    887,
+    890
+   ],
+   "end": "after",
+   "outcome": "no_track_after",
+   "class": "pedestrian",
+   "gt_instance": "06bdf60bf45144f7873d28f0db859035",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 37.043020932526254,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.1720893830060959,
+   "n_dets_within_2m_any_class": 2,
+   "near_output_ids": [
+    1319
+   ],
+   "near_output_scores": [
+    0.172
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 16,
+   "event_frames": [
+    890,
+    892
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "d2f4609fd2f4496792fd40343b19ed6f",
+   "gt_num_pts": 2,
+   "gt_visibility": 2,
+   "gt_range_m": 38.939334507925984,
+   "category": "T3_taken_by_neighbour",
+   "best_same_class_det_score": 0.5481664538383484,
+   "n_dets_within_2m_any_class": 16,
+   "near_output_ids": [
+    1377,
+    1380,
+    1376
+   ],
+   "near_output_scores": [
+    0.266,
+    0.548,
+    0.171
+   ],
+   "near_output_status": [
+    "matched",
+    "matched",
+    "coasted"
+   ],
+   "weak_output_status": {
+    "matched": 1,
+    "coasted": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 18,
+   "event_frames": [
+    890,
+    892
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "d2f4609fd2f4496792fd40343b19ed6f",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 32.5213235787973,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.2852839529514313,
+   "n_dets_within_2m_any_class": 6,
+   "near_output_ids": [
+    1377
+   ],
+   "near_output_scores": [
+    0.285
+   ],
+   "near_output_status": [
+    "matched"
+   ],
+   "weak_output_status": {
+    "matched": 1
+   }
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 26,
+   "event_frames": [
+    900,
+    903
+   ],
+   "end": "before",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "3e42bc7982a94c29a0204a49f66cad38",
+   "gt_num_pts": 3,
+   "gt_visibility": 2,
+   "gt_range_m": 22.54699636120277,
+   "category": "T2c_below_birth",
+   "best_same_class_det_score": 0.13248661160469055,
+   "n_dets_within_2m_any_class": 3,
+   "near_output_ids": [],
+   "near_output_scores": [],
+   "near_output_status": [],
+   "weak_output_status": {}
+  },
+  {
+   "scene": "scene-0102",
+   "frame_in_scene": 29,
+   "event_frames": [
+    900,
+    903
+   ],
+   "end": "after",
+   "outcome": "no_track_both",
+   "class": "pedestrian",
+   "gt_instance": "3e42bc7982a94c29a0204a49f66cad38",
+   "gt_num_pts": 4,
+   "gt_visibility": 4,
+   "gt_range_m": 16.130889574917752,
+   "category": "T2b_low_score_output",
+   "best_same_class_det_score": 0.23649843037128448,
+   "n_dets_within_2m_any_class": 5,
+   "near_output_ids": [
+    1425
+   ],
+   "near_output_scores": [
+    0.236
+   ],
+   "near_output_status": [
+    "new"
+   ],
+   "weak_output_status": {
+    "new": 1
+   }
+  }
+ ]
+}

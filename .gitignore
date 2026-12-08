@@ -43,3 +43,6 @@ results/**/submission_*.json
 results/**/plots/
 *.pkl
 results/**/*_prelim.json
+
+# local archives (e.g. results/checkpoint_4.zip: a 50 MB copy of the committed results/checkpoint_4)
+*.zip

@@ -25,11 +25,11 @@ SLIM = REPO / "artifacts/checkpoint_2/nuscenes_slim"
 
 
 def evaluate(job):
-    label, sub, scene, out, classes = job
+    label, sub, scene, out, classes, version, data_root = job
     if (out / "compact_metrics.json").exists() or (out / "failed.txt").exists():
         return
     cmd = ["conda", "run", "-n", "uniad2.0", "python", "scripts/cp2_eval_nuscenes.py", "--task", "track", "--result-json", str(sub),
-           "--output-dir", str(out), "--version", "v1.0-val23-trainval", "--data-root", str(SLIM), "--eval-set", "val",
+           "--output-dir", str(out), "--version", version, "--data-root", str(data_root), "--eval-set", "val",
            "--scenes", scene, "--classes", *classes]
     res = subprocess.run(cmd, cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:  # e.g. no GT of the class left in the scene after the devkit filters
@@ -45,10 +45,12 @@ def main() -> int:
     p.add_argument("--classes", nargs="+", default=["pedestrian"])
     p.add_argument("--out-root", type=Path, required=True)
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--version", default="v1.0-val23-trainval", help="slim devkit version that contains the scenes")
+    p.add_argument("--data-root", type=Path, default=SLIM)
     args = p.parse_args()
     methods = dict(m.split("=", 1) for m in args.methods)
     tag = "_".join(args.classes)
-    jobs = [(lab, Path(sub), sc, args.out_root / tag / lab / sc, args.classes) for lab, sub in methods.items() for sc in args.scenes]
+    jobs = [(lab, Path(sub), sc, args.out_root / tag / lab / sc, args.classes, args.version, args.data_root) for lab, sub in methods.items() for sc in args.scenes]
     with ThreadPoolExecutor(args.workers) as pool:
         list(pool.map(evaluate, jobs))
     table = {}

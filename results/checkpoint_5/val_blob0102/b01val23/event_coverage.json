@@ -1,0 +1,1152 @@
+{
+ "source": "/home/anhhd/GIT/BEVPerception/results/checkpoint_5/val_blob0102/b01val23/handoff.json",
+ "event_counts": {
+  "overlap": 638,
+  "occlusion": 319,
+  "single_cam": 2968,
+  "handoff": 229,
+  "handoff_gap": 81
+ },
+ "rates": {
+  "single_cam/all/C0": {
+   "eligible": 2968,
+   "both_ends": 2188,
+   "no_track_before": 232,
+   "no_track_after": 194,
+   "no_track_both": 354,
+   "preserved": 2104,
+   "switched": 84,
+   "conditional": 0.9616087751371115,
+   "conditional_ci95": [
+    0.9426836385446109,
+    0.983957591905942
+   ],
+   "end_to_end": 0.7088948787061995,
+   "end_to_end_ci95": [
+    0.6554373939467396,
+    0.7528428999191046
+   ]
+  },
+  "single_cam/all/C4": {
+   "eligible": 2968,
+   "both_ends": 2188,
+   "no_track_before": 232,
+   "no_track_after": 194,
+   "no_track_both": 354,
+   "preserved": 2101,
+   "switched": 87,
+   "conditional": 0.9602376599634369,
+   "conditional_ci95": [
+    0.9391371419278397,
+    0.9823207821169567
+   ],
+   "end_to_end": 0.7078840970350404,
+   "end_to_end_ci95": [
+    0.6519519823999236,
+    0.7545035401404422
+   ]
+  },
+  "single_cam/all/E2_classspecific": {
+   "eligible": 2968,
+   "both_ends": 2188,
+   "no_track_before": 232,
+   "no_track_after": 194,
+   "no_track_both": 354,
+   "preserved": 2106,
+   "switched": 82,
+   "conditional": 0.9625228519195612,
+   "conditional_ci95": [
+    0.9394179444301248,
+    0.9853914160590475
+   ],
+   "end_to_end": 0.7095687331536388,
+   "end_to_end_ci95": [
+    0.656517552188419,
+    0.7549399620847407
+   ]
+  },
+  "single_cam/pedestrian/C0": {
+   "eligible": 2606,
+   "both_ends": 2016,
+   "no_track_before": 191,
+   "no_track_after": 159,
+   "no_track_both": 240,
+   "preserved": 1932,
+   "switched": 84,
+   "conditional": 0.9583333333333334,
+   "conditional_ci95": [
+    0.9374288315537778,
+    0.9807939485982634
+   ],
+   "end_to_end": 0.7413660782808903,
+   "end_to_end_ci95": [
+    0.6908487106307889,
+    0.7898064864538251
+   ]
+  },
+  "single_cam/pedestrian/C4": {
+   "eligible": 2606,
+   "both_ends": 2016,
+   "no_track_before": 191,
+   "no_track_after": 159,
+   "no_track_both": 240,
+   "preserved": 1934,
+   "switched": 82,
+   "conditional": 0.9593253968253969,
+   "conditional_ci95": [
+    0.9354545514312388,
+    0.9846376243732817
+   ],
+   "end_to_end": 0.7421335379892555,
+   "end_to_end_ci95": [
+    0.6893258166404433,
+    0.7916403491766716
+   ]
+  },
+  "single_cam/pedestrian/E2_classspecific": {
+   "eligible": 2606,
+   "both_ends": 2016,
+   "no_track_before": 191,
+   "no_track_after": 159,
+   "no_track_both": 240,
+   "preserved": 1934,
+   "switched": 82,
+   "conditional": 0.9593253968253969,
+   "conditional_ci95": [
+    0.9356450694393416,
+    0.9841849250459187
+   ],
+   "end_to_end": 0.7421335379892555,
+   "end_to_end_ci95": [
+    0.6897907840412935,
+    0.790610610354701
+   ]
+  },
+  "single_cam/bicycle/C0": {
+   "eligible": 324,
+   "both_ends": 146,
+   "no_track_before": 37,
+   "no_track_after": 33,
+   "no_track_both": 108,
+   "preserved": 146,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.4506172839506173,
+   "end_to_end_ci95": [
+    0.33975712373302736,
+    0.6018132495716733
+   ]
+  },
+  "single_cam/bicycle/C4": {
+   "eligible": 324,
+   "both_ends": 146,
+   "no_track_before": 37,
+   "no_track_after": 33,
+   "no_track_both": 108,
+   "preserved": 144,
+   "switched": 2,
+   "conditional": 0.9863013698630136,
+   "conditional_ci95": [
+    0.967741935483871,
+    1.0
+   ],
+   "end_to_end": 0.4444444444444444,
+   "end_to_end_ci95": [
+    0.34115769712140176,
+    0.5857913612483089
+   ]
+  },
+  "single_cam/bicycle/E2_classspecific": {
+   "eligible": 324,
+   "both_ends": 146,
+   "no_track_before": 37,
+   "no_track_after": 33,
+   "no_track_both": 108,
+   "preserved": 146,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.4506172839506173,
+   "end_to_end_ci95": [
+    0.3484848484848485,
+    0.6071586320040382
+   ]
+  },
+  "single_cam/motorcycle/C0": {
+   "eligible": 38,
+   "both_ends": 26,
+   "no_track_before": 4,
+   "no_track_after": 2,
+   "no_track_both": 6,
+   "preserved": 26,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6842105263157895,
+   "end_to_end_ci95": [
+    0.5970149253731343,
+    0.850046296296296
+   ]
+  },
+  "single_cam/motorcycle/C4": {
+   "eligible": 38,
+   "both_ends": 26,
+   "no_track_before": 4,
+   "no_track_after": 2,
+   "no_track_both": 6,
+   "preserved": 23,
+   "switched": 3,
+   "conditional": 0.8846153846153846,
+   "conditional_ci95": [
+    0.625,
+    1.0
+   ],
+   "end_to_end": 0.6052631578947368,
+   "end_to_end_ci95": [
+    0.4482758620689655,
+    0.85
+   ]
+  },
+  "single_cam/motorcycle/E2_classspecific": {
+   "eligible": 38,
+   "both_ends": 26,
+   "no_track_before": 4,
+   "no_track_after": 2,
+   "no_track_both": 6,
+   "preserved": 26,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6842105263157895,
+   "end_to_end_ci95": [
+    0.5970149253731343,
+    0.8518518518518519
+   ]
+  },
+  "overlap/all/C0": {
+   "eligible": 638,
+   "both_ends": 477,
+   "no_track_before": 51,
+   "no_track_after": 36,
+   "no_track_both": 74,
+   "preserved": 467,
+   "switched": 10,
+   "conditional": 0.9790356394129979,
+   "conditional_ci95": [
+    0.9528004827031376,
+    1.0
+   ],
+   "end_to_end": 0.731974921630094,
+   "end_to_end_ci95": [
+    0.6407405288583778,
+    0.8011549752089784
+   ]
+  },
+  "overlap/all/C4": {
+   "eligible": 638,
+   "both_ends": 477,
+   "no_track_before": 51,
+   "no_track_after": 36,
+   "no_track_both": 74,
+   "preserved": 469,
+   "switched": 8,
+   "conditional": 0.9832285115303984,
+   "conditional_ci95": [
+    0.9676979757195101,
+    0.9972686801290266
+   ],
+   "end_to_end": 0.7351097178683386,
+   "end_to_end_ci95": [
+    0.6518190508322088,
+    0.796899441180849
+   ]
+  },
+  "overlap/all/E2_classspecific": {
+   "eligible": 638,
+   "both_ends": 477,
+   "no_track_before": 51,
+   "no_track_after": 36,
+   "no_track_both": 74,
+   "preserved": 469,
+   "switched": 8,
+   "conditional": 0.9832285115303984,
+   "conditional_ci95": [
+    0.9674178653154625,
+    0.9970010493447993
+   ],
+   "end_to_end": 0.7351097178683386,
+   "end_to_end_ci95": [
+    0.6534716140332801,
+    0.7989869296540388
+   ]
+  },
+  "overlap/pedestrian/C0": {
+   "eligible": 570,
+   "both_ends": 443,
+   "no_track_before": 45,
+   "no_track_after": 31,
+   "no_track_both": 51,
+   "preserved": 433,
+   "switched": 10,
+   "conditional": 0.9774266365688488,
+   "conditional_ci95": [
+    0.9512967215711118,
+    1.0
+   ],
+   "end_to_end": 0.7596491228070176,
+   "end_to_end_ci95": [
+    0.6666666666666666,
+    0.8245352493783823
+   ]
+  },
+  "overlap/pedestrian/C4": {
+   "eligible": 570,
+   "both_ends": 443,
+   "no_track_before": 45,
+   "no_track_after": 31,
+   "no_track_both": 51,
+   "preserved": 435,
+   "switched": 8,
+   "conditional": 0.981941309255079,
+   "conditional_ci95": [
+    0.9639969581749049,
+    0.996311961314559
+   ],
+   "end_to_end": 0.7631578947368421,
+   "end_to_end_ci95": [
+    0.6766199602566557,
+    0.8257775844855881
+   ]
+  },
+  "overlap/pedestrian/E2_classspecific": {
+   "eligible": 570,
+   "both_ends": 443,
+   "no_track_before": 45,
+   "no_track_after": 31,
+   "no_track_both": 51,
+   "preserved": 435,
+   "switched": 8,
+   "conditional": 0.981941309255079,
+   "conditional_ci95": [
+    0.9655172413793104,
+    0.9961468052766467
+   ],
+   "end_to_end": 0.7631578947368421,
+   "end_to_end_ci95": [
+    0.679684262776243,
+    0.82845971233068
+   ]
+  },
+  "overlap/bicycle/C0": {
+   "eligible": 55,
+   "both_ends": 25,
+   "no_track_before": 5,
+   "no_track_after": 5,
+   "no_track_both": 20,
+   "preserved": 25,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.45454545454545453,
+   "end_to_end_ci95": [
+    0.27586206896551724,
+    0.6511880687563194
+   ]
+  },
+  "overlap/bicycle/C4": {
+   "eligible": 55,
+   "both_ends": 25,
+   "no_track_before": 5,
+   "no_track_after": 5,
+   "no_track_both": 20,
+   "preserved": 25,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.45454545454545453,
+   "end_to_end_ci95": [
+    0.2708192567567567,
+    0.6383126477541371
+   ]
+  },
+  "overlap/bicycle/E2_classspecific": {
+   "eligible": 55,
+   "both_ends": 25,
+   "no_track_before": 5,
+   "no_track_after": 5,
+   "no_track_both": 20,
+   "preserved": 25,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.45454545454545453,
+   "end_to_end_ci95": [
+    0.2727272727272727,
+    0.6326903932304627
+   ]
+  },
+  "overlap/motorcycle/C0": {
+   "eligible": 13,
+   "both_ends": 9,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 3,
+   "preserved": 9,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6923076923076923,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "overlap/motorcycle/C4": {
+   "eligible": 13,
+   "both_ends": 9,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 3,
+   "preserved": 9,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6923076923076923,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "overlap/motorcycle/E2_classspecific": {
+   "eligible": 13,
+   "both_ends": 9,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 3,
+   "preserved": 9,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6923076923076923,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "handoff/all/C0": {
+   "eligible": 229,
+   "both_ends": 199,
+   "no_track_before": 10,
+   "no_track_after": 9,
+   "no_track_both": 11,
+   "preserved": 192,
+   "switched": 7,
+   "conditional": 0.964824120603015,
+   "conditional_ci95": [
+    0.926829268292683,
+    1.0
+   ],
+   "end_to_end": 0.8384279475982532,
+   "end_to_end_ci95": [
+    0.784395850708924,
+    0.8859709618874773
+   ]
+  },
+  "handoff/all/C4": {
+   "eligible": 229,
+   "both_ends": 199,
+   "no_track_before": 10,
+   "no_track_after": 9,
+   "no_track_both": 11,
+   "preserved": 191,
+   "switched": 8,
+   "conditional": 0.9597989949748744,
+   "conditional_ci95": [
+    0.9314070574078007,
+    0.9875
+   ],
+   "end_to_end": 0.834061135371179,
+   "end_to_end_ci95": [
+    0.781545813106796,
+    0.8790392102335929
+   ]
+  },
+  "handoff/all/E2_classspecific": {
+   "eligible": 229,
+   "both_ends": 199,
+   "no_track_before": 10,
+   "no_track_after": 9,
+   "no_track_both": 11,
+   "preserved": 193,
+   "switched": 6,
+   "conditional": 0.9698492462311558,
+   "conditional_ci95": [
+    0.9423848528015195,
+    1.0
+   ],
+   "end_to_end": 0.8427947598253275,
+   "end_to_end_ci95": [
+    0.7936489733508082,
+    0.8864962700256818
+   ]
+  },
+  "handoff/pedestrian/C0": {
+   "eligible": 202,
+   "both_ends": 180,
+   "no_track_before": 8,
+   "no_track_after": 7,
+   "no_track_both": 7,
+   "preserved": 173,
+   "switched": 7,
+   "conditional": 0.9611111111111111,
+   "conditional_ci95": [
+    0.9180250051877983,
+    1.0
+   ],
+   "end_to_end": 0.8564356435643564,
+   "end_to_end_ci95": [
+    0.7985567997215132,
+    0.9071114146933819
+   ]
+  },
+  "handoff/pedestrian/C4": {
+   "eligible": 202,
+   "both_ends": 180,
+   "no_track_before": 8,
+   "no_track_after": 7,
+   "no_track_both": 7,
+   "preserved": 174,
+   "switched": 6,
+   "conditional": 0.9666666666666667,
+   "conditional_ci95": [
+    0.9374791666666666,
+    1.0
+   ],
+   "end_to_end": 0.8613861386138614,
+   "end_to_end_ci95": [
+    0.8120792753696322,
+    0.9110279837570621
+   ]
+  },
+  "handoff/pedestrian/E2_classspecific": {
+   "eligible": 202,
+   "both_ends": 180,
+   "no_track_before": 8,
+   "no_track_after": 7,
+   "no_track_both": 7,
+   "preserved": 174,
+   "switched": 6,
+   "conditional": 0.9666666666666667,
+   "conditional_ci95": [
+    0.9383561643835616,
+    1.0
+   ],
+   "end_to_end": 0.8613861386138614,
+   "end_to_end_ci95": [
+    0.8118710436617432,
+    0.9108351026185421
+   ]
+  },
+  "handoff/bicycle/C0": {
+   "eligible": 21,
+   "both_ends": 14,
+   "no_track_before": 1,
+   "no_track_after": 2,
+   "no_track_both": 4,
+   "preserved": 14,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6666666666666666,
+   "end_to_end_ci95": [
+    0.3997826086956522,
+    0.9334374999999995
+   ]
+  },
+  "handoff/bicycle/C4": {
+   "eligible": 21,
+   "both_ends": 14,
+   "no_track_before": 1,
+   "no_track_after": 2,
+   "no_track_both": 4,
+   "preserved": 13,
+   "switched": 1,
+   "conditional": 0.9285714285714286,
+   "conditional_ci95": [
+    0.7692307692307693,
+    1.0
+   ],
+   "end_to_end": 0.6190476190476191,
+   "end_to_end_ci95": [
+    0.3684210526315789,
+    0.8636363636363636
+   ]
+  },
+  "handoff/bicycle/E2_classspecific": {
+   "eligible": 21,
+   "both_ends": 14,
+   "no_track_before": 1,
+   "no_track_after": 2,
+   "no_track_both": 4,
+   "preserved": 14,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.6666666666666666,
+   "end_to_end_ci95": [
+    0.40904882154882155,
+    0.9166666666666666
+   ]
+  },
+  "handoff/motorcycle/C0": {
+   "eligible": 6,
+   "both_ends": 5,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 5,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.8333333333333334,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "handoff/motorcycle/C4": {
+   "eligible": 6,
+   "both_ends": 5,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 4,
+   "switched": 1,
+   "conditional": 0.8,
+   "conditional_ci95": [
+    0.5,
+    1.0
+   ],
+   "end_to_end": 0.6666666666666666,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "handoff/motorcycle/E2_classspecific": {
+   "eligible": 6,
+   "both_ends": 5,
+   "no_track_before": 1,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 5,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.8333333333333334,
+   "end_to_end_ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "handoff_gap/all/C0": {
+   "eligible": 81,
+   "both_ends": 60,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 56,
+   "switched": 4,
+   "conditional": 0.9333333333333333,
+   "conditional_ci95": [
+    0.8611111111111112,
+    0.9818262987012987
+   ],
+   "end_to_end": 0.691358024691358,
+   "end_to_end_ci95": [
+    0.5757314524555904,
+    0.7678607142857143
+   ]
+  },
+  "handoff_gap/all/C4": {
+   "eligible": 81,
+   "both_ends": 60,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 55,
+   "switched": 5,
+   "conditional": 0.9166666666666666,
+   "conditional_ci95": [
+    0.8269021739130434,
+    0.9710248447204968
+   ],
+   "end_to_end": 0.6790123456790124,
+   "end_to_end_ci95": [
+    0.5555555555555556,
+    0.7564102564102564
+   ]
+  },
+  "handoff_gap/all/E2_classspecific": {
+   "eligible": 81,
+   "both_ends": 60,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 55,
+   "switched": 5,
+   "conditional": 0.9166666666666666,
+   "conditional_ci95": [
+    0.8235294117647058,
+    0.9718407668231611
+   ],
+   "end_to_end": 0.6790123456790124,
+   "end_to_end_ci95": [
+    0.5645057899090158,
+    0.7596249999999999
+   ]
+  },
+  "handoff_gap/pedestrian/C0": {
+   "eligible": 73,
+   "both_ends": 52,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 48,
+   "switched": 4,
+   "conditional": 0.9230769230769231,
+   "conditional_ci95": [
+    0.8235294117647058,
+    0.9795918367346939
+   ],
+   "end_to_end": 0.6575342465753424,
+   "end_to_end_ci95": [
+    0.5087510442773601,
+    0.7358490566037735
+   ]
+  },
+  "handoff_gap/pedestrian/C4": {
+   "eligible": 73,
+   "both_ends": 52,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 47,
+   "switched": 5,
+   "conditional": 0.9038461538461539,
+   "conditional_ci95": [
+    0.7692307692307693,
+    0.9629629629629629
+   ],
+   "end_to_end": 0.6438356164383562,
+   "end_to_end_ci95": [
+    0.48887596899224806,
+    0.7226313507263135
+   ]
+  },
+  "handoff_gap/pedestrian/E2_classspecific": {
+   "eligible": 73,
+   "both_ends": 52,
+   "no_track_before": 10,
+   "no_track_after": 5,
+   "no_track_both": 6,
+   "preserved": 47,
+   "switched": 5,
+   "conditional": 0.9038461538461539,
+   "conditional_ci95": [
+    0.7777777777777778,
+    0.9638661790017211
+   ],
+   "end_to_end": 0.6438356164383562,
+   "end_to_end_ci95": [
+    0.46873337765957446,
+    0.7226941378961222
+   ]
+  },
+  "handoff_gap/bicycle/C0": {
+   "eligible": 7,
+   "both_ends": 7,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 7,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "handoff_gap/bicycle/C4": {
+   "eligible": 7,
+   "both_ends": 7,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 7,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "handoff_gap/bicycle/E2_classspecific": {
+   "eligible": 7,
+   "both_ends": 7,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 7,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "handoff_gap/motorcycle/C0": {
+   "eligible": 1,
+   "both_ends": 1,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 1,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "handoff_gap/motorcycle/C4": {
+   "eligible": 1,
+   "both_ends": 1,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 1,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "handoff_gap/motorcycle/E2_classspecific": {
+   "eligible": 1,
+   "both_ends": 1,
+   "no_track_before": 0,
+   "no_track_after": 0,
+   "no_track_both": 0,
+   "preserved": 1,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 1.0,
+   "end_to_end_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "occlusion/all/C0": {
+   "eligible": 319,
+   "both_ends": 175,
+   "no_track_before": 42,
+   "no_track_after": 33,
+   "no_track_both": 69,
+   "preserved": 162,
+   "switched": 13,
+   "conditional": 0.9257142857142857,
+   "conditional_ci95": [
+    0.8565398390193473,
+    0.9865808932707727
+   ],
+   "end_to_end": 0.5078369905956113,
+   "end_to_end_ci95": [
+    0.3955119507358313,
+    0.6021414292853572
+   ]
+  },
+  "occlusion/all/C4": {
+   "eligible": 319,
+   "both_ends": 174,
+   "no_track_before": 43,
+   "no_track_after": 33,
+   "no_track_both": 69,
+   "preserved": 157,
+   "switched": 17,
+   "conditional": 0.9022988505747126,
+   "conditional_ci95": [
+    0.8333333333333334,
+    0.9719691069574247
+   ],
+   "end_to_end": 0.49216300940438873,
+   "end_to_end_ci95": [
+    0.37916015625,
+    0.5960705383848454
+   ]
+  },
+  "occlusion/all/E2_classspecific": {
+   "eligible": 319,
+   "both_ends": 174,
+   "no_track_before": 43,
+   "no_track_after": 33,
+   "no_track_both": 69,
+   "preserved": 157,
+   "switched": 17,
+   "conditional": 0.9022988505747126,
+   "conditional_ci95": [
+    0.8345851138637962,
+    0.9728715170278637
+   ],
+   "end_to_end": 0.49216300940438873,
+   "end_to_end_ci95": [
+    0.3832725480192491,
+    0.5967313439395272
+   ]
+  },
+  "occlusion/pedestrian/C0": {
+   "eligible": 284,
+   "both_ends": 169,
+   "no_track_before": 34,
+   "no_track_after": 30,
+   "no_track_both": 51,
+   "preserved": 157,
+   "switched": 12,
+   "conditional": 0.9289940828402367,
+   "conditional_ci95": [
+    0.8631152664201261,
+    0.988388065422949
+   ],
+   "end_to_end": 0.5528169014084507,
+   "end_to_end_ci95": [
+    0.46385323904312903,
+    0.649009527129081
+   ]
+  },
+  "occlusion/pedestrian/C4": {
+   "eligible": 284,
+   "both_ends": 168,
+   "no_track_before": 35,
+   "no_track_after": 30,
+   "no_track_both": 51,
+   "preserved": 152,
+   "switched": 16,
+   "conditional": 0.9047619047619048,
+   "conditional_ci95": [
+    0.8360543453851337,
+    0.9753111718275652
+   ],
+   "end_to_end": 0.5352112676056338,
+   "end_to_end_ci95": [
+    0.4362921406545568,
+    0.6387724605626336
+   ]
+  },
+  "occlusion/pedestrian/E2_classspecific": {
+   "eligible": 284,
+   "both_ends": 168,
+   "no_track_before": 35,
+   "no_track_after": 30,
+   "no_track_both": 51,
+   "preserved": 152,
+   "switched": 16,
+   "conditional": 0.9047619047619048,
+   "conditional_ci95": [
+    0.8357088744588745,
+    0.9772727272727273
+   ],
+   "end_to_end": 0.5352112676056338,
+   "end_to_end_ci95": [
+    0.43714143803216654,
+    0.6489536418698555
+   ]
+  },
+  "occlusion/bicycle/C0": {
+   "eligible": 25,
+   "both_ends": 3,
+   "no_track_before": 3,
+   "no_track_after": 2,
+   "no_track_both": 17,
+   "preserved": 3,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.12,
+   "end_to_end_ci95": [
+    0.0,
+    0.3333333333333333
+   ]
+  },
+  "occlusion/bicycle/C4": {
+   "eligible": 25,
+   "both_ends": 3,
+   "no_track_before": 3,
+   "no_track_after": 2,
+   "no_track_both": 17,
+   "preserved": 3,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.12,
+   "end_to_end_ci95": [
+    0.0,
+    0.3500735294117643
+   ]
+  },
+  "occlusion/bicycle/E2_classspecific": {
+   "eligible": 25,
+   "both_ends": 3,
+   "no_track_before": 3,
+   "no_track_after": 2,
+   "no_track_both": 17,
+   "preserved": 3,
+   "switched": 0,
+   "conditional": 1.0,
+   "conditional_ci95": [
+    1.0,
+    1.0
+   ],
+   "end_to_end": 0.12,
+   "end_to_end_ci95": [
+    0.0,
+    0.3157894736842105
+   ]
+  },
+  "occlusion/motorcycle/C0": {
+   "eligible": 10,
+   "both_ends": 3,
+   "no_track_before": 5,
+   "no_track_after": 1,
+   "no_track_both": 1,
+   "preserved": 2,
+   "switched": 1,
+   "conditional": 0.6666666666666666,
+   "conditional_ci95": [
+    0.0,
+    1.0
+   ],
+   "end_to_end": 0.2,
+   "end_to_end_ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "occlusion/motorcycle/C4": {
+   "eligible": 10,
+   "both_ends": 3,
+   "no_track_before": 5,
+   "no_track_after": 1,
+   "no_track_both": 1,
+   "preserved": 2,
+   "switched": 1,
+   "conditional": 0.6666666666666666,
+   "conditional_ci95": [
+    0.0,
+    1.0
+   ],
+   "end_to_end": 0.2,
+   "end_to_end_ci95": [
+    0.0,
+    0.6
+   ]
+  },
+  "occlusion/motorcycle/E2_classspecific": {
+   "eligible": 10,
+   "both_ends": 3,
+   "no_track_before": 5,
+   "no_track_after": 1,
+   "no_track_both": 1,
+   "preserved": 2,
+   "switched": 1,
+   "conditional": 0.6666666666666666,
+   "conditional_ci95": [
+    0.0,
+    1.0
+   ],
+   "end_to_end": 0.2,
+   "end_to_end_ci95": [
+    0.0,
+    0.5
+   ]
+  }
+ }
+}

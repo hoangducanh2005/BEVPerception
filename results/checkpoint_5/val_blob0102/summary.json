@@ -1,0 +1,294 @@
+{
+ "experiment": "val_blob0102",
+ "steps": {
+  "preflight": {
+   "free_gb_home": 143.8,
+   "val_b01": 23,
+   "val_b02": 8,
+   "contiguity": "results/checkpoint_5/val_blob0102/contiguity.json"
+  },
+  "merge": {
+   "keyframes": 1231,
+   "keyframes_b01": 914,
+   "keyframes_b02": 317,
+   "dropped": {
+    "b01": [],
+    "b02": []
+   }
+  },
+  "frozen_configs": {
+   "variants_reference": {
+    "path": "artifacts/checkpoint_4/phase_10/variants_reference.json",
+    "sha256": "162776b8164ec312a9609e90b9ff1716431f6395fcbb63fccaafb6449783aef7"
+   },
+   "variants_E2": {
+    "path": "artifacts/checkpoint_4/phase_10/variants_E2.json",
+    "sha256": "e6ed981a9754b93cfda4c1a80b6daa7ecbd8d645723c505f2589bbbc97b1ae2c"
+   },
+   "route_E2": {
+    "path": "artifacts/checkpoint_4/phase_10/route_E2.json",
+    "sha256": "382fe9bb61c56f4b4158b43d8664767f261675e247b19e2db275af9f6b5ba43a"
+   },
+   "gate_calibration": {
+    "path": "results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "sha256": "68d8a48c0ed3f76624dd4e31d42c7db8cc5c954450bd75e5104ff42c861a411b"
+   }
+  }
+ },
+ "splits": {
+  "b01val23": {
+   "n_scenes": 23,
+   "scenes": [
+    "scene-0003",
+    "scene-0012",
+    "scene-0013",
+    "scene-0014",
+    "scene-0015",
+    "scene-0016",
+    "scene-0017",
+    "scene-0018",
+    "scene-0035",
+    "scene-0036",
+    "scene-0038",
+    "scene-0039",
+    "scene-0092",
+    "scene-0093",
+    "scene-0094",
+    "scene-0095",
+    "scene-0096",
+    "scene-0097",
+    "scene-0098",
+    "scene-0099",
+    "scene-0100",
+    "scene-0101",
+    "scene-0102"
+   ]
+  },
+  "b02val8": {
+   "n_scenes": 8,
+   "scenes": [
+    "scene-0103",
+    "scene-0104",
+    "scene-0105",
+    "scene-0106",
+    "scene-0107",
+    "scene-0108",
+    "scene-0109",
+    "scene-0110"
+   ]
+  },
+  "b0102val31": {
+   "n_scenes": 31,
+   "scenes": [
+    "scene-0003",
+    "scene-0012",
+    "scene-0013",
+    "scene-0014",
+    "scene-0015",
+    "scene-0016",
+    "scene-0017",
+    "scene-0018",
+    "scene-0035",
+    "scene-0036",
+    "scene-0038",
+    "scene-0039",
+    "scene-0092",
+    "scene-0093",
+    "scene-0094",
+    "scene-0095",
+    "scene-0096",
+    "scene-0097",
+    "scene-0098",
+    "scene-0099",
+    "scene-0100",
+    "scene-0101",
+    "scene-0102",
+    "scene-0103",
+    "scene-0104",
+    "scene-0105",
+    "scene-0106",
+    "scene-0107",
+    "scene-0108",
+    "scene-0109",
+    "scene-0110"
+   ]
+  }
+ },
+ "detection_reproducibility": {
+  "b01_vs_checkpoint2_val23": {
+   "frames_compared": 914,
+   "frames_bitwise_identical": 15,
+   "min_score": 0.1,
+   "boxes_new": 29858,
+   "boxes_old": 29855,
+   "matched_same_class_within_m": 29848,
+   "match_m": 1.0,
+   "matched_share_of_old": 0.9997655334114889,
+   "centre_diff_m": {
+    "median": 0.00023309868902691587,
+    "p99": 0.003010238210516129,
+    "max": 0.4355297374213509
+   },
+   "score_diff": {
+    "median": 7.456541061401367e-05,
+    "p99": 0.0016692093014717057,
+    "max": 0.04976457357406616
+   }
+  },
+  "b02_scene0103_vs_checkpoint2_mini": {
+   "frames_compared": 40,
+   "frames_bitwise_identical": 1,
+   "min_score": 0.1,
+   "boxes_new": 2175,
+   "boxes_old": 2176,
+   "matched_same_class_within_m": 2175,
+   "match_m": 1.0,
+   "matched_share_of_old": 0.9995404411764706,
+   "centre_diff_m": {
+    "median": 0.0002270917879860439,
+    "p99": 0.0025943209833135363,
+    "max": 0.007321358041494973
+   },
+   "score_diff": {
+    "median": 6.649643182754517e-05,
+    "p99": 0.0014623320102691508,
+    "max": 0.004036962985992432
+   }
+  }
+ },
+ "tracking": [
+  {
+   "split": "val23 (Checkpoint 3/4, cached detections)",
+   "variant": "C0",
+   "AMOTA": 0.6217865336677973,
+   "VRU_AMOTA": 0.6741631431452867,
+   "pedestrian_AMOTA": 0.7905350390778917,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 56.0,
+   "recall": 0.819857807210763
+  },
+  {
+   "split": "val23 (Checkpoint 3/4, cached detections)",
+   "variant": "C4",
+   "AMOTA": 0.6169571042632178,
+   "VRU_AMOTA": 0.6649161425019279,
+   "pedestrian_AMOTA": 0.8091429380247043,
+   "bicycle_AMOTA": 0.5602909949564913,
+   "motorcycle_AMOTA": 0.6253144945245881,
+   "VRU_IDS": 52.0,
+   "recall": 0.8196288886459026
+  },
+  {
+   "split": "val23 (Checkpoint 3/4, cached detections)",
+   "variant": "E2_classspecific",
+   "AMOTA": 0.6244448049459134,
+   "VRU_AMOTA": 0.6803657761275576,
+   "pedestrian_AMOTA": 0.8091429380247043,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 49.0,
+   "recall": 0.8183238371974026
+  },
+  {
+   "split": "b01val23",
+   "variant": "C0",
+   "AMOTA": 0.6217742846454285,
+   "VRU_AMOTA": 0.6741474633263201,
+   "pedestrian_AMOTA": 0.7904879996209923,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 56.0,
+   "recall": 0.819857807210763
+  },
+  {
+   "split": "b01val23",
+   "variant": "C4",
+   "AMOTA": 0.6169318692633302,
+   "VRU_AMOTA": 0.6648467970506469,
+   "pedestrian_AMOTA": 0.8089349016708614,
+   "bicycle_AMOTA": 0.5602909949564913,
+   "motorcycle_AMOTA": 0.6253144945245881,
+   "VRU_IDS": 52.0,
+   "recall": 0.8196288886459026
+  },
+  {
+   "split": "b01val23",
+   "variant": "E2_classspecific",
+   "AMOTA": 0.6244095563668385,
+   "VRU_AMOTA": 0.6802964306762765,
+   "pedestrian_AMOTA": 0.8089349016708614,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 49.0,
+   "recall": 0.8183238371974026
+  },
+  {
+   "split": "b02val8",
+   "variant": "C0",
+   "AMOTA": 0.6486308547716347,
+   "VRU_AMOTA": 0.7457040929893046,
+   "pedestrian_AMOTA": 0.8716362506957985,
+   "bicycle_AMOTA": 0.5470387696381087,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 7.0,
+   "recall": 0.7629122418128372
+  },
+  {
+   "split": "b02val8",
+   "variant": "C4",
+   "AMOTA": 0.6593477234384553,
+   "VRU_AMOTA": 0.7449899386447741,
+   "pedestrian_AMOTA": 0.8491509300777313,
+   "bicycle_AMOTA": 0.5673816272225847,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 11.0,
+   "recall": 0.7533763035516744
+  },
+  {
+   "split": "b02val8",
+   "variant": "E2_classspecific",
+   "AMOTA": 0.6454186661119109,
+   "VRU_AMOTA": 0.7382089861166156,
+   "pedestrian_AMOTA": 0.8491509300777313,
+   "bicycle_AMOTA": 0.5470387696381087,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 11.0,
+   "recall": 0.7597576676803451
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C0",
+   "AMOTA": 0.6893153217173691,
+   "VRU_AMOTA": 0.7015698869970958,
+   "pedestrian_AMOTA": 0.8164824570241581,
+   "bicycle_AMOTA": 0.5701100879746631,
+   "motorcycle_AMOTA": 0.7181171159924661,
+   "VRU_IDS": 58.0,
+   "recall": 0.7789022439937037
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C4",
+   "AMOTA": 0.6823122185661131,
+   "VRU_AMOTA": 0.6874238175614068,
+   "pedestrian_AMOTA": 0.8161738020425183,
+   "bicycle_AMOTA": 0.5626068195351844,
+   "motorcycle_AMOTA": 0.6834908311065175,
+   "VRU_IDS": 60.0,
+   "recall": 0.7714141899186399
+  },
+  {
+   "split": "b0102val31",
+   "variant": "E2_classspecific",
+   "AMOTA": 0.6892712281485635,
+   "VRU_AMOTA": 0.7014670020032159,
+   "pedestrian_AMOTA": 0.8161738020425183,
+   "bicycle_AMOTA": 0.5701100879746631,
+   "motorcycle_AMOTA": 0.7181171159924661,
+   "VRU_IDS": 57.0,
+   "recall": 0.7766681463010797
+  }
+ ],
+ "finished": "2026-11-30 19:42:20"
+}

@@ -44,6 +44,13 @@ def split_spec(name: str) -> dict:
     if name == "mini_val":
         return {"records": MINI / "records.pkl", "detections": MINI / "detections.pkl", "scenes": ["scene-0103", "scene-0916"],
                 "eval": ["--eval-set", "mini_val"]}
+    # held-out val splits: artifacts/checkpoint_5/<name>/split.json (cp5_run_valnew_batch.py)
+    # or artifacts/checkpoint_5/<experiment>/<name>/split.json (cp5_run_val_blob0102.py)
+    for extra in [REPO / "artifacts/checkpoint_5" / name / "split.json", *sorted(REPO.glob(f"artifacts/checkpoint_5/*/{name}/split.json"))]:
+        if not extra.exists():
+            continue
+        spec = json.loads(extra.read_text())
+        return {"records": Path(spec["records"]), "detections": Path(spec["detections"]), "scenes": spec["scenes"], "eval": spec["eval"]}
     raise SystemExit(f"unknown split {name}")
 
 
@@ -80,7 +87,7 @@ def run_variant(name: str, spec: dict, split: dict, split_name: str, out_root: P
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--variants", type=Path, required=True)
-    p.add_argument("--split", required=True, choices=("train61", "val23", "mini_val"))
+    p.add_argument("--split", required=True, help="train61 | val23 | mini_val | a val-new batch with artifacts/checkpoint_5/<split>/split.json")
     p.add_argument("--only", nargs="*", default=None, help="run only these variant names")
     p.add_argument("--out-root", type=Path, required=True)
     p.add_argument("--res-root", type=Path, required=True)
