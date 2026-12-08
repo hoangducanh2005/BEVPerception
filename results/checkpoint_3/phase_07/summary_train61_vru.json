@@ -1,0 +1,482 @@
+[
+  {
+    "variant": "C0_euclid",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8438424034758013,
+    "VRU_AMOTA": 0.8438424034758015,
+    "AMOTP": 0.3909641864258311,
+    "recall": 0.8904679883837535,
+    "IDS": 91.0,
+    "FRAG": 74.0,
+    "pedestrian_AMOTA": 0.8545072581276123,
+    "bicycle_AMOTA": 0.7952599720990184,
+    "motorcycle_AMOTA": 0.8817599802007736,
+    "pedestrian_IDS": 89.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 91.0,
+    "VRU_FRAG": 74.0,
+    "tracker_ms_mean": 1.324722068498594,
+    "stats": {
+      "births": 3161,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C0_euclid_train61_track_vru"
+  },
+  {
+    "variant": "C1_maha_p0.95",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis --gate-prob 0.95",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.838496543024787,
+    "VRU_AMOTA": 0.8384965430247869,
+    "AMOTP": 0.38400339852218895,
+    "recall": 0.8842848028932043,
+    "IDS": 110.0,
+    "FRAG": 96.0,
+    "pedestrian_AMOTA": 0.8441197523172999,
+    "bicycle_AMOTA": 0.7939872745193782,
+    "motorcycle_AMOTA": 0.8773826022376827,
+    "pedestrian_IDS": 106.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 3.0,
+    "VRU_IDS": 110.0,
+    "VRU_FRAG": 96.0,
+    "tracker_ms_mean": 9.425509581511175,
+    "stats": {
+      "births": 3115,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C1_maha_p0.95_train61_track_vru"
+  },
+  {
+    "variant": "C2_mahavel_p0.95",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.95",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8400449353693601,
+    "VRU_AMOTA": 0.8400449353693603,
+    "AMOTP": 0.39054215819865473,
+    "recall": 0.8845735211131659,
+    "IDS": 107.0,
+    "FRAG": 92.0,
+    "pedestrian_AMOTA": 0.8456202951569913,
+    "bicycle_AMOTA": 0.7941811043309013,
+    "motorcycle_AMOTA": 0.8803334066201881,
+    "pedestrian_IDS": 105.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 107.0,
+    "VRU_FRAG": 92.0,
+    "tracker_ms_mean": 7.538576906312225,
+    "stats": {
+      "births": 3135,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C2_mahavel_p0.95_train61_track_vru"
+  },
+  {
+    "variant": "C1_maha_p0.99",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis --gate-prob 0.99",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8385388757534707,
+    "VRU_AMOTA": 0.8385388757534709,
+    "AMOTP": 0.38989181967827585,
+    "recall": 0.8917047999340588,
+    "IDS": 130.0,
+    "FRAG": 110.0,
+    "pedestrian_AMOTA": 0.8431675324687304,
+    "bicycle_AMOTA": 0.7950664925539993,
+    "motorcycle_AMOTA": 0.8773826022376827,
+    "pedestrian_IDS": 126.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 3.0,
+    "VRU_IDS": 130.0,
+    "VRU_FRAG": 110.0,
+    "tracker_ms_mean": 6.106275860506383,
+    "stats": {
+      "births": 3023,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C1_maha_p0.99_train61_track_vru"
+  },
+  {
+    "variant": "C2_mahavel_p0.99",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8401976665213717,
+    "VRU_AMOTA": 0.8401976665213717,
+    "AMOTP": 0.3893620133685812,
+    "recall": 0.891261527644656,
+    "IDS": 113.0,
+    "FRAG": 93.0,
+    "pedestrian_AMOTA": 0.8452208644700138,
+    "bicycle_AMOTA": 0.7950387284739132,
+    "motorcycle_AMOTA": 0.8803334066201881,
+    "pedestrian_IDS": 111.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 113.0,
+    "VRU_FRAG": 93.0,
+    "tracker_ms_mean": 4.518089126307744,
+    "stats": {
+      "births": 3069,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C2_mahavel_p0.99_train61_track_vru"
+  },
+  {
+    "variant": "C1_maha_p0.999",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis --gate-prob 0.999",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.839654232029473,
+    "VRU_AMOTA": 0.839654232029473,
+    "AMOTP": 0.3851171166361968,
+    "recall": 0.884728567302821,
+    "IDS": 124.0,
+    "FRAG": 107.0,
+    "pedestrian_AMOTA": 0.8443707922070832,
+    "bicycle_AMOTA": 0.7979918473412185,
+    "motorcycle_AMOTA": 0.8766000565401173,
+    "pedestrian_IDS": 118.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 5.0,
+    "VRU_IDS": 124.0,
+    "VRU_FRAG": 107.0,
+    "tracker_ms_mean": 3.4895639269482266,
+    "stats": {
+      "births": 2956,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C1_maha_p0.999_train61_track_vru"
+  },
+  {
+    "variant": "C2_mahavel_p0.999",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.999",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.841149030055405,
+    "VRU_AMOTA": 0.841149030055405,
+    "AMOTP": 0.3876725413793877,
+    "recall": 0.8906194346960357,
+    "IDS": 113.0,
+    "FRAG": 97.0,
+    "pedestrian_AMOTA": 0.8468593262887527,
+    "bicycle_AMOTA": 0.7979611414304093,
+    "motorcycle_AMOTA": 0.878626622447053,
+    "pedestrian_IDS": 109.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 3.0,
+    "VRU_IDS": 113.0,
+    "VRU_FRAG": 97.0,
+    "tracker_ms_mean": 4.702548312837847,
+    "stats": {
+      "births": 3009,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C2_mahavel_p0.999_train61_track_vru"
+  },
+  {
+    "variant": "C1cal_maha_p0.99",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8334657090419059,
+    "VRU_AMOTA": 0.8334657090419059,
+    "AMOTP": 0.38247614976688116,
+    "recall": 0.8792982229279428,
+    "IDS": 100.0,
+    "FRAG": 64.0,
+    "pedestrian_AMOTA": 0.8449895658160458,
+    "bicycle_AMOTA": 0.7781138066847328,
+    "motorcycle_AMOTA": 0.8772937546249391,
+    "pedestrian_IDS": 92.0,
+    "bicycle_IDS": 5.0,
+    "motorcycle_IDS": 3.0,
+    "VRU_IDS": 100.0,
+    "VRU_FRAG": 64.0,
+    "tracker_ms_mean": 3.3349510520087464,
+    "stats": {
+      "births": 3149,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C1cal_maha_p0.99_train61_track_vru"
+  },
+  {
+    "variant": "C2cal_mahavel_p0.99",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8444288896517947,
+    "VRU_AMOTA": 0.844428889651795,
+    "AMOTP": 0.3724150093476108,
+    "recall": 0.8842419804126784,
+    "IDS": 90.0,
+    "FRAG": 68.0,
+    "pedestrian_AMOTA": 0.8666816292473435,
+    "bicycle_AMOTA": 0.7868076416208768,
+    "motorcycle_AMOTA": 0.8797973980871643,
+    "pedestrian_IDS": 86.0,
+    "bicycle_IDS": 3.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 90.0,
+    "VRU_FRAG": 68.0,
+    "tracker_ms_mean": 4.776264601736212,
+    "stats": {
+      "births": 3191,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C2cal_mahavel_p0.99_train61_track_vru"
+  },
+  {
+    "variant": "C1cal_maha_p0.999",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis --gate-prob 0.999 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.840606651024386,
+    "VRU_AMOTA": 0.840606651024386,
+    "AMOTP": 0.38459190353171097,
+    "recall": 0.8980973825756076,
+    "IDS": 107.0,
+    "FRAG": 72.0,
+    "pedestrian_AMOTA": 0.8455998299844651,
+    "bicycle_AMOTA": 0.7972952241549447,
+    "motorcycle_AMOTA": 0.8789248989337481,
+    "pedestrian_IDS": 105.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 107.0,
+    "VRU_FRAG": 72.0,
+    "tracker_ms_mean": 3.3134451580638693,
+    "stats": {
+      "births": 3061,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C1cal_maha_p0.999_train61_track_vru"
+  },
+  {
+    "variant": "C2cal_mahavel_p0.999",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.999 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8415622339292105,
+    "VRU_AMOTA": 0.8415622339292105,
+    "AMOTP": 0.38500994410118033,
+    "recall": 0.8834595077992199,
+    "IDS": 86.0,
+    "FRAG": 69.0,
+    "pedestrian_AMOTA": 0.8480233012331301,
+    "bicycle_AMOTA": 0.7964157310257121,
+    "motorcycle_AMOTA": 0.8802476695287895,
+    "pedestrian_IDS": 84.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 86.0,
+    "VRU_FRAG": 69.0,
+    "tracker_ms_mean": 5.355674742055516,
+    "stats": {
+      "births": 3114,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C2cal_mahavel_p0.999_train61_track_vru"
+  },
+  {
+    "variant": "C3_age5",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json --max-age 5",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8429828631425781,
+    "VRU_AMOTA": 0.8429828631425781,
+    "AMOTP": 0.35899030042010366,
+    "recall": 0.8879002445909824,
+    "IDS": 51.0,
+    "FRAG": 54.0,
+    "pedestrian_AMOTA": 0.8554458159190009,
+    "bicycle_AMOTA": 0.7954459342610691,
+    "motorcycle_AMOTA": 0.8780568392476642,
+    "pedestrian_IDS": 47.0,
+    "bicycle_IDS": 3.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 51.0,
+    "VRU_FRAG": 54.0,
+    "tracker_ms_mean": 5.310481270315162,
+    "stats": {
+      "births": 3038,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C3_age5_train61_track_vru"
+  },
+  {
+    "variant": "C3_age5_emit3",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json --max-age 5 --max-coast-report 3",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8413068836868622,
+    "VRU_AMOTA": 0.8413068836868622,
+    "AMOTP": 0.3735876888025449,
+    "recall": 0.8769791538967734,
+    "IDS": 56.0,
+    "FRAG": 45.0,
+    "pedestrian_AMOTA": 0.8611846452162452,
+    "bicycle_AMOTA": 0.7848114505662382,
+    "motorcycle_AMOTA": 0.8779245552781033,
+    "pedestrian_IDS": 54.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 56.0,
+    "VRU_FRAG": 45.0,
+    "tracker_ms_mean": 7.2017463268783395,
+    "stats": {
+      "births": 3038,
+      "reactivations": 0
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C3_age5_emit3_train61_track_vru"
+  },
+  {
+    "variant": "C4_lost_age5",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json --max-age 5 --lost-track-stage",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8408324168674216,
+    "VRU_AMOTA": 0.8408324168674217,
+    "AMOTP": 0.37426287696993943,
+    "recall": 0.8883522663390379,
+    "IDS": 93.0,
+    "FRAG": 67.0,
+    "pedestrian_AMOTA": 0.8661681917941586,
+    "bicycle_AMOTA": 0.7774403336722481,
+    "motorcycle_AMOTA": 0.8788887251358583,
+    "pedestrian_IDS": 87.0,
+    "bicycle_IDS": 4.0,
+    "motorcycle_IDS": 2.0,
+    "VRU_IDS": 93.0,
+    "VRU_FRAG": 67.0,
+    "tracker_ms_mean": 4.75911387700663,
+    "stats": {
+      "births": 3003,
+      "reactivations": 1594
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C4_lost_age5_train61_track_vru"
+  },
+  {
+    "variant": "C4cal_lost_age8_emit3",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json --max-age 8 --max-coast-report 3 --lost-track-stage --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8465256843161653,
+    "VRU_AMOTA": 0.8465256843161653,
+    "AMOTP": 0.37667947812528624,
+    "recall": 0.8957500189241178,
+    "IDS": 88.0,
+    "FRAG": 54.0,
+    "pedestrian_AMOTA": 0.8696523445638469,
+    "bicycle_AMOTA": 0.7910226507971483,
+    "motorcycle_AMOTA": 0.8789020575875007,
+    "pedestrian_IDS": 86.0,
+    "bicycle_IDS": 1.0,
+    "motorcycle_IDS": 1.0,
+    "VRU_IDS": 88.0,
+    "VRU_FRAG": 54.0,
+    "tracker_ms_mean": 4.691978203476364,
+    "stats": {
+      "births": 2874,
+      "reactivations": 1721
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C4cal_lost_age8_emit3_train61_track_vru"
+  },
+  {
+    "variant": "C4_lost_age5_react099",
+    "args": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --association mahalanobis_vel --gate-prob 0.99 --gate-cov-scale-json results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json --max-age 5 --lost-track-stage --reactivation-gate-prob 0.99",
+    "runner": "cp2_track_baseline.py",
+    "AMOTA": 0.8399525288814275,
+    "VRU_AMOTA": 0.8399525288814277,
+    "AMOTP": 0.3754738484310644,
+    "recall": 0.8807799507249231,
+    "IDS": 82.0,
+    "FRAG": 63.0,
+    "pedestrian_AMOTA": 0.8662400150774985,
+    "bicycle_AMOTA": 0.7774403336722481,
+    "motorcycle_AMOTA": 0.8761772378945363,
+    "pedestrian_IDS": 75.0,
+    "bicycle_IDS": 4.0,
+    "motorcycle_IDS": 3.0,
+    "VRU_IDS": 82.0,
+    "VRU_FRAG": 63.0,
+    "tracker_ms_mean": 3.8860268093185426,
+    "stats": {
+      "births": 3036,
+      "reactivations": 1561
+    },
+    "classes_evaluated": [
+      "pedestrian",
+      "bicycle",
+      "motorcycle"
+    ],
+    "eval_dir": "results/checkpoint_3/phase_07/C4_lost_age5_react099_train61_track_vru"
+  }
+]

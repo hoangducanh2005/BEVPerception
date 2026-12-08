@@ -1,0 +1,36 @@
+{
+ "reactivations": 786,
+ "outcome": {
+  "correct": 450,
+  "unlabelled": 216,
+  "false": 120
+ },
+ "by_class": {
+  "bicycle/correct": 13,
+  "bicycle/false": 1,
+  "bicycle/unlabelled": 5,
+  "bus/correct": 4,
+  "bus/unlabelled": 2,
+  "car/correct": 191,
+  "car/false": 39,
+  "car/unlabelled": 92,
+  "motorcycle/correct": 9,
+  "pedestrian/correct": 203,
+  "pedestrian/false": 80,
+  "pedestrian/unlabelled": 98,
+  "trailer/unlabelled": 1,
+  "truck/correct": 30,
+  "truck/unlabelled": 18
+ },
+ "gap_frames": {
+  "2": 336,
+  "3": 163,
+  "4": 88,
+  "5": 71,
+  "6": 34,
+  "7": 35,
+  "8": 37,
+  "9": 22
+ },
+ "precision_labelled": 0.7894736842105263
+}

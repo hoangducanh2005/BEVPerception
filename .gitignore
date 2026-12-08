@@ -36,3 +36,13 @@ reports/phase*/figures/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# checkpoint-2 evaluation copies (large, regenerable)
+results/**/filtered_*.json
+results/**/submission_*.json
+results/**/plots/
+*.pkl
+results/**/*_prelim.json
+
+# local archives (e.g. results/checkpoint_4.zip: a 50 MB copy of the committed results/checkpoint_4)
+*.zip

@@ -1,0 +1,124 @@
+{
+  "label_metrics": {
+    "amota": {
+      "pedestrian": 0.849707145667604
+    },
+    "amotp": {
+      "pedestrian": 0.29317663508035596
+    },
+    "recall": {
+      "pedestrian": 0.8777573529411765
+    },
+    "motar": {
+      "pedestrian": 0.7972689075630253
+    },
+    "gt": {
+      "pedestrian": 1088.0
+    },
+    "mota": {
+      "pedestrian": 0.6976102941176471
+    },
+    "motp": {
+      "pedestrian": 0.20915042368429548
+    },
+    "mt": {
+      "pedestrian": 51.0
+    },
+    "ml": {
+      "pedestrian": 13.0
+    },
+    "faf": {
+      "pedestrian": 279.71014492753625
+    },
+    "tp": {
+      "pedestrian": 952.0
+    },
+    "fp": {
+      "pedestrian": 193.0
+    },
+    "fn": {
+      "pedestrian": 133.0
+    },
+    "ids": {
+      "pedestrian": 3.0
+    },
+    "frag": {
+      "pedestrian": 0.0
+    },
+    "tid": {
+      "pedestrian": 0.2222222222222222
+    },
+    "lgd": {
+      "pedestrian": 0.25
+    }
+  },
+  "eval_time": 7.519460201263428,
+  "cfg": {
+    "tracking_names": [
+      "pedestrian"
+    ],
+    "pretty_tracking_names": {
+      "pedestrian": "Pedestrian"
+    },
+    "tracking_colors": {
+      "bicycle": "C9",
+      "bus": "C2",
+      "car": "C0",
+      "motorcycle": "C6",
+      "pedestrian": "C5",
+      "trailer": "C3",
+      "truck": "C1"
+    },
+    "class_range": {
+      "pedestrian": 40
+    },
+    "dist_fcn": "center_distance",
+    "dist_th_tp": 2.0,
+    "min_recall": 0.1,
+    "max_boxes_per_sample": 500,
+    "metric_worst": {
+      "amota": 0.0,
+      "amotp": 2.0,
+      "recall": 0.0,
+      "motar": 0.0,
+      "mota": 0.0,
+      "motp": 2.0,
+      "mt": 0.0,
+      "ml": -1.0,
+      "faf": 500,
+      "gt": -1,
+      "tp": 0.0,
+      "fp": -1.0,
+      "fn": -1.0,
+      "ids": -1.0,
+      "frag": -1.0,
+      "tid": 20,
+      "lgd": 20
+    },
+    "num_thresholds": 40
+  },
+  "amota": 0.849707145667604,
+  "amotp": 0.29317663508035596,
+  "recall": 0.8777573529411765,
+  "motar": 0.7972689075630253,
+  "gt": 1088.0,
+  "mota": 0.6976102941176471,
+  "motp": 0.20915042368429548,
+  "mt": 51.0,
+  "ml": 13.0,
+  "faf": 279.71014492753625,
+  "tp": 952.0,
+  "fp": 193.0,
+  "fn": 133.0,
+  "ids": 3.0,
+  "frag": 0.0,
+  "tid": 0.2222222222222222,
+  "lgd": 0.25,
+  "meta": {
+    "use_camera": true,
+    "use_lidar": true,
+    "use_radar": false,
+    "use_map": false,
+    "use_external": false
+  }
+}

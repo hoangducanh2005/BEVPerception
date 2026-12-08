@@ -1,0 +1,13 @@
+{
+ "note": "member names (relative to the archive root) needed to run BEVFusion on the val scenes of each blob; lists in artifacts/checkpoint_5/extract_lists/",
+ "files_per_blob": {
+  "v1.0-trainval02_blobs": 4954,
+  "v1.0-trainval03_blobs": 7402,
+  "v1.0-trainval04_blobs": 4325,
+  "v1.0-trainval05_blobs": 3805,
+  "v1.0-trainval06_blobs": 16414,
+  "v1.0-trainval08_blobs": 11398,
+  "v1.0-trainval09_blobs": 22186,
+  "v1.0-trainval10_blobs": 9445
+ }
+}

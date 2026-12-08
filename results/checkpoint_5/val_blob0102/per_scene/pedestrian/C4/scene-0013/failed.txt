@@ -1,0 +1,16 @@
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+                                      
+Traceback (most recent call last):
+  File "/home/anhhd/GIT/BEVPerception/scripts/cp2_eval_nuscenes.py", line 163, in <module>
+    sys.exit(main())
+  File "/home/anhhd/GIT/BEVPerception/scripts/cp2_eval_nuscenes.py", line 145, in main
+    evaluator = TrackingEval(cfg, str(args.result_json), args.eval_set, str(args.output_dir), args.version, args.data_root, verbose=False, render_classes=None)
+  File "/home/anhhd/miniconda3/envs/uniad2.0/lib/python3.9/site-packages/nuscenes/eval/tracking/evaluate.py", line 97, in __init__
+    pred_boxes = filter_eval_boxes(nusc, pred_boxes, self.cfg.class_range, verbose=verbose)
+  File "/home/anhhd/miniconda3/envs/uniad2.0/lib/python3.9/site-packages/nuscenes/eval/common/loaders.py", line 219, in filter_eval_boxes
+    class_field = _get_box_class_field(eval_boxes)
+  File "/home/anhhd/miniconda3/envs/uniad2.0/lib/python3.9/site-packages/nuscenes/eval/common/loaders.py", line 283, in _get_box_class_field
+    raise Exception('Error: Invalid box type: %s' % box)
+Exception: Error: Invalid box type: None
+ERROR conda.cli.main_run:execute(149): `conda run python scripts/cp2_eval_nuscenes.py --task track --result-json /home/anhhd/GIT/BEVPerception/artifacts/checkpoint_5/val_blob0102/runs/C4_b0102val31/submission_track.json --output-dir /home/anhhd/GIT/BEVPerception/results/checkpoint_5/val_blob0102/per_scene/pedestrian/C4/scene-0013 --version v1.0-b0102val31-trainval --data-root /home/anhhd/GIT/BEVPerception/artifacts/checkpoint_5/val_blob0102/nuscenes_slim --eval-set val --scenes scene-0013 --classes pedestrian` failed. (See above for error)

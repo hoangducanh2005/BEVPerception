@@ -1,0 +1,32 @@
+{
+ "val23/E0_M0": {
+  "tracker_ms_mean": 2.943946555773102
+ },
+ "val23/E2_motion_M3": {
+  "tracker_ms_mean": 8.376868294366774
+ },
+ "val23/E3_ambiguous": {
+  "tracker_ms_mean": 2.987587744993511
+ },
+ "val23/E4_group": {
+  "tracker_ms_mean": 3.1897107100453854
+ },
+ "val23/Defer0.1": {
+  "tracker_ms_mean": 2.850985261475674
+ },
+ "mini_val/E0_M0": {
+  "tracker_ms_mean": 10.159804617558867
+ },
+ "mini_val/E2_motion_M3": {
+  "tracker_ms_mean": 11.930008345649341
+ },
+ "mini_val/E3_ambiguous": {
+  "tracker_ms_mean": 16.85819724693436
+ },
+ "mini_val/E4_group": {
+  "tracker_ms_mean": 11.155333654361455
+ },
+ "mini_val/Defer0.1": {
+  "tracker_ms_mean": 11.243051444456976
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "variants_reference": {
+  "path": "artifacts/checkpoint_4/phase_10/variants_reference.json",
+  "sha256": "162776b8164ec312a9609e90b9ff1716431f6395fcbb63fccaafb6449783aef7"
+ },
+ "variants_E2": {
+  "path": "artifacts/checkpoint_4/phase_10/variants_E2.json",
+  "sha256": "e6ed981a9754b93cfda4c1a80b6daa7ecbd8d645723c505f2589bbbc97b1ae2c"
+ },
+ "route_E2": {
+  "path": "artifacts/checkpoint_4/phase_10/route_E2.json",
+  "sha256": "382fe9bb61c56f4b4158b43d8664767f261675e247b19e2db275af9f6b5ba43a"
+ },
+ "gate_calibration": {
+  "path": "results/checkpoint_3/phase_07/gate_cov_scale_train61_p999.json",
+  "sha256": "68d8a48c0ed3f76624dd4e31d42c7db8cc5c954450bd75e5104ff42c861a411b"
+ }
+}

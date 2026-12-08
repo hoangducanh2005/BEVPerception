@@ -1,0 +1,45 @@
+{
+  "amota": 0.915880217785844,
+  "amotp": 0.22318599627598537,
+  "recall": 0.95,
+  "motar": 0.9473684210526316,
+  "mota": 0.9,
+  "motp": 0.08961890968418643,
+  "ids": 0.0,
+  "frag": 0.0,
+  "tp": 95.0,
+  "fp": 5.0,
+  "fn": 5.0,
+  "gt": 100.0,
+  "tid": 0.35714285714285715,
+  "lgd": 0.35714285714285715,
+  "faf": 12.5,
+  "per_class_vru": {
+    "pedestrian": {
+      "amota": 0.915880217785844,
+      "amotp": 0.22318599627598537,
+      "recall": 0.95,
+      "motar": 0.9473684210526316,
+      "mota": 0.9,
+      "motp": 0.08961890968418643,
+      "ids": 0.0,
+      "frag": 0.0,
+      "tp": 95.0,
+      "fp": 5.0,
+      "fn": 5.0,
+      "gt": 100.0,
+      "tid": 0.35714285714285715,
+      "lgd": 0.35714285714285715,
+      "faf": 12.5
+    }
+  },
+  "VRU_mean_amota": 0.915880217785844,
+  "eval_set": "val",
+  "scenes": [
+    "scene-0092"
+  ],
+  "classes": [
+    "pedestrian"
+  ],
+  "result_json": "results/checkpoint_4/phase_11/per_scene/pedestrian/E3/scene-0092/filtered_submission_track.json"
+}

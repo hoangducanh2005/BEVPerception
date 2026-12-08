@@ -1,0 +1,47 @@
+{
+ "protocol": "re-run with the Checkpoint-3 configuration on the cached detections; byte comparison of submission_track.json. Identical submissions imply identical devkit metrics.",
+ "results": {
+  "C0/val23": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C0_val23/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_06/A2_val23/submission_track.json",
+   "sha256_new": "513ff390ec531502",
+   "sha256_cp3": "513ff390ec531502",
+   "identical": true
+  },
+  "C0/mini_val": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C0_mini_val/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_06/A2_mini_val/submission_track.json",
+   "sha256_new": "268ef13aeb574940",
+   "sha256_cp3": "268ef13aeb574940",
+   "identical": true
+  },
+  "C0/train61": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C0_train61/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_06/A2_train61/submission_track.json",
+   "sha256_new": "c1ab85cd1c743462",
+   "sha256_cp3": "c1ab85cd1c743462",
+   "identical": true
+  },
+  "C4/val23": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C4_val23/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_07/C4_best_val23/submission_track.json",
+   "sha256_new": "a70846b95014df5d",
+   "sha256_cp3": "a70846b95014df5d",
+   "identical": true
+  },
+  "C4/mini_val": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C4_mini_val/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_07/C4_best_mini_val/submission_track.json",
+   "sha256_new": "7bfc9b9d85263b15",
+   "sha256_cp3": "7bfc9b9d85263b15",
+   "identical": true
+  },
+  "C4/train61": {
+   "reproduced": "artifacts/checkpoint_4/phase_10/repro/C4_train61/submission_track.json",
+   "checkpoint3": "artifacts/checkpoint_3/phase_07/C4cal_lost_age8_emit3_train61/submission_track.json",
+   "sha256_new": "85fc121cbd272238",
+   "sha256_cp3": "85fc121cbd272238",
+   "identical": true
+  }
+ }
+}

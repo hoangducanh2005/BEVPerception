@@ -1,0 +1,43 @@
+{
+  "amota": 0.869588362780207,
+  "amotp": 0.31685686083952036,
+  "recall": 0.919657731334242,
+  "motar": 0.840812940688511,
+  "mota": 0.7675299106466758,
+  "motp": 0.22604478922653795,
+  "ids": 90.0,
+  "frag": 52.0,
+  "tp": 12055.0,
+  "fp": 1919.0,
+  "fn": 1061.0,
+  "gt": 13206.0,
+  "tid": 0.23108747044917258,
+  "lgd": 0.32919621749408984,
+  "faf": 97.16455696202532,
+  "per_class_vru": {
+    "pedestrian": {
+      "amota": 0.869588362780207,
+      "amotp": 0.31685686083952036,
+      "recall": 0.919657731334242,
+      "motar": 0.840812940688511,
+      "mota": 0.7675299106466758,
+      "motp": 0.22604478922653795,
+      "ids": 90.0,
+      "frag": 52.0,
+      "tp": 12055.0,
+      "fp": 1919.0,
+      "fn": 1061.0,
+      "gt": 13206.0,
+      "tid": 0.23108747044917258,
+      "lgd": 0.32919621749408984,
+      "faf": 97.16455696202532
+    }
+  },
+  "VRU_mean_amota": 0.869588362780207,
+  "eval_set": "train",
+  "scenes": null,
+  "classes": [
+    "pedestrian"
+  ],
+  "result_json": "/home/anhhd/GIT/BEVPerception/results/checkpoint_4/phase_11/M3_combined_train61_track_pedestrian/filtered_submission_track.json"
+}

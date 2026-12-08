@@ -1,0 +1,192 @@
+{
+ "val23_pedestrian_identity_changes (custom, score>=0.3)": {
+  "E0_M0": {
+   "events": 277,
+   "matched_observations": 4027,
+   "other": 25,
+   "gap_tracker_loss": 78,
+   "neighbour_swap": 66,
+   "dense_proximity": 83,
+   "outside_gate": 9,
+   "gap_detector_miss": 16
+  },
+  "E3_ambiguous": {
+   "events": 275,
+   "matched_observations": 4027,
+   "other": 25,
+   "gap_tracker_loss": 79,
+   "neighbour_swap": 65,
+   "dense_proximity": 83,
+   "outside_gate": 9,
+   "gap_detector_miss": 14
+  },
+  "Defer0.1": {
+   "events": 174,
+   "matched_observations": 3660,
+   "gap_tracker_loss": 82,
+   "neighbour_swap": 29,
+   "dense_proximity": 43,
+   "gap_detector_miss": 6,
+   "other": 9,
+   "outside_gate": 5
+  }
+ },
+ "association_labels (cp4_ambiguity_analysis, GT offline)": {
+  "E0/train61": {
+   "associations": 13123,
+   "labelled": 12419,
+   "incorrect": 289,
+   "incorrect_rate": 0.02327079474997987,
+   "by_stage": {
+    "main": {
+     "n": 11776,
+     "error_rate": 0.015625
+    },
+    "reactivation": {
+     "n": 643,
+     "error_rate": 0.16329704510108864
+    }
+   },
+   "wrong_reactivations": {
+    "total": 105,
+    "tracks": 90,
+    "tracks_with_more_than_one": 15
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 289,
+    "followed_by_another_incorrect_within_5_frames": 80,
+    "mean_further_incorrect": 0.3737024221453287
+   }
+  },
+  "E0/val23": {
+   "associations": 5671,
+   "labelled": 4975,
+   "incorrect": 229,
+   "incorrect_rate": 0.046030150753768845,
+   "by_stage": {
+    "main": {
+     "n": 4720,
+     "error_rate": 0.03516949152542373
+    },
+    "reactivation": {
+     "n": 255,
+     "error_rate": 0.24705882352941178
+    }
+   },
+   "wrong_reactivations": {
+    "total": 63,
+    "tracks": 53,
+    "tracks_with_more_than_one": 10
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 229,
+    "followed_by_another_incorrect_within_5_frames": 90,
+    "mean_further_incorrect": 0.62882096069869
+   }
+  },
+  "M3_combined/train61": {
+   "associations": 13125,
+   "labelled": 12419,
+   "incorrect": 287,
+   "incorrect_rate": 0.023109751187696273,
+   "by_stage": {
+    "main": {
+     "n": 11775,
+     "error_rate": 0.015371549893842887
+    },
+    "reactivation": {
+     "n": 644,
+     "error_rate": 0.16459627329192547
+    }
+   },
+   "wrong_reactivations": {
+    "total": 106,
+    "tracks": 93,
+    "tracks_with_more_than_one": 13
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 287,
+    "followed_by_another_incorrect_within_5_frames": 78,
+    "mean_further_incorrect": 0.34843205574912894
+   }
+  },
+  "M3_combined/val23": {
+   "associations": 5671,
+   "labelled": 4976,
+   "incorrect": 232,
+   "incorrect_rate": 0.04662379421221865,
+   "by_stage": {
+    "main": {
+     "n": 4720,
+     "error_rate": 0.034957627118644065
+    },
+    "reactivation": {
+     "n": 256,
+     "error_rate": 0.26171875
+    }
+   },
+   "wrong_reactivations": {
+    "total": 67,
+    "tracks": 54,
+    "tracks_with_more_than_one": 13
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 232,
+    "followed_by_another_incorrect_within_5_frames": 91,
+    "mean_further_incorrect": 0.625
+   }
+  },
+  "D_defer0.1/train61": {
+   "associations": 11919,
+   "labelled": 11279,
+   "incorrect": 230,
+   "incorrect_rate": 0.020391878712651832,
+   "by_stage": {
+    "main": {
+     "n": 10729,
+     "error_rate": 0.014540031689812657
+    },
+    "reactivation": {
+     "n": 550,
+     "error_rate": 0.13454545454545455
+    }
+   },
+   "wrong_reactivations": {
+    "total": 74,
+    "tracks": 64,
+    "tracks_with_more_than_one": 8
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 230,
+    "followed_by_another_incorrect_within_5_frames": 62,
+    "mean_further_incorrect": 0.3695652173913043
+   }
+  },
+  "D_defer0.1/val23": {
+   "associations": 5005,
+   "labelled": 4367,
+   "incorrect": 145,
+   "incorrect_rate": 0.033203572246393406,
+   "by_stage": {
+    "main": {
+     "n": 4165,
+     "error_rate": 0.024249699879951982
+    },
+    "reactivation": {
+     "n": 202,
+     "error_rate": 0.21782178217821782
+    }
+   },
+   "wrong_reactivations": {
+    "total": 44,
+    "tracks": 37,
+    "tracks_with_more_than_one": 7
+   },
+   "cascade_after_incorrect": {
+    "incorrect_events": 145,
+    "followed_by_another_incorrect_within_5_frames": 43,
+    "mean_further_incorrect": 0.42758620689655175
+   }
+  }
+ }
+}
