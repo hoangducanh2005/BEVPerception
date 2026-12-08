@@ -1,0 +1,51 @@
+{
+ "written": "2026-12-09 00:38:02",
+ "baseline": {
+  "C0": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry"
+ },
+ "ema_decay_fixed": 0.5,
+ "grid": {
+  "C0": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry",
+  "C0_x1a0.5k2": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 0.5 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.5k3": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 0.5 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a0.75k2": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 0.75 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.75k3": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 0.75 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a1.0k2": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 1.0 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a1.0k3": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --score-lift-alpha 1.0 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075",
+  "C0_x1a0.5k2_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 0.5 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.5k3_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 0.5 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a0.75k2_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 0.75 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.75k3_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 0.75 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a1.0k2_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 1.0 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a1.0k3_x2d0.075": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.075 --score-lift-alpha 1.0 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05",
+  "C0_x1a0.5k2_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 0.5 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.5k3_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 0.5 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a0.75k2_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 0.75 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a0.75k3_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 0.75 --score-lift-min-hits 3 --score-ema-decay 0.5",
+  "C0_x1a1.0k2_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 1.0 --score-lift-min-hits 2 --score-ema-decay 0.5",
+  "C0_x1a1.0k3_x2d0.05": "--high-score 0.2 --report-coasted --fix-predict-dt --fix-coast-geometry --det-score-min 0.05 --score-lift-alpha 1.0 --score-lift-min-hits 3 --score-ema-decay 0.5"
+ },
+ "selection_set": "train138 (results/checkpoint_5/phase_15/train138.json)",
+ "selection_rule": "Primary criterion: VRU AMOTA (mean of pedestrian, bicycle, motorcycle; official devkit, VRU-only evaluation) on train138. 'selected' = argmax over all 21 grid configs (C0 included). Ablations evaluated as well: best X1-only (det_score_min 0.1), best X2-only (no lift), best X1+X2. Ties within 0.0005 go to the config closest to C0 (fewer changed options, higher det_score_min, lower alpha, higher k). No choice of any kind is made on val. On val, every config is run once; 'improvement shown' requires selected > C0 on b0102val31 VRU AMOTA AND a per-scene pedestrian 95 % bootstrap CI vs C0 that excludes 0; otherwise the result is reported as 'not shown'. The 7 never-evaluated scenes (b02val8 minus scene-0103) are reported separately.",
+ "val_splits": {
+  "b01val23": {
+   "n": 23,
+   "sha256_sorted_names": "f7f6b05601d6c6246cd500152f98d67fb6f26e9ed631ef632e931add4ca93221"
+  },
+  "b02val8": {
+   "n": 8,
+   "sha256_sorted_names": "970ad244ffbe018023be586cec80d108f3ae4e99b56bd46175ef9c4abc4f1f57"
+  },
+  "b0102val31": {
+   "n": 31,
+   "sha256_sorted_names": "e6541b16cde7d303ad3efac1b56df36eb03dda8abc873deffe7d0d0577c9fe69"
+  }
+ },
+ "code_sha256": {
+  "src/bevdrive/tracking/mot_baseline.py": "edfe1271828e43c1e7c8267806cbae1b18f4239c7484596253716f53a6cdeecc",
+  "scripts/cp2_track_baseline.py": "8281b7e49089b38c9a49938dba0d6d718e529315b641046318e0f90c2e8bc490",
+  "scripts/cp5_phase15_score_policy.py": "d9a01a5a26a7270ea98823be4db6cf9ccf01510f2afa909089dd86646d9a478d"
+ }
+}

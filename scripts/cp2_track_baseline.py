@@ -51,6 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reactivation-gate-prob", type=float, default=0.999)
     p.add_argument("--max-coast-report", type=int, default=None, help="emit coasted predictions only for the first N misses")
     p.add_argument("--gate-cov-scale-json", type=Path, default=None, help='{"pedestrian": [kappa_2d, kappa_4d], ...} gating calibration')
+    p.add_argument("--score-lift-alpha", type=float, default=None, help="X1: report max(s_det, alpha*EMA of past det scores); default off")
+    p.add_argument("--score-lift-min-hits", type=int, default=2, help="X1: hits (incl. the current one) before the lift applies")
+    p.add_argument("--score-ema-decay", type=float, default=0.5, help="X1: EMA <- decay*EMA + (1-decay)*s_det")
     return p
 
 
@@ -76,6 +79,9 @@ def config_kwargs(args: argparse.Namespace) -> dict:
         max_coast_report=args.max_coast_report,
         gate_cov_scale=({k: tuple(v) for k, v in json.loads(args.gate_cov_scale_json.read_text()).items()}
                         if args.gate_cov_scale_json else None),
+        score_lift_alpha=args.score_lift_alpha,
+        score_lift_min_hits=args.score_lift_min_hits,
+        score_ema_decay=args.score_ema_decay,
     )
 
 

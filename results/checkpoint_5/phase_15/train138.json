@@ -1,0 +1,8 @@
+{
+ "scenes": 138,
+ "train61": 61,
+ "blob02_train": 77,
+ "keyframes": 5473,
+ "keyframes_blob02_train": 3050,
+ "overlap_with_val": []
+}

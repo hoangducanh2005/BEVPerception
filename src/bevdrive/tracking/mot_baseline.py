@@ -66,6 +66,14 @@ class KFTrackerConfig:
     #   D^2_cal = D^2 / kappa (filtering is unchanged). Fitted on development data so that a chi-square gate
     #   keeps the intended fraction of correct associations (scripts/cp3_kf_nis.py). None = uncalibrated.
     gate_cov_scale: dict[str, tuple[float, float]] | None = None
+    # Checkpoint-5 Phase 15 (X1): reported track score. None (default) reports the detection score, which
+    #   reproduces checkpoints 2-4 exactly. With alpha set, a track with >= score_lift_min_hits hits (counting
+    #   the current one) reports max(s_det, alpha * EMA of its *previous* detection scores); coasted outputs
+    #   decay from that reported score. Only the reported score changes: filtering, association and the
+    #   lifecycle are untouched.
+    score_lift_alpha: float | None = None
+    score_lift_min_hits: int = 2
+    score_ema_decay: float = 0.5  # EMA <- decay * EMA + (1 - decay) * s_det
 
 
 def chi2_gate(prob: float, dof: int) -> float:
@@ -89,6 +97,8 @@ class _Track:
     obs_bottom_global: np.ndarray | None = None  # bottom-centre of the last observed box, global frame
     obs_heading_global: np.ndarray | None = None  # unit heading of the last observed box, global frame
     memory: dict = field(default_factory=dict)  # per-track state of subclasses (e.g. identity embedding)
+    score_ema: float | None = None  # EMA of the associated detection scores (X1)
+    report_score: float | None = None  # score reported for the last observation (None -> score)
 
 
 @dataclass
@@ -197,7 +207,10 @@ class KFTracker:
                 track.kf.update_position_velocity(det_xy[d], det_v[d], position_std=cfg.position_std, velocity_std=cfg.velocity_std)
             else:
                 track.kf.update(det_xy[d], measurement_std=cfg.position_std)
-            track.box_lidar, track.score, track.name = det_boxes[d].copy(), float(det_scores[d]), det_names[d]
+            s_det = float(det_scores[d])
+            track.report_score = self._reported_score(track, s_det, track.hits + 1)
+            track.score_ema = s_det if track.score_ema is None else cfg.score_ema_decay * track.score_ema + (1 - cfg.score_ema_decay) * s_det
+            track.box_lidar, track.score, track.name = det_boxes[d].copy(), s_det, det_names[d]
             track.last_ts, track.hits, track.misses = timestamp, track.hits + 1, 0
             track.last_predict_ts = timestamp
             self._observe_geometry(track, lidar2global)
@@ -215,6 +228,7 @@ class KFTracker:
             track = _Track(
                 self._new_id(), det_names[d], kf, det_boxes[d].copy(), float(det_scores[d]), timestamp,
                 history_global=[tuple(det_xy[d])], last_predict_ts=timestamp,
+                score_ema=float(det_scores[d]), report_score=float(det_scores[d]),
             )
             self._observe_geometry(track, lidar2global)
             self.stats["births"] += 1
@@ -230,7 +244,7 @@ class KFTracker:
             within_report = cfg.max_coast_report is None or track.misses <= cfg.max_coast_report
             if track.misses > 0 and cfg.report_coasted and within_report and track.hits >= cfg.min_hits:
                 out = self._output(track, rot, "coasted", lidar2global=lidar2global)
-                out.score = track.score * cfg.coast_score_decay ** track.misses
+                out.score = self._base_score(track) * cfg.coast_score_decay ** track.misses
                 outputs.append(out)
         self.tracks = alive
         return outputs
@@ -307,6 +321,19 @@ class KFTracker:
             self.assoc_logger(self, track_idx, det_idx, cost, norm, pairs, stage, big)
         return pairs
 
+    # ------------------------------------------------------------------ reported score (X1)
+    def _reported_score(self, track: _Track, s_det: float, hits: int) -> float:
+        """Score to report for a track updated with a detection of score ``s_det`` (``hits`` includes it)."""
+
+        cfg = self.cfg
+        if cfg.score_lift_alpha is None or track.score_ema is None or hits < cfg.score_lift_min_hits:
+            return s_det
+        return max(s_det, cfg.score_lift_alpha * track.score_ema)
+
+    @staticmethod
+    def _base_score(track: _Track) -> float:
+        return track.score if track.report_score is None else track.report_score
+
     # ------------------------------------------------------------------ association hooks (no-ops here)
     def _adjust_costs(self, cost, norm, track_idx, det_idx, stage, big):
         """Return the cost matrix to solve (Phase-11 crowd-aware subclasses add normalised terms)."""
@@ -362,4 +389,4 @@ class KFTracker:
             else:  # checkpoint-2 behaviour: xy from global z = 0, z and yaw from an older LiDAR frame
                 p = np.linalg.inv(lidar2global) @ np.r_[track.kf.state[:2], 0.0, 1.0]
                 box[:2] = p[:2]
-        return TrackOutput(track.track_id, track.name, track.score, box, v_global, np.asarray(track.history_global[-12:]), status)
+        return TrackOutput(track.track_id, track.name, self._base_score(track), box, v_global, np.asarray(track.history_global[-12:]), status)
