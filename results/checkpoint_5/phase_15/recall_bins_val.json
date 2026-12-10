@@ -1,0 +1,163 @@
+{
+ "C0_31": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 35,
+   "max_recall": 0.8986613286625798,
+   "mean_motar_reached": 0.9331228080276093,
+   "amota_recomputed": 0.8164824570241581
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.635593220338983,
+   "mean_motar_reached": 0.9501834799577719,
+   "amota_recomputed": 0.5701100879746631
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 32,
+   "max_recall": 0.8369565217391305,
+   "mean_motar_reached": 0.8976463949905826,
+   "amota_recomputed": 0.7181171159924661
+  }
+ },
+ "X2_31": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 35,
+   "max_recall": 0.898286000250219,
+   "mean_motar_reached": 0.9317402203156437,
+   "amota_recomputed": 0.8152726927761883
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.6384180790960452,
+   "mean_motar_reached": 0.944752523709047,
+   "amota_recomputed": 0.5668515142254282
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 33,
+   "max_recall": 0.842391304347826,
+   "mean_motar_reached": 0.887610409344127,
+   "amota_recomputed": 0.7322785877089049
+  }
+ },
+ "X1_31": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 35,
+   "max_recall": 0.8985362191917928,
+   "mean_motar_reached": 0.9334502875256041,
+   "amota_recomputed": 0.8167690015849036
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.635593220338983,
+   "mean_motar_reached": 0.9515062092517063,
+   "amota_recomputed": 0.5709037255510238
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 32,
+   "max_recall": 0.8369565217391305,
+   "mean_motar_reached": 0.9058295666081357,
+   "amota_recomputed": 0.7246636532865086
+  }
+ },
+ "C0_23": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 34,
+   "max_recall": 0.8787668860408728,
+   "mean_motar_reached": 0.9299858819070498,
+   "amota_recomputed": 0.7904879996209923
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.6469534050179212,
+   "mean_motar_reached": 0.9470890252521625,
+   "amota_recomputed": 0.5682534151512975
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 31,
+   "max_recall": 0.8181818181818182,
+   "mean_motar_reached": 0.8563883551053817,
+   "amota_recomputed": 0.6637009752066708
+  }
+ },
+ "X2_23": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 35,
+   "max_recall": 0.8998960859023207,
+   "mean_motar_reached": 0.9199440222419887,
+   "amota_recomputed": 0.8049510194617401
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.6451612903225806,
+   "mean_motar_reached": 0.9400119664262347,
+   "amota_recomputed": 0.5640071798557409
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 32,
+   "max_recall": 0.8272727272727273,
+   "mean_motar_reached": 0.8516345582151899,
+   "amota_recomputed": 0.6813076465721519
+  }
+ },
+ "C0_8": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 37,
+   "max_recall": 0.9387111311401533,
+   "mean_motar_reached": 0.942309460211674,
+   "amota_recomputed": 0.8716362506957985
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 23,
+   "max_recall": 0.62,
+   "mean_motar_reached": 0.9513717732836674,
+   "amota_recomputed": 0.5470387696381087
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 34,
+   "max_recall": 0.8648648648648649,
+   "mean_motar_reached": 0.9628673630988311,
+   "amota_recomputed": 0.8184372586340064
+  }
+ },
+ "X2_8": {
+  "pedestrian": {
+   "levels": 40,
+   "levels_reached": 37,
+   "max_recall": 0.9405137449301487,
+   "mean_motar_reached": 0.940379468027884,
+   "amota_recomputed": 0.8698510079257927
+  },
+  "bicycle": {
+   "levels": 40,
+   "levels_reached": 24,
+   "max_recall": 0.64,
+   "mean_motar_reached": 0.9494079114904741,
+   "amota_recomputed": 0.5696447468942845
+  },
+  "motorcycle": {
+   "levels": 40,
+   "levels_reached": 34,
+   "max_recall": 0.8648648648648649,
+   "mean_motar_reached": 0.9462538780821829,
+   "amota_recomputed": 0.8043157963698555
+  }
+ }
+}

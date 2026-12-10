@@ -1,0 +1,45 @@
+{
+  "amota": 1.0,
+  "amotp": 0.12234936378736219,
+  "recall": 1.0,
+  "motar": 1.0,
+  "mota": 1.0,
+  "motp": 0.11765308948118937,
+  "ids": 0.0,
+  "frag": 0.0,
+  "tp": 43.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "gt": 43.0,
+  "tid": 0.0,
+  "lgd": 0.0,
+  "faf": 0.0,
+  "per_class_vru": {
+    "pedestrian": {
+      "amota": 1.0,
+      "amotp": 0.12234936378736219,
+      "recall": 1.0,
+      "motar": 1.0,
+      "mota": 1.0,
+      "motp": 0.11765308948118937,
+      "ids": 0.0,
+      "frag": 0.0,
+      "tp": 43.0,
+      "fp": 0.0,
+      "fn": 0.0,
+      "gt": 43.0,
+      "tid": 0.0,
+      "lgd": 0.0,
+      "faf": 0.0
+    }
+  },
+  "VRU_mean_amota": 1.0,
+  "eval_set": "val",
+  "scenes": [
+    "scene-0094"
+  ],
+  "classes": [
+    "pedestrian"
+  ],
+  "result_json": "/home/anhhd/GIT/BEVPerception/results/checkpoint_5/phase_15/per_scene/pedestrian/C0_x1a0.5k3_x2d0.05/scene-0094/filtered_submission_track.json"
+}

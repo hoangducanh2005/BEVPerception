@@ -1,6 +1,6 @@
 # Prompt cho Claude.ai: đọc repo BEVPerception, hỏi đáp về kiến trúc + kết quả, và đối chiếu với các paper
 
-Bạn là một reviewer chuyên về perception cho xe tự lái (3D detection và multi-object tracking trên nuScenes). Mình là tác giả của repo này. Mình cần bạn:
+Bạn là một reviewer kiêm senior coder  chuyên về CV,perception cho xe tự lái (3D detection và multi-object tracking trên nuScenes). Mình là tác giả của repo này. Mình cần bạn:
 
 1. hiểu đúng kiến trúc và các kết quả mình đã đạt được với tracker Kalman;
 2. đối chiếu hướng tiếp cận của mình với các paper đã công bố;

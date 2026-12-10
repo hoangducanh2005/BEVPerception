@@ -1,0 +1,246 @@
+{
+ "picks": {
+  "selected": "C0_x2d0.05",
+  "best_X1_only": "C0_x1a0.5k3",
+  "best_X2_only": "C0_x2d0.05",
+  "best_X1_X2": "C0_x1a0.5k3_x2d0.05"
+ },
+ "val": [
+  {
+   "split": "b01val23",
+   "variant": "C0",
+   "VRU_AMOTA": 0.6741474633263201,
+   "pedestrian_AMOTA": 0.7904879996209923,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 56.0,
+   "recall": 0.819857807210763,
+   "VRU_FP": 956
+  },
+  {
+   "split": "b01val23",
+   "variant": "C0_x2d0.05",
+   "VRU_AMOTA": 0.6834219486298775,
+   "pedestrian_AMOTA": 0.8049510194617401,
+   "bicycle_AMOTA": 0.5640071798557409,
+   "motorcycle_AMOTA": 0.6813076465721519,
+   "VRU_IDS": 56.0,
+   "recall": 0.8226913511594767,
+   "VRU_FP": 980
+  },
+  {
+   "split": "b01val23",
+   "variant": "C0_x1a0.5k3",
+   "VRU_AMOTA": 0.6745766732543318,
+   "pedestrian_AMOTA": 0.7903537264637069,
+   "bicycle_AMOTA": 0.5696753180926174,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 57.0,
+   "recall": 0.818119505404527,
+   "VRU_FP": 953
+  },
+  {
+   "split": "b01val23",
+   "variant": "C0_x1a0.5k3_x2d0.05",
+   "VRU_AMOTA": 0.6829657832288861,
+   "pedestrian_AMOTA": 0.8050735293747587,
+   "bicycle_AMOTA": 0.5625161737397477,
+   "motorcycle_AMOTA": 0.6813076465721519,
+   "VRU_IDS": 46.0,
+   "recall": 0.811224666444254,
+   "VRU_FP": 752
+  },
+  {
+   "split": "b01val23",
+   "variant": "E2 (Phase 14)",
+   "VRU_AMOTA": 0.6802964306762765,
+   "pedestrian_AMOTA": 0.8089349016708614,
+   "bicycle_AMOTA": 0.5682534151512975,
+   "motorcycle_AMOTA": 0.6637009752066708,
+   "VRU_IDS": 49.0,
+   "recall": 0.8183238371974026,
+   "VRU_FP": 826
+  },
+  {
+   "split": "b02val8",
+   "variant": "C0",
+   "VRU_AMOTA": 0.7457040929893046,
+   "pedestrian_AMOTA": 0.8716362506957985,
+   "bicycle_AMOTA": 0.5470387696381087,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 7.0,
+   "recall": 0.7629122418128372,
+   "VRU_FP": 263
+  },
+  {
+   "split": "b02val8",
+   "variant": "C0_x2d0.05",
+   "VRU_AMOTA": 0.7479371837299776,
+   "pedestrian_AMOTA": 0.8698510079257927,
+   "bicycle_AMOTA": 0.5696447468942845,
+   "motorcycle_AMOTA": 0.8043157963698555,
+   "VRU_IDS": 8.0,
+   "recall": 0.7652265613541506,
+   "VRU_FP": 272
+  },
+  {
+   "split": "b02val8",
+   "variant": "C0_x1a0.5k3",
+   "VRU_AMOTA": 0.7453070704582158,
+   "pedestrian_AMOTA": 0.8704451831025322,
+   "bicycle_AMOTA": 0.5470387696381087,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 7.0,
+   "recall": 0.7584076558195146,
+   "VRU_FP": 261
+  },
+  {
+   "split": "b02val8",
+   "variant": "C0_x1a0.5k3_x2d0.05",
+   "VRU_AMOTA": 0.7479625093715331,
+   "pedestrian_AMOTA": 0.869585749218275,
+   "bicycle_AMOTA": 0.5699859825264684,
+   "motorcycle_AMOTA": 0.8043157963698555,
+   "VRU_IDS": 8.0,
+   "recall": 0.7639401088434081,
+   "VRU_FP": 272
+  },
+  {
+   "split": "b02val8",
+   "variant": "E2 (Phase 14)",
+   "VRU_AMOTA": 0.7382089861166156,
+   "pedestrian_AMOTA": 0.8491509300777313,
+   "bicycle_AMOTA": 0.5470387696381087,
+   "motorcycle_AMOTA": 0.8184372586340064,
+   "VRU_IDS": 11.0,
+   "recall": 0.7597576676803451,
+   "VRU_FP": 248
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C0",
+   "VRU_AMOTA": 0.7015698869970958,
+   "pedestrian_AMOTA": 0.8164824570241581,
+   "bicycle_AMOTA": 0.5701100879746631,
+   "motorcycle_AMOTA": 0.7181171159924661,
+   "VRU_IDS": 58.0,
+   "recall": 0.7789022439937037,
+   "VRU_FP": 1203
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C0_x2d0.05",
+   "VRU_AMOTA": 0.7048009315701739,
+   "pedestrian_AMOTA": 0.8152726927761883,
+   "bicycle_AMOTA": 0.5668515142254282,
+   "motorcycle_AMOTA": 0.7322785877089049,
+   "VRU_IDS": 66.0,
+   "recall": 0.7850721999632252,
+   "VRU_FP": 1310
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C0_x1a0.5k3",
+   "VRU_AMOTA": 0.7041121268074786,
+   "pedestrian_AMOTA": 0.8167690015849036,
+   "bicycle_AMOTA": 0.5709037255510238,
+   "motorcycle_AMOTA": 0.7246636532865086,
+   "VRU_IDS": 59.0,
+   "recall": 0.7821923521526198,
+   "VRU_FP": 1170
+  },
+  {
+   "split": "b0102val31",
+   "variant": "C0_x1a0.5k3_x2d0.05",
+   "VRU_AMOTA": 0.7041799387373536,
+   "pedestrian_AMOTA": 0.8150163895553606,
+   "bicycle_AMOTA": 0.5663861584292753,
+   "motorcycle_AMOTA": 0.7311372682274252,
+   "VRU_IDS": 65.0,
+   "recall": 0.7905292056577389,
+   "VRU_FP": 1288
+  },
+  {
+   "split": "b0102val31",
+   "variant": "E2 (Phase 14)",
+   "VRU_AMOTA": 0.7014670020032159,
+   "pedestrian_AMOTA": 0.8161738020425183,
+   "bicycle_AMOTA": 0.5701100879746631,
+   "motorcycle_AMOTA": 0.7181171159924661,
+   "VRU_IDS": 57.0,
+   "recall": 0.7766681463010797,
+   "VRU_FP": 1043
+  }
+ ],
+ "train138": {
+  "C0": {
+   "VRU_AMOTA": 0.8237906032779092,
+   "pedestrian_AMOTA": 0.8505611523489947,
+   "bicycle_AMOTA": 0.7617494004588727,
+   "motorcycle_AMOTA": 0.85906125702586,
+   "VRU_IDS": 165.0
+  },
+  "C0_x2d0.05": {
+   "VRU_AMOTA": 0.8318377643276227,
+   "pedestrian_AMOTA": 0.8641281125269809,
+   "bicycle_AMOTA": 0.7754477985694062,
+   "motorcycle_AMOTA": 0.8559373818864813,
+   "VRU_IDS": 140.0
+  },
+  "C0_x1a0.5k3": {
+   "VRU_AMOTA": 0.8233883407058263,
+   "pedestrian_AMOTA": 0.8499953062643465,
+   "bicycle_AMOTA": 0.7613226104774211,
+   "motorcycle_AMOTA": 0.8588471053757119,
+   "VRU_IDS": 164.0
+  },
+  "C0_x1a0.5k3_x2d0.05": {
+   "VRU_AMOTA": 0.8315766520396428,
+   "pedestrian_AMOTA": 0.8632980835539943,
+   "bicycle_AMOTA": 0.7761603440122837,
+   "motorcycle_AMOTA": 0.8552715285526504,
+   "VRU_IDS": 144.0
+  }
+ },
+ "per_scene_pedestrian_vs_C0": {
+  "C0_x2d0.05": {
+   "scenes": 28,
+   "mean_amota_diff": 0.0016531759682426633,
+   "ci95_mean_diff": [
+    -0.00217180631218233,
+    0.005438178319511347
+   ],
+   "scenes_better": 8,
+   "scenes_worse": 10,
+   "scenes_tied": 10,
+   "sign_test_p": 0.8145294189453125,
+   "total_ids_diff": 0
+  },
+  "C0_x1a0.5k3": {
+   "scenes": 28,
+   "mean_amota_diff": -0.00021203928460836186,
+   "ci95_mean_diff": [
+    -0.0009191238221658104,
+    0.0003240471415071668
+   ],
+   "scenes_better": 5,
+   "scenes_worse": 8,
+   "scenes_tied": 15,
+   "sign_test_p": 0.5810546875,
+   "total_ids_diff": -3
+  },
+  "C0_x1a0.5k3_x2d0.05": {
+   "scenes": 28,
+   "mean_amota_diff": 0.002003342590061919,
+   "ci95_mean_diff": [
+    -0.0015922318582695964,
+    0.005704016203418596
+   ],
+   "scenes_better": 9,
+   "scenes_worse": 11,
+   "scenes_tied": 8,
+   "sign_test_p": 0.8238029479980469,
+   "total_ids_diff": 3
+  }
+ }
+}
